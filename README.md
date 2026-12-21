@@ -1,4 +1,40 @@
-# M545 足式/轮足规划、盲走底盘调平与全身控制 (2026 H2 Archive)
+# M545 步履式挖掘机盲走底盘调平与跨沟全身控制 (2026 H2 Archive)
 
-- `bjh800/`: `M545_fast_planner`、`M545_full_horizon_4contact`、`M545_goal_energy`、`M545_goal_planner`、`M545_paper_supp_20261207_v1`、`M545_preview_sim`、`M545_single_leg_RL`、`M545_whole_policy`、`m545_blind_v2` 全量源码、配置、实验记录与论文修订稿
-- `ubuntu-ps-docs/`: `M545-First-Results.csv`、`M545-Paper-Fig1-2b.docx`、`M545-Paper-Experiments.docx`
+> 针对 M545 四轮足/步履式工程机械，完成**无视觉盲走底盘调平（ARS + PPO 两阶段课程）**与**高程图驱动整段跨沟轨迹策略**的 MuJoCo 物理仿真、大规模压力测试与论文修订材料归档。
+
+## MuJoCo 物理仿真演示动画
+
+| 复杂崎岖地形盲走底盘调平（RL Rough Terrain） | 连续 A→B 跨沟整段轨迹控制（Continuous A-to-B） |
+| :---: | :---: |
+| ![M545 崎岖地形](docs/media/m545_rough_terrain.gif) | ![M545 连续A到B](docs/media/m545_continuous_a_to_b.gif) |
+
+| 多目标地图规划与跨沟演示（Goal Maps） |
+| :---: |
+| ![M545 目标地图](docs/media/m545_goal_maps.gif) |
+
+---
+
+## 核心定量实验结果（96 张留出地图 × 2 种驾法 = 192 场道路跟随）
+
+累计训练量：**8,801,854 控制步 / 7,152 回合 / 4,819 张随机地形地图 / 122.25 仿真小时**。
+
+| 控制器 | 完成场数 (/192) | 平均倾角 RMS (°) | 最坏峰值倾角 (°) | 累计失载时间 (s) | 失载占比 (%) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| 固定支腿 | 175 | 6.7249 | 32.9678 | 9,656.90 | 65.34% |
+| 解析 PD | 184 | 1.6276 | 25.5117 | 9,642.19 | 66.51% |
+| 旧版控制器 | 192 | 1.3382 | 23.7354 | 601.27 | 4.35% |
+| 第一阶段 ARS | 192 | 1.3330 | 20.8058 | 452.06 | 3.29% |
+| 第二阶段 PPO | 192 | 1.3222 | 20.4943 | 493.49 | 3.59% |
+| **发布版 ARS（最终选中）** | **192 (100%)** | **1.3198** | **19.8493** | **382.04** | **2.78%** |
+
+- **鲁棒性压力测试（冻结发布版模型）**：完成 IMU 1°/2°/3° 偏置、中/重档组合失配、以及 1–3 个控制周期支腿指令延迟的全套 192 场压力评测（详见 `ubuntu-ps-docs/M545-First-Results.csv`）：1–3 周期延迟下仍保持 **192/192 (100%) 完成、失载占比仅 2.83%–3.00%**。
+
+## 目录结构
+- `bjh800/m545_blind_v2/`：盲走调平完整源码、训练日志、576 条道路+108 条按键逐场测试记录与 `SHA256SUMS`
+- `bjh800/M545_whole_policy_20261207/`：整段跨沟轨迹网络、独立推理入口与 128 张留出地图评测
+- `bjh800/M545_paper_supp_20261207_v1/`：论文补实验修订稿 PDF/DOCX、GPU 物理验证与证据包
+- `bjh800/M545_fast_planner_*`、`M545_goal_energy`、`M545_single_leg_RL_*` 等子模块
+- `ubuntu-ps-docs/`：`M545-First-Results.csv`、`M545-Paper-Fig1-2b.docx`、`M545-Paper-Experiments.docx`
+
+## 关联最终权重（ModelScope Private）
+- https://www.modelscope.cn/models/fulei1232/humanoid-wam-gwbc-2026h2 （目录 `m545-legged-policies/`：`whole.pt`、`stability_v2/whole.pt`、`blind.npz`）
