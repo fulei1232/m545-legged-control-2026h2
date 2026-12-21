@@ -1,0 +1,9 @@
+HEAP M545 local visual fit
+URDF: ETH Zurich Robotic Systems Lab, https://github.com/leggedrobotics/rsl_heap
+Visual geometry: FS22 Menzi Muck M545. Credits: Flake Modding/glxnn5h, FS22 Nonnus.
+https://fs22.com/farming-simulator-22-mods/forklifts-and-excavators/menzi-muck-m545-v1-0/
+The source archive contains no explicit license for redistribution of the converted meshes.
+Keep meshes/ beside m545.urdf. The DAE files refer to the PNG textures in that folder.
+Reference joint positions (radians): J_BOOM = -0.560721, J_DIPPER = 1.801056; other joint positions = 0.
+Second preview: J_TURN = -0.45, J_BOOM = -0.72, J_DIPPER = 1.60, J_TELE = 0.18 m.
+Visual fit is approximate. Cylinders are rigid parts; passive hydraulic linkages are not solved.

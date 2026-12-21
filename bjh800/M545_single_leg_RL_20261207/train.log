@@ -1,0 +1,18 @@
+train maps 8 seconds 25
+train maps 16 seconds 26
+train maps 24 seconds 26
+train maps 32 seconds 49
+train maps 40 seconds 52
+train maps 48 seconds 52
+train maps 56 seconds 52
+train maps 64 seconds 73
+train maps 72 seconds 76
+train maps 80 seconds 76
+train maps 88 seconds 96
+train maps 96 seconds 97
+train maps 104 seconds 99
+train maps 112 seconds 101
+train maps 120 seconds 121
+train maps 128 seconds 122
+weights frozen [650, 4.656472682952881]
+heldout 127 / 128 Counter({5: 41, 7: 38, 2: 19, 0: 14, 4: 8, 6: 6, 1: 2}) elapsed 172.68623361177742

@@ -1,0 +1,1 @@
+{"rolling_seed": 0, "gate_seed": 1126, "gate_updates": 50, "validation_success": 23, "validation_n": 48, "train_maps": 256, "train_rollouts": 512, "seconds": 52.60155185498297}

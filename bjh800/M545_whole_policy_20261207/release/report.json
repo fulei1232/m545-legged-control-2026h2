@@ -1,0 +1,417 @@
+{
+ "groups": {
+  "all": {
+   "n": 128,
+   "paired": 68,
+   "work_change": {
+    "percent": -10.103675586961247,
+    "bootstrap95": [
+     -16.65876322919926,
+     -2.9849565164229075
+    ],
+    "lower": 39
+   },
+   "time_change": {
+    "percent": -29.117602246260766,
+    "bootstrap95": [
+     -33.86891288989896,
+     -23.583478892209452
+    ],
+    "lower": 61
+   },
+   "baseline": {
+    "ok": 94,
+    "arrived": 94,
+    "contact": 0,
+    "no_plan": 33,
+    "two_unloaded": 12,
+    "physically_clear_by_leg": [
+     930,
+     636,
+     917,
+     625
+    ],
+    "crossing_cases_by_leg": [
+     12,
+     8,
+     12,
+     8
+    ],
+    "commanded_cross_cases_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work_kj": 533.7752580165852,
+    "time_s": 67.56323529411593,
+    "rms_tilt_deg": 1.1741696869045612,
+    "bad_gap_cases": 0,
+    "peak_deg": 2.870244777050716
+   },
+   "learned": {
+    "ok": 74,
+    "arrived": 112,
+    "contact": 19,
+    "no_plan": 0,
+    "two_unloaded": 57,
+    "physically_clear_by_leg": [
+     828,
+     420,
+     629,
+     751
+    ],
+    "crossing_cases_by_leg": [
+     24,
+     15,
+     22,
+     27
+    ],
+    "commanded_cross_cases_by_leg": [
+     22,
+     15,
+     19,
+     21
+    ],
+    "work_kj": 479.84433758312406,
+    "time_s": 47.890441176469984,
+    "rms_tilt_deg": 1.4595549134942065,
+    "bad_gap_cases": 30,
+    "peak_deg": 3.904176642309767
+   }
+  },
+  "random": {
+   "n": 32,
+   "paired": 12,
+   "work_change": {
+    "percent": 26.00650563963791,
+    "bootstrap95": [
+     7.211799545871623,
+     48.71022309462072
+    ],
+    "lower": 3
+   },
+   "time_change": {
+    "percent": -13.68797496647234,
+    "bootstrap95": [
+     -23.064191219605107,
+     -6.0253857966052875
+    ],
+    "lower": 11
+   },
+   "baseline": {
+    "ok": 17,
+    "arrived": 17,
+    "contact": 0,
+    "no_plan": 15,
+    "two_unloaded": 0,
+    "physically_clear_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "crossing_cases_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "commanded_cross_cases_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work_kj": 363.54732311280276,
+    "time_s": 46.604166666666124,
+    "rms_tilt_deg": 1.2237232291518079,
+    "bad_gap_cases": 0,
+    "peak_deg": 2.4050636730072146
+   },
+   "learned": {
+    "ok": 16,
+    "arrived": 27,
+    "contact": 3,
+    "no_plan": 0,
+    "two_unloaded": 13,
+    "physically_clear_by_leg": [
+     6,
+     0,
+     10,
+     54
+    ],
+    "crossing_cases_by_leg": [
+     1,
+     0,
+     1,
+     2
+    ],
+    "commanded_cross_cases_by_leg": [
+     0,
+     0,
+     0,
+     2
+    ],
+    "work_kj": 458.09327820088646,
+    "time_s": 40.22499999999982,
+    "rms_tilt_deg": 1.5692481613984197,
+    "bad_gap_cases": 12,
+    "peak_deg": 3.9688204823652455
+   }
+  },
+  "rough": {
+   "n": 32,
+   "paired": 11,
+   "work_change": {
+    "percent": 8.870229981433408,
+    "bootstrap95": [
+     -0.7114505498624356,
+     22.751204916793743
+    ],
+    "lower": 2
+   },
+   "time_change": {
+    "percent": -18.345117523408426,
+    "bootstrap95": [
+     -31.067552212762553,
+     -6.014710297086923
+    ],
+    "lower": 9
+   },
+   "baseline": {
+    "ok": 14,
+    "arrived": 14,
+    "contact": 0,
+    "no_plan": 18,
+    "two_unloaded": 0,
+    "physically_clear_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "crossing_cases_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "commanded_cross_cases_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work_kj": 402.6857722164393,
+    "time_s": 47.57272727272666,
+    "rms_tilt_deg": 1.3682611108124645,
+    "bad_gap_cases": 0,
+    "peak_deg": 2.699980374729434
+   },
+   "learned": {
+    "ok": 12,
+    "arrived": 24,
+    "contact": 7,
+    "no_plan": 0,
+    "two_unloaded": 24,
+    "physically_clear_by_leg": [
+     62,
+     61,
+     1,
+     332
+    ],
+    "crossing_cases_by_leg": [
+     4,
+     2,
+     1,
+     11
+    ],
+    "commanded_cross_cases_by_leg": [
+     3,
+     2,
+     0,
+     6
+    ],
+    "work_kj": 438.40492631454856,
+    "time_s": 38.84545454545438,
+    "rms_tilt_deg": 1.9129946614277245,
+    "bad_gap_cases": 13,
+    "peak_deg": 4.532550433298776
+   }
+  },
+  "cross": {
+   "n": 32,
+   "paired": 29,
+   "work_change": {
+    "percent": -32.45394763741501,
+    "bootstrap95": [
+     -36.48256972509818,
+     -27.952570826976654
+    ],
+    "lower": 28
+   },
+   "time_change": {
+    "percent": -37.76601841592391,
+    "bootstrap95": [
+     -43.37505376742748,
+     -30.844292514409602
+    ],
+    "lower": 25
+   },
+   "baseline": {
+    "ok": 32,
+    "arrived": 32,
+    "contact": 0,
+    "no_plan": 0,
+    "two_unloaded": 10,
+    "physically_clear_by_leg": [
+     930,
+     636,
+     917,
+     625
+    ],
+    "crossing_cases_by_leg": [
+     12,
+     8,
+     12,
+     8
+    ],
+    "commanded_cross_cases_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work_kj": 628.6737989118888,
+    "time_s": 90.25172413792805,
+    "rms_tilt_deg": 0.8816790301774886,
+    "bad_gap_cases": 0,
+    "peak_deg": 2.6278186269275166
+   },
+   "learned": {
+    "ok": 29,
+    "arrived": 32,
+    "contact": 0,
+    "no_plan": 0,
+    "two_unloaded": 4,
+    "physically_clear_by_leg": [
+     760,
+     359,
+     602,
+     361
+    ],
+    "crossing_cases_by_leg": [
+     19,
+     13,
+     19,
+     13
+    ],
+    "commanded_cross_cases_by_leg": [
+     19,
+     13,
+     19,
+     13
+    ],
+    "work_kj": 424.6443334028766,
+    "time_s": 56.167241379309296,
+    "rms_tilt_deg": 0.778464780095479,
+    "bad_gap_cases": 3,
+    "peak_deg": 2.2405000432672364
+   }
+  },
+  "oblique": {
+   "n": 32,
+   "paired": 16,
+   "work_change": {
+    "percent": 7.786957989563015,
+    "bootstrap95": [
+     -3.758556512164262,
+     21.659304529393548
+    ],
+    "lower": 6
+   },
+   "time_change": {
+    "percent": -19.760746827658703,
+    "bootstrap95": [
+     -29.312859334624342,
+     -11.405615023525725
+    ],
+    "lower": 16
+   },
+   "baseline": {
+    "ok": 31,
+    "arrived": 31,
+    "contact": 0,
+    "no_plan": 0,
+    "two_unloaded": 2,
+    "physically_clear_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "crossing_cases_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "commanded_cross_cases_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work_kj": 579.5666253092847,
+    "time_s": 55.903124999998965,
+    "rms_tilt_deg": 1.533705991600263,
+    "bad_gap_cases": 0,
+    "peak_deg": 3.7755847787775214
+   },
+   "learned": {
+    "ok": 17,
+    "arrived": 29,
+    "contact": 9,
+    "no_plan": 0,
+    "two_unloaded": 16,
+    "physically_clear_by_leg": [
+     0,
+     0,
+     16,
+     4
+    ],
+    "crossing_cases_by_leg": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "commanded_cross_cases_by_leg": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work_kj": 624.6972349436468,
+    "time_s": 44.85624999999959,
+    "rms_tilt_deg": 2.300021017646946,
+    "bad_gap_cases": 2,
+    "peak_deg": 6.4391006167277975
+   }
+  }
+ },
+ "cold_first_plan_ms": 4.992197034880519,
+ "warm_plan_ms": {
+  "p50": 3.3185319625772536,
+  "p95": 3.437970153754577,
+  "max": 7.575217983685434
+ },
+ "baseline_ms": {
+  "p50": 35.729744005948305,
+  "p95": 110.29509474756196,
+  "max": 111.65571201127023
+ },
+ "planned_points_dt": 0.05,
+ "example_seed": 912300
+}

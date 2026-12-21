@@ -1,0 +1,11 @@
+validation 0 (8, np.float64(-2.7652361059696964)) 2
+physics generation [0, 144, 13.867264093831182]
+physics generation [1, 144, 24.551551347598433]
+physics generation [2, 144, 35.06634342670441]
+physics generation [3, 144, 45.06291084550321]
+validation 4 (8, np.float64(-2.7652361059696964)) 2
+physics generation [4, 144, 59.601390263065696]
+physics generation [5, 144, 69.31170311197639]
+physics generation [6, 144, 79.37182934395969]
+physics generation [7, 144, 89.8125285319984]
+validation 8 (8, np.float64(-2.7652361059696964)) 2

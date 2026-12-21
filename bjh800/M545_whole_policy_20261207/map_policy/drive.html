@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M545 · 地形驾驶</title>
+<style>
+:root{color-scheme:dark;font-family:"Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-size:15px;color:#edf3ee;background:#111915}
+*{box-sizing:border-box}body{margin:0}main{max-width:1550px;margin:auto;padding:clamp(12px,2.8vw,44px)}header,.row,.actions,.key,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,39px);letter-spacing:-.055em}h2{font-size:18px}.row{justify-content:space-between}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}.panel{background:#1b2721;border:1px solid #39473c;border-radius:12px;padding:16px;min-width:0}.display{background:#111c18;border-radius:7px;overflow:hidden;position:relative;margin:14px 0}.display canvas{width:100%;display:block;height:clamp(260px,38vh,430px);cursor:crosshair}.display img{display:block;width:100%;aspect-ratio:16/9}.display.live{margin:0 0 10px}.display.live canvas{height:115px;cursor:default}#camera[hidden],[hidden]{display:none!important}button,select,.upload{font:inherit;border-radius:6px;color:inherit;border:1px solid #56675a;background:#26342c;padding:8px 13px;cursor:pointer}button:hover,select:hover,.upload:hover{background:#39493f}button:disabled{opacity:.4;cursor:default}button.primary{background:#adf29e;color:#112415;border-color:#adf29e;font-weight:700}button:focus-visible,select:focus-visible,.upload:focus-within{outline:2px solid #c9ffb1}#status{color:#dbe3d9;min-height:24px}.legend,.key,.muted{font-size:13px;color:#b4c2b6}.scale{display:inline-block;height:8px;width:90px;border-radius:2px;background:linear-gradient(to right,#303cab,#2b9bd9,#70c1a2,#f7c951,#dc4f33)}aside h2{margin-bottom:14px}dl{display:grid;grid-template-columns:auto auto;gap:10px;margin:0 0 20px}dt{color:#b4c2b6}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.time{font-size:26px;color:#b9f7a7;font-weight:650}.actions{margin-top:15px}.key{margin-top:10px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-top:1px solid #34463a;padding:6px 0}th{color:#b4c2b6;font-size:12px}th:first-child,td:first-child{text-align:left}#liveinfo{margin-top:16px}#recording{color:#ffbe99}.upload input{position:absolute;width:1px;height:1px;opacity:0}@media(max-width:850px){.layout{grid-template-columns:1fr}.display canvas{height:250px}}
+</style><main><header><h1>M545 地形驾驶</h1><div class="row"><select id="policy" hidden aria-label="规划器"><option value="whole">整机学习策略 · 实验版</option><option value="original">原版搜索规划器</option></select><select id="maps" aria-label="地形地图"><option value="previous">复合工地</option><option value="fork">侧沟岔路</option><option value="ridge">缓坡土丘</option><option value="paired">前后轮侧沟</option></select><label class="upload">导入高程图<input id="upload" type="file" accept=".npz"></label><button id="record">录屏</button><span id="recording"></span></div></header>
+<div class="layout"><section class="panel"><div class="row"><h2 id="title">俯视选点</h2><span id="coords" class="muted"></span></div>
+<div class="display" id="display"><img id="camera" alt="M545 实时跟随视角" hidden><canvas id="map" aria-label="高程图，依次点击起点 A、终点 B"></canvas></div>
+<div class="legend"><label><input type="checkbox" id="parking" checked> 暗区：未找到停车姿态</label><span>地形高程</span>−1.5 m <i class="scale"></i> +2.0 m <span style="color:#9afa76">━ 规划路径</span><span style="color:#ffd084">┄ 倒车段</span><span id="actual" hidden>● 实际车位</span></div>
+<div class="actions"><button id="start" class="primary" disabled>开始行驶</button><button id="example">示例 A、B</button><button id="backExample">换向示例</button><button id="ditchExample">前后轮过沟示例</button><button id="reset">重选 A、B</button><button id="pause" hidden>暂停</button><button id="manual" hidden>手动接管</button><button id="rate" hidden>速度 1×</button></div><p class="key" id="status" role="status">正在连接仿真环境…</p></section>
+<aside class="panel"><h2>路线</h2><dl><dt>规划用时</dt><dd class="time" id="time">—</dd><dt>路径长度</dt><dd id="dist">—</dd><dt>倒车距离</dt><dd id="reverseDist">—</dd><dt>起点 A · m</dt><dd id="a">—</dd><dt>终点 B · m</dt><dd id="b">—</dd><dt>出发 / 停车朝向</dt><dd id="yaw">—</dd></dl>
+<div id="liveinfo" hidden><h2>行驶实测</h2><dl><dt>轮腿动作</dt><dd id="step" style="max-width:165px">—</dd><dt id="armTitle" hidden>回转 / 动臂 / 斗杆 / 伸缩</dt><dd id="wholeArm" hidden></dd><dt>纵向实测速度</dt><dd id="speed"></dd><dt>仿真时间</dt><dd id="elapsed"></dd><dt>距终点</dt><dd id="remaining"></dd><dt>横滚 / 俯仰</dt><dd id="tilt"></dd><dt>底盘高程</dt><dd id="height"></dd><dt>执行器正功¹</dt><dd id="work"></dd></dl><table><thead><tr><th>轮腿</th><th>升降角</th><th>转向角</th><th>轮载</th></tr></thead><tbody id="legs"></tbody></table><p class="key">¹ 根据执行器力与速度按控制周期积分。</p></div></aside></div></main>
+<script>
+const $=id=>document.getElementById(id),cv=$('map'),ctx=cv.getContext('2d'),cam=$('camera');
+let requestedDemo=new URLSearchParams(location.search).get('map')==='whole_demo';
+let parkingImg,manualStart=false,ws,meta,img,mapId='previous',A,B,xy=[],reverse=[],heading=[],live=false,paused=false,manual=false,done=false,vehicle=null,seq=0,mapVersion=0,rate=1,requestFrame=false,starting=false,camUrl,streamEpoch=0;
+const note=s=>$('status').textContent=s, send=o=>{if(ws?.readyState===1)ws.send(JSON.stringify(o))}, fmt=p=>p?p.map(x=>x.toFixed(1)).join(', '):'—';
+const keys=new Set();let transform;
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;if(!w||!h)return;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.scale(dpr,dpr);ctx.fillStyle='#131e19';ctx.fillRect(0,0,w,h);if(!meta||!img)return;
+ const [ny,nx]=meta.shape,span=[(nx-1)*meta.res,(ny-1)*meta.res],scale=Math.min((w-44)/span[0],(h-37)/span[1]),mw=span[0]*scale,mh=span[1]*scale,l=(w-mw)/2,t=(h-mh)/2;
+ const px=p=>[l+(p[0]-meta.origin[0])*scale,t+mh-(p[1]-meta.origin[1])*scale];transform={l,t,mw,mh,scale};
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(img,.5,.5,nx-1,ny-1,l,t,mw,mh);
+ if(!live&&parkingImg&&$('parking').checked)ctx.drawImage(parkingImg,.5,.5,nx-1,ny-1,l,t,mw,mh);
+ ctx.save();ctx.beginPath();ctx.rect(l,t,mw,mh);ctx.clip();ctx.lineWidth=.6;ctx.strokeStyle='#16322142';ctx.beginPath();
+ const step=scale>20?.5:1;for(let x=Math.ceil(meta.origin[0]/step)*step;x<meta.origin[0]+span[0];x+=step){const u=px([x,0])[0];ctx.moveTo(u,t);ctx.lineTo(u,t+mh)}
+ for(let y=Math.ceil(meta.origin[1]/step)*step;y<meta.origin[1]+span[1];y+=step){const v=px([0,y])[1];ctx.moveTo(l,v);ctx.lineTo(l+mw,v)}ctx.stroke();
+ if(xy.length){ctx.beginPath();xy.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](...px(p)));ctx.strokeStyle='#143f25';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#86ff5a';ctx.lineWidth=2.8;ctx.stroke()}
+ ctx.strokeStyle='#ffcd75';ctx.lineWidth=3;ctx.setLineDash([5,4]);for(const line of reverse){ctx.beginPath();line.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](...px(p)));ctx.stroke()}
+ ctx.restore();ctx.font='12px sans-serif';ctx.fillStyle='#b8c9bc';ctx.textAlign='center';
+ for(let x=Math.ceil(meta.origin[0]/10)*10;x<=meta.origin[0]+span[0];x+=10){let [u]=px([x,0]);ctx.fillText(x+' m',u,t+mh+14)}
+ function mark(p,label,color){if(!p)return;const [u,v]=px(p);ctx.beginPath();ctx.arc(u,v,6,0,7);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#102119';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#102119';ctx.fillRect(u-8,v-24,16,15);ctx.fillStyle='white';ctx.fillText(label,u,v-12)}
+ mark(A,'A','#b4ffb6');mark(B,'B','#ffc473');
+ if(vehicle){const [u,v]=px(vehicle.xy);ctx.save();ctx.translate(u,v);ctx.rotate(-vehicle.yaw*Math.PI/180);ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-5,-5);ctx.lineTo(-5,5);ctx.closePath();ctx.fillStyle='white';ctx.fill();ctx.strokeStyle='#18251c';ctx.stroke();ctx.restore()}
+}
+function clearMetrics(){xy=[];reverse=[];heading=[];$('reverseDist').textContent='—';vehicle=null;$('time').textContent=$('dist').textContent=$('yaw').textContent='—';$('start').disabled=true}
+function exitDrive(){$('policy').disabled=false;$('ditchExample').hidden=false;$('backExample').hidden=mapId!=='previous';live=manual=paused=starting=done=requestFrame=false;streamEpoch++;cam.onload=null;cam.hidden=true;cam.removeAttribute('src');if(camUrl){URL.revokeObjectURL(camUrl);camUrl=null}keys.clear();rate=1;$('rate').textContent='速度 1×';$('pause').textContent='暂停';$('manual').disabled=false;$('display').classList.remove('live');$('title').textContent='俯视选点';for(const id of ['pause','rate','manual','actual','liveinfo'])$(id).hidden=true;$('start').hidden=false;$('example').hidden=!['previous','fork','ridge','whole_demo'].includes(mapId)}
+function reset(){seq++;send({cmd:'reset'});exitDrive();clearMetrics();A=B=null;$('a').textContent=$('b').textContent='—';note('先在高程图上点起点 A，再点终点 B。');draw()}
+async function loadMap(key){const version=++mapVersion;mapId=key;meta=img=parkingImg=transform=null;reset();try{const [r,image]=await Promise.all([fetch('/meta/'+key),new Promise((ok,no)=>{let i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src='/image/'+key})]);if(!r.ok)throw Error();const m=await r.json();if(version!==mapVersion)return;if(!m.four_step&&location.hostname==='127.0.0.1'&&['8894','8895'].includes(location.port)){location.replace('http://127.0.0.1:8896/');return}meta=m;$('policy').hidden=!m.whole_policy;if(m.whole_policy&&!$('maps').querySelector('option[value=whole_demo]'))$('maps').add(new Option('留出侧沟 · 学习策略','whole_demo'));if(requestedDemo&&m.whole_policy){requestedDemo=false;$('maps').value='whole_demo';await loadMap('whole_demo');if(meta?.example_ab){[A,B]=meta.example_ab;plan()}return}img=image;draw();const overlay=new Image;overlay.onload=()=>{if(version===mapVersion){parkingImg=overlay;draw()}};overlay.src='/parking/'+key}catch{if(version===mapVersion)note('地图载入失败，请重新选择。')}}
+function plan(startManual=false){manualStart=startManual;clearMetrics();$('a').textContent=fmt(A);$('b').textContent=fmt(B);draw();note('正在规划…');send({cmd:'plan',seq:++seq,map:mapId,a:A,b:B,policy:meta?.whole_policy?$('policy').value:'original'})}
+function point(e){if(!transform)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,{l,t,mw,mh,scale}=transform;if(x<l||y<t||x>l+mw||y>t+mh)return;return [meta.origin[0]+(x-l)/scale,meta.origin[1]+(t+mh-y)/scale]}
+cv.onclick=e=>{if(live||starting||ws?.readyState!==1)return;const p=point(e);if(!p)return;if(!A){A=p;$('a').textContent=fmt(p);note('已选 A。点击终点 B。');draw()}else{B=p;plan()}};
+cv.onpointermove=e=>{const p=point(e);$('coords').textContent=p?fmt(p)+' m':''};cv.onpointerleave=()=>$('coords').textContent='';
+$('parking').onchange=draw;
+$('policy').onchange=()=>{if(A&&B&&!live&&!starting)plan()};
+$('maps').onchange=e=>loadMap(e.target.value);$('reset').onclick=reset;
+$('example').onclick=()=>{if(!meta)return;if(meta.example_ab){[A,B]=meta.example_ab;plan();return}A=[0,0];B=mapId==='previous'?[30,2]:mapId==='ridge'?[38,0]:[60,0];plan()};
+$('backExample').onclick=()=>{if(!meta||mapId!=='previous')return;A=[20,2];B=[28,3];plan()};
+$('ditchExample').onclick=async()=>{if(!meta)return;$('maps').value='paired';await loadMap('paired');if(!meta||mapId!=='paired')return;A=[28,0];B=[43,0];plan(!(meta.whole_policy&&$('policy').value==='whole'))};
+$('upload').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=await fetch('/upload',{method:'POST',body:f});if(!r.ok)throw Error(await r.text());const v=await r.json();$('maps').add(new Option(f.name,v.key));$('maps').value=v.key;await loadMap(v.key);$('example').hidden=true}catch(err){note('导入失败 · '+err.message)}e.target.value=''};
+$('start').onclick=()=>{if(!xy.length||starting)return;starting=true;$('policy').disabled=true;$('start').disabled=true;note('正在装载 M545 模型与地形贴图…');send({cmd:'start',manual:manualStart})};
+function next(){if(live&&!paused&&!done&&!requestFrame){requestFrame=true;send({cmd:'frame'})}}
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'继续':'暂停';send({cmd:'pause',value:paused});if(!paused)next()};
+$('rate').onclick=()=>{rate=3-rate;$('rate').textContent='速度 '+rate+'×';send({cmd:'rate',value:rate})};
+$('manual').onclick=()=>{manual=true;done=false;$('manual').disabled=true;send({cmd:'manual'});note('手动驾驶 · W/S 前进和倒车，A/D 转弯。对正侧沟，按住 W 前进或 S 倒车，轮腿自动依次跨沟。空格刹车。');next()};
+function key(e,on){const k=e.key.toLowerCase();if(!live||(k!==' '&&(!manual||!['w','a','s','d'].includes(k))))return;e.preventDefault();if(on)keys.add(k);else keys.delete(k);send({cmd:'keys',keys:[...keys]})}window.onkeydown=e=>key(e,true);window.onkeyup=e=>key(e,false);window.onblur=()=>{keys.clear();send({cmd:'keys',keys:[]})};
+function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');ws.onopen=()=>loadMap(mapId);ws.onclose=()=>{exitDrive();clearMetrics();note('连接已断开，请刷新页面重新连接。');draw()};
+ ws.onmessage=e=>{if(typeof e.data!=='string'){requestFrame=false;if(!live)return;const old=camUrl,epoch=streamEpoch;camUrl=URL.createObjectURL(e.data);cam.onload=()=>{if(old)URL.revokeObjectURL(old);if(epoch===streamEpoch)next()};cam.src=camUrl;return}
+ const m=JSON.parse(e.data);if(m.seq!==undefined&&m.seq!==seq)return;
+ if(m.type==='failed'){clearMetrics();$('time').textContent=m.ms.toFixed(2)+' ms';note(m.message+'。可以再点一个 B，或重选 A、B。');draw()}
+ if(m.type==='error'){starting=false;$('policy').disabled=live;$('start').disabled=!xy.length;note(m.message)}
+ if(m.type==='plan'){xy=m.xy;reverse=m.reverse;$('reverseDist').textContent=m.reverse_m.toFixed(1)+' m';heading=m.yaw;$('time').textContent=m.ms.toFixed(2)+' ms';$('dist').textContent=m.length.toFixed(1)+' m';$('yaw').textContent=heading.map(x=>Math.round((x%360+360)%360)+'°').join(' / ');$('start').disabled=false;note(manualStart?'点击“开始行驶”进入手动驾驶，沿当前车头方向按住 W 过沟。':'绿线为本次路线。点“开始行驶”，或在图上另选 B。');draw()}
+ if(m.type==='started'&&starting){live=true;starting=false;$('ditchExample').hidden=true;$('backExample').hidden=true;cam.hidden=false;$('display').classList.add('live');$('title').textContent='跟随视角';$('start').hidden=$('example').hidden=true;for(const id of ['pause','manual','rate','actual','liveinfo'])$(id).hidden=false;manual=manualStart;$('manual').disabled=manual;note(manual?'手动过沟 · 按住 W 让前后轮依次过沟；整车过沟后按 S 倒回。空格刹车。':'自动行驶 · 绿线为规划路径，白色箭头为实际车位。空格刹车。');draw()}
+ if(m.type==='state'&&live){vehicle=m;done=m.done;$('armTitle').hidden=$('wholeArm').hidden=!m.whole_arm;if(m.whole_arm)$('wholeArm').textContent=m.whole_arm.map((v,i)=>i<3?v.toFixed(0)+'°':v.toFixed(2)+' m').join(' / ');$('step').textContent=(m.braking?'制动 · ':'')+(m.step||(manual?'四轮行驶':'按规划行驶'));$('speed').textContent=(Math.abs(m.speed)<.035?'静止 ':m.speed<0?'倒车 ':'前进 ')+Math.abs(m.speed).toFixed(2)+' m/s';$('elapsed').textContent=m.t.toFixed(1)+' s';$('remaining').textContent=m.remaining.toFixed(2)+' m';$('tilt').textContent=[m.roll,m.pitch].map(x=>x.toFixed(1)+'°').join(' / ');$('height').textContent=m.z.toFixed(2)+' m';$('work').textContent=m.work.toFixed(1)+' kJ';$('legs').innerHTML=m.legs.map((x,i)=>'<tr><td>'+['左前','右前','左后','右后'][i]+'</td><td>'+x.toFixed(1)+'°</td><td>'+(m.steer?m.steer[i].toFixed(1)+'°':'—')+'</td><td>'+m.loads[i].toFixed(1)+' kN</td></tr>').join('');if(done)note(m.issue||'已到达并停稳。');draw()}
+ }}
+let recorder;
+function recordingFrame(surface){
+ const g=surface.getContext('2d');g.fillStyle='#111915';g.fillRect(0,0,1280,720);g.textBaseline='middle';g.textAlign='left';
+ function label(text,x,y,size=20,color='#edf3ee'){g.fillStyle=color;g.font=size+'px sans-serif';g.fillText(text,x,y)}
+ label('M545 地形驾驶',20,30,29);label($('maps').selectedOptions[0].text,260,30,19,'#b4c2b6');
+ if(live&&cam.complete&&cam.naturalWidth)g.drawImage(cam,16,58,943,530);
+ const dest=live?[16,593,943,96]:[16,66,943,590];
+ if(cv.width&&cv.height){const k=Math.min(dest[2]/cv.width,dest[3]/cv.height),w=cv.width*k,h=cv.height*k;g.drawImage(cv,dest[0]+(dest[2]-w)/2,dest[1]+(dest[3]-h)/2,w,h)}
+ label('规划用时',982,92);label($('time').textContent,982,134,37,'#b9f7a7');
+ const rows=[['路线长度','dist'],['倒车距离','reverseDist'],['出发 / 停车朝向','yaw']];
+ if(live)rows.push(['仿真时间','elapsed'],['纵向速度','speed'],['横滚 / 俯仰','tilt'],['距终点','remaining']);
+ rows.forEach(([name,id],i)=>{label(name,982,190+i*37,16,'#b4c2b6');label($(id).textContent,1120,190+i*37,17)});
+ if(live&&vehicle){label('升降角 / 转向角 / 轮载',982,481,18);vehicle.legs.forEach((v,i)=>{label(['左前','右前','左后','右后'][i],982,526+i*37,16);label(v.toFixed(1)+'°',1035,526+i*37,17);label(vehicle.steer?vehicle.steer[i].toFixed(1)+'°':'—',1105,526+i*37,17);label(vehicle.loads[i].toFixed(1)+' kN',1173,526+i*37,17)})}
+ label(vehicle?.step||$('status').textContent,18,703,15,'#bac9bc')
+}
+$('record').onclick=()=>{
+ if(recorder?.state==='recording'){recorder.stop();return}
+ let stream,timer;
+ try{
+  const surface=document.createElement('canvas');surface.width=1280;surface.height=720;recordingFrame(surface);
+  stream=surface.captureStream(12);const rec=new MediaRecorder(stream),chunks=[];recorder=rec;
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{clearInterval(timer);stream.getTracks().forEach(t=>t.stop());const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));const a=document.createElement('a');a.href=url;a.download='M545-'+new Date().toISOString().replaceAll(':','-')+(rec.mimeType.includes('mp4')?'.mp4':'.webm');a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('record').textContent='录屏';$('recording').textContent=''};
+  rec.start(1000);timer=setInterval(()=>recordingFrame(surface),83);$('record').textContent='结束并保存';$('recording').textContent='● 录制中'
+ }catch{clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());note('此浏览器不支持页面录屏，可使用 Ubuntu 的录屏工具。')}
+};
+new ResizeObserver(draw).observe(cv);connect();
+</script></html>

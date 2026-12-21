@@ -1,0 +1,109 @@
+{
+  "train": {
+    "requested": 4096,
+    "episodes": 4096,
+    "transitions": 769283,
+    "timestep_s": 0.25,
+    "seconds_since_start": 228.11134616658092
+  },
+  "valid": {
+    "requested": 256,
+    "episodes": 256,
+    "transitions": 47751,
+    "timestep_s": 0.25,
+    "seconds_since_start": 260.15419464558363
+  },
+  "seeds": [
+    {
+      "lane_mae": 2.3384668827056885,
+      "map_draws": 131072,
+      "heldout_1s_axis_mae_deg": [
+        0.2690217196941376,
+        0.17910808324813843
+      ],
+      "heldout_persistence_1s_axis_mae_deg": [
+        0.3060736358165741,
+        0.21118757128715515
+      ],
+      "seed": 65990,
+      "world_updates": 2200,
+      "policy_updates": 1200,
+      "world_horizon_s": 1.0,
+      "seconds": 93.29406688734889
+    },
+    {
+      "lane_mae": 2.4777960777282715,
+      "map_draws": 131072,
+      "heldout_1s_axis_mae_deg": [
+        0.30439475178718567,
+        0.1600886732339859
+      ],
+      "heldout_persistence_1s_axis_mae_deg": [
+        0.3060736358165741,
+        0.21118757128715515
+      ],
+      "seed": 65991,
+      "world_updates": 2200,
+      "policy_updates": 1200,
+      "world_horizon_s": 1.0,
+      "seconds": 94.97915414720774
+    },
+    {
+      "lane_mae": 2.267547130584717,
+      "map_draws": 131072,
+      "heldout_1s_axis_mae_deg": [
+        0.2828541696071625,
+        0.16128617525100708
+      ],
+      "heldout_persistence_1s_axis_mae_deg": [
+        0.3060736358165741,
+        0.21118757128715515
+      ],
+      "seed": 65992,
+      "world_updates": 2200,
+      "policy_updates": 1200,
+      "world_horizon_s": 1.0,
+      "seconds": 93.16514474153519
+    },
+    {
+      "lane_mae": 2.0829782485961914,
+      "map_draws": 131072,
+      "heldout_1s_axis_mae_deg": [
+        0.324735552072525,
+        0.15128405392169952
+      ],
+      "heldout_persistence_1s_axis_mae_deg": [
+        0.3060736358165741,
+        0.21118757128715515
+      ],
+      "seed": 65993,
+      "world_updates": 2200,
+      "policy_updates": 1200,
+      "world_horizon_s": 1.0,
+      "seconds": 95.407668935135
+    }
+  ],
+  "return_fit_maps": 1536,
+  "return_validation_maps": 128,
+  "return_selection": {
+    "best": [
+      10.056877550115725,
+      0,
+      400,
+      {
+        "n": 128,
+        "passed": 115,
+        "measured": 126,
+        "stable5": 115,
+        "mean": 1.9057190253280822,
+        "p95": 3.938236462559945,
+        "worst": 11.170408437980745,
+        "roll_p95": 3.2370296820381577,
+        "pitch_p95": 2.113930816548166,
+        "over10": 1,
+        "all_rolling_loaded": 0
+      }
+    ],
+    "seconds": 329.77311945706606
+  }
+}

@@ -1,0 +1,4 @@
+glfw==2.11.0
+mujoco==3.12.0
+mujoco-warp==3.12.0
+warp-lang @ file:///media/fulei/M545_paper_supp_20261207_v1/wheels/warp_lang-1.15.0%2Bcu12-py3-none-manylinux_2_28_x86_64.whl#sha256=ecbe9c3d1ce8d02f859cd3093567d75075928b183dff0590b82a210bad447127

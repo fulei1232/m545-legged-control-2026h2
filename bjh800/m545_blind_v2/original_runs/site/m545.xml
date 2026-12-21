@@ -1,0 +1,207 @@
+<mujoco model="M545">
+  <compiler angle="radian" />
+
+  <option timestep="0.005" integrator="implicitfast" cone="elliptic" iterations="50" />
+
+  <asset>
+    <hfield name="track" size="41 32 9 0.15" nrow="257" ncol="329" />
+  </asset>
+
+  <worldbody>
+    <geom name="track" pos="15 5 -2" type="hfield" conaffinity="2" rgba="0.34 0.5 0.56 1" hfield="track" />
+    <body name="BASE">
+      <inertial pos="-0.011048 -0.00166819 0.164556" quat="0.499124 0.498861 -0.500797 0.501214" mass="1700" diaginertia="941.707 712.364 294.811" />
+      <joint type="free" />
+      <geom size="0.575 0.9 0.2375" pos="0 0 0.225" type="box" contype="2" />
+      <body name="LF_SWIVEL" pos="0.55 0.85 0.1335">
+        <inertial pos="0.163192 0.0200924 0.0486032" quat="0.736177 -0.240625 -0.121962 0.6207" mass="115" diaginertia="6.40604 4.45153 3.88071" />
+        <geom size="0.29 0.11 0.25" pos="0.18 0 0" type="box" contype="2" />
+        <body name="LF_BEAM" pos="0.28 0.0011 -0.0895">
+          <inertial pos="0.584125 0 0.0669435" quat="0.499199 0.497151 0.500719 0.502913" mass="200" diaginertia="32.4573 30.0221 3.42696" />
+          <joint name="J_LF_HFE" range="-0.3159 0.8238" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+          <geom size="0.55 0.14 0.125" pos="0.6 0 -0.025" type="box" contype="2" />
+          <body name="LF_BEARING" pos="1.2 0 0">
+            <inertial pos="0.145289 -0.0570622 0.0453806" quat="0.931546 0.326869 -0.0384656 -0.154592" mass="100" diaginertia="3.61028 2.57867 1.99271" />
+            <joint name="J_LF_PARALLEL" range="-0.8238 0.3159" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+            <geom size="0.09 0.15 0.1625" pos="0.2 0.2 0" type="box" contype="2" />
+            <geom size="0.1375 0.1375 0.2625" pos="0.125 0.025 0.1" quat="0.968912 0 0.247404 0" type="box" contype="2" />
+            <body name="LF_KNUCKLE" pos="0.235 0.298 -0.003">
+              <inertial pos="0.256157 0.0821767 0.0303583" quat="0.00420129 0.707506 -0.00563091 0.706673" mass="270" diaginertia="12.6785 10.9461 6.97477" />
+              <joint name="J_LF_STEER" range="-0.8517 0.8115" actuatorfrcrange="-1500000 1500000" />
+              <geom size="0.175 0.075 0.175" pos="0.075 0.075 0" quat="0.916121 0 0 0.400901" type="box" contype="2" />
+              <geom size="0.2 0.15 0.1" pos="0.35 0 0" quat="0.988771 0 0 0.149438" type="box" contype="2" />
+              <geom size="0.18 0.175" pos="0.275 0.2 0" quat="0.707388 0.706825 0 0" type="cylinder" contype="2" />
+              <body name="LF_WHEEL" pos="0.27 0.471 0.003">
+                <inertial pos="0 0.0079232 0" quat="0.707107 0 0 0.707107" mass="280" diaginertia="62.3722 38.8178 38.815" />
+                <joint name="J_LF_WHEEL" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+                <geom name="LF" size="0.6296" quat="0.707388 0.706825 0 0" contype="2" group="3" priority="1" friction="0.85" solref="0.06" solimp="0.65 0.7" />
+                <site name="LF_load" size="0.6796" rgba="0 0 0 0" />
+                <body name="LF_WHEEL_CONTACT" />
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="LF_PARALLEL" pos="0.4249 0.0017 0.2105">
+          <inertial pos="0.611998 0 0.0149375" quat="-0.000412961 0.710327 -0.000361561 0.703872" mass="75" diaginertia="8.06388 7.44281 0.763811" />
+          <joint name="J_LF_PARALLEL2" range="-0.3159 0.8238" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+          <geom size="0.65 0.14 0.05" pos="0.6 0 0.01" type="box" contype="2" />
+        </body>
+      </body>
+      <body name="LH_ROTATOR" pos="-0.64 0.755 0.06">
+        <inertial pos="-0.0908322 0.00274413 0.144031" quat="0.935056 0.327709 -0.0681994 0.116728" mass="115" diaginertia="3.95799 2.70808 2.52208" />
+        <joint name="J_LH_HFE" range="-0.8343 0.2618" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+        <geom size="0.18035 0.202 0.2" pos="-0.05 0 0.12" type="box" contype="2" />
+        <body name="LH_BEAM" pos="-0.205 0.102 0.12">
+          <inertial pos="-0.488514 -0.0427558 -0.0383313" quat="0.0546775 0.664447 0.126395 0.734537" mass="280" diaginertia="27.3489 24.5438 6.67137" />
+          <geom size="0.475 0.225 0.15" pos="-0.5 -0.15 0.05" type="box" contype="2" />
+          <body name="LH_KNUCKLE" pos="-0.975 0 -0.045">
+            <inertial pos="-0.419372 0.213688 0.0563062" quat="0.172145 0.592187 0.378849 0.690039" mass="370" diaginertia="31.9928 26.6002 16.9313" />
+            <joint name="J_LH_STEER" range="-0.816743 1.28631" actuatorfrcrange="-1500000 1500000" />
+            <geom size="0.4 0.1 0.275" pos="-0.4 0 0.125" type="box" contype="2" />
+            <body name="LH_WHEEL" pos="-0.5 0.398 0.0305">
+              <inertial pos="0 0.0079232 0" quat="0.707107 0 0 0.707107" mass="280" diaginertia="62.3722 38.8178 38.815" />
+              <joint name="J_LH_WHEEL" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+              <geom name="LH" size="0.6296" quat="0.707388 0.706825 0 0" contype="2" group="3" priority="1" friction="0.85" solref="0.06" solimp="0.65 0.7" />
+              <site name="LH_load" size="0.6796" rgba="0 0 0 0" />
+              <body name="LH_WHEEL_CONTACT" />
+            </body>
+            <body name="LH_OUTRIGGER" pos="-0.7921 0.019 -0.0105" quat="0.780707 0 0.624897 0">
+              <inertial pos="-0.555493 0 -0.140023" quat="0 0.747057 0 0.66476" mass="110" diaginertia="6.09069 5.35649 2.16109" />
+              <geom size="0.175 0.225 0.2" pos="-0.725 0 -0.2" type="box" contype="2" />
+              <geom size="0.2625 0.075 0.08" pos="-0.325 0 -0.125" type="box" contype="2" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RF_SWIVEL" pos="0.55 -0.85 0.1335">
+        <inertial pos="0.163192 -0.0200924 0.0486032" quat="0.6207 -0.121962 -0.240625 0.736177" mass="115" diaginertia="6.40604 4.45153 3.88071" />
+        <geom size="0.29 0.11 0.25" pos="0.18 0 0" type="box" contype="2" />
+        <body name="RF_BEAM" pos="0.28 -0.0011 -0.0895">
+          <inertial pos="0.584125 0 0.0669435" quat="0.502913 0.500719 0.497151 0.499199" mass="200" diaginertia="32.4573 30.0221 3.42696" />
+          <joint name="J_RF_HFE" range="-0.3159 0.8238" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+          <geom size="0.55 0.14 0.125" pos="0.6 0 -0.025" type="box" contype="2" />
+          <body name="RF_BEARING" pos="1.2 0 0">
+            <inertial pos="0.145289 0.0570622 0.0453806" quat="0.931546 -0.326869 -0.0384656 0.154592" mass="100" diaginertia="3.61028 2.57867 1.99271" />
+            <joint name="J_RF_PARALLEL" range="-0.8238 0.3159" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+            <geom size="0.09 0.15 0.1625" pos="0.2 -0.2 0" type="box" contype="2" />
+            <geom size="0.1375 0.1375 0.2625" pos="0.125 -0.025 0.1" quat="0.968912 0 0.247404 0" type="box" contype="2" />
+            <body name="RF_KNUCKLE" pos="0.235 -0.298 -0.003">
+              <inertial pos="0.256157 -0.0821767 0.0303583" quat="-0.00420129 0.707506 0.00563091 0.706673" mass="270" diaginertia="12.6785 10.9461 6.97477" />
+              <joint name="J_RF_STEER" range="-0.8115 0.8517" actuatorfrcrange="-1500000 1500000" />
+              <geom size="0.175 0.075 0.175" pos="0.075 -0.075 0" quat="0.916121 0 0 -0.400901" type="box" contype="2" />
+              <geom size="0.2 0.15 0.1" pos="0.35 0 0" quat="0.988771 0 0 -0.149438" type="box" contype="2" />
+              <geom size="0.18 0.175" pos="0.275 -0.2 0" quat="0.707388 0.706825 0 0" type="cylinder" contype="2" />
+              <body name="RF_WHEEL" pos="0.27 -0.471 0.003">
+                <inertial pos="0 -0.0079232 0" quat="0.707107 0 0 0.707107" mass="280" diaginertia="62.3722 38.8178 38.815" />
+                <joint name="J_RF_WHEEL" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+                <geom name="RF" size="0.6296" quat="0.707388 0.706825 0 0" contype="2" group="3" priority="1" friction="0.85" solref="0.06" solimp="0.65 0.7" />
+                <site name="RF_load" size="0.6796" rgba="0 0 0 0" />
+                <body name="RF_WHEEL_CONTACT" />
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="RF_PARALLEL" pos="0.4249 -0.0017 0.2105">
+          <inertial pos="0.611998 0 0.0149375" quat="0.000412961 0.710327 0.000361561 0.703872" mass="75" diaginertia="8.06388 7.44281 0.763811" />
+          <joint name="J_RF_PARALLEL2" range="-0.3159 0.8238" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+          <geom size="0.65 0.14 0.05" pos="0.6 0 0.01" type="box" contype="2" />
+        </body>
+      </body>
+      <body name="RH_ROTATOR" pos="-0.64 -0.755 0.06">
+        <inertial pos="-0.0908322 -0.00274413 0.144031" quat="0.935056 -0.327709 -0.0681994 -0.116728" mass="115" diaginertia="3.95799 2.70808 2.52208" />
+        <joint name="J_RH_HFE" range="-0.8343 0.2618" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+        <geom size="0.18035 0.202 0.2" pos="-0.05 0 0.12" type="box" contype="2" />
+        <body name="RH_BEAM" pos="-0.205 -0.102 0.12">
+          <inertial pos="-0.488514 0.0427558 -0.0383313" quat="-0.0546775 0.664447 -0.126395 0.734537" mass="280" diaginertia="27.3489 24.5438 6.67137" />
+          <geom size="0.475 0.225 0.15" pos="-0.5 0.15 0.05" type="box" contype="2" />
+          <body name="RH_KNUCKLE" pos="-0.975 0 -0.045">
+            <inertial pos="-0.419372 -0.213688 0.0563062" quat="0.690039 0.378849 0.592187 0.172145" mass="370" diaginertia="31.9928 26.6002 16.9313" />
+            <joint name="J_RH_STEER" range="-1.28631 0.816743" actuatorfrcrange="-1500000 1500000" />
+            <geom size="0.4 0.1 0.275" pos="-0.4 0 0.125" type="box" contype="2" />
+            <body name="RH_WHEEL" pos="-0.5 -0.398 0.0305">
+              <inertial pos="0 -0.0079232 0" quat="0.707107 0 0 0.707107" mass="280" diaginertia="62.3722 38.8178 38.815" />
+              <joint name="J_RH_WHEEL" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+              <geom name="RH" size="0.6296" quat="0.707388 0.706825 0 0" contype="2" group="3" priority="1" friction="0.85" solref="0.06" solimp="0.65 0.7" />
+              <site name="RH_load" size="0.6796" rgba="0 0 0 0" />
+              <body name="RH_WHEEL_CONTACT" />
+            </body>
+            <body name="RH_OUTRIGGER" pos="-0.7921 -0.019 -0.0105" quat="0.780707 0 0.624897 0">
+              <inertial pos="-0.555493 0 -0.140023" quat="0 0.747057 0 0.66476" mass="110" diaginertia="6.09069 5.35649 2.16109" />
+              <geom size="0.175 0.225 0.2" pos="-0.725 0 -0.2" type="box" contype="2" />
+              <geom size="0.2625 0.075 0.08" pos="-0.325 0 -0.125" type="box" contype="2" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="CABIN" pos="0 0 0.516">
+        <inertial pos="-0.3727 0.1 0.9551" mass="4400" diaginertia="2485.29 1640.58 1600.99" />
+        <geom size="0.8 1 0.25" pos="0 0 0.25" type="box" contype="2" />
+        <geom size="0.85 0.725 0.65" pos="0 0.25 1.1" type="box" contype="2" />
+        <geom size="0.425 1" pos="-0.8 0 0.6" quat="0.707388 0.706825 0 0" type="cylinder" contype="2" />
+        <body name="BOOM" pos="0.703 -0.292 0.5494" quat="0.867819 0 -0.49688 0">
+          <inertial pos="1.38936 -0.0004 0.0178046" quat="0.0134825 0.71667 0.0133455 0.697155" mass="1400" diaginertia="3294.04 3291.58 60.2446" />
+          <geom size="1.5 0.2 0.125" pos="1.3 0 -0.05" type="box" contype="2" />
+          <body name="DIPPER" pos="2.84 0 0" quat="0.305817 0 0.95209 0">
+            <inertial pos="0.0492387 0.000321755 0.0561925" quat="0.0419558 0.707058 0.0417065 0.704677" mass="1222.46" diaginertia="388.504 388.5 12.1937" />
+            <geom size="1.35 0.125 0.175" pos="0.15 0 0.32" type="box" contype="2" />
+            <body name="TELE" pos="0 0 0.369">
+              <inertial pos="1.57108 0 0.315267" quat="0.248873 0.666309 0.254506 0.655226" mass="526.462" diaginertia="2349 2342.95 47.5009" />
+              <geom size="1.4 0.125 0.15" pos="0.6 0.0189 0" type="box" contype="2" />
+              <geom size="0.9 0.225 0.2" pos="0.85 0.1 0.375" type="box" contype="2" />
+              <body name="ROTO_BASE" pos="2.0266 0 0" quat="0.930508 0 0.366273 0">
+                <inertial pos="0.059285 0.00330444 0.387339" quat="0.999166 0.0345189 -0.0196392 -0.00948331" mass="128" diaginertia="5.87383 4.23018 2.52984" />
+                <geom size="0.22 0.325 0.385" pos="0.101 -0.001 0.301" type="box" contype="2" />
+                <body name="ROTO" pos="0.263 0 0.342">
+                  <inertial pos="0.0749009 -0.00404749 0.00135156" quat="0.999297 -0.0366843 0.00308902 0.00709359" mass="260" diaginertia="5.28939 3.87684 2.18377" />
+                  <geom size="0.135 0.28 0.34" pos="0.051 0.009 0" type="box" contype="2" />
+                  <body name="ENDEFFECTOR" pos="0.147 0 0">
+                    <inertial pos="0.0987 0 0.0266" quat="0.999901 0 0.0140765 0" mass="125" diaginertia="1.80676 1.391 0.84724" />
+                    <geom size="0.135 0.28 0.34" pos="0.127 0 0.044" type="box" contype="2" />
+                    <body name="SHOVEL" pos="0.148 0 -0.149">
+                      <inertial pos="0.15 0.00015 0.147" quat="0.987255 -0.00475571 0.159074 0.000201052" mass="480" diaginertia="93.4516 70.6515 68.1555" />
+                      <geom size="0.375 0.75 0.45" pos="0.4 0 0.21" quat="0.992198 0 -0.124675 0" type="box" contype="2" />
+                      <body name="ENDEFFECTOR_CONTACT" pos="0.86 0 -0.14" quat="0.992567 0 -0.121698 0" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="IMU_base_link" quat="0.5 -0.5 0.5 0.5">
+        <geom size="0.023 0.0225 0.012" pos="0 0 -0.012" type="box" contype="2" rgba="1 0 0 1" />
+        <body name="IMU_link" pos="-0.0107 -0.00505 -0.00705" />
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="J_LF_PARALLEL" joint2="J_LF_HFE" polycoef="0 -1 0 0 0" solref="0.01" solimp="0.999 0.999" />
+    <joint joint1="J_LF_PARALLEL2" joint2="J_LF_HFE" solref="0.01" solimp="0.999 0.999" />
+    <joint joint1="J_RF_PARALLEL" joint2="J_RF_HFE" polycoef="0 -1 0 0 0" solref="0.01" solimp="0.999 0.999" />
+    <joint joint1="J_RF_PARALLEL2" joint2="J_RF_HFE" solref="0.01" solimp="0.999 0.999" />
+  </equality>
+
+  <actuator>
+    <general joint="J_LF_HFE" forcerange="-125000 125000" biastype="affine" gainprm="766140" biasprm="0 -766140 -76614" />
+    <general joint="J_LF_WHEEL" forcerange="-11000 11000" biastype="affine" gainprm="8500" biasprm="0 0 -8500" />
+    <general joint="J_RF_HFE" forcerange="-125000 125000" biastype="affine" gainprm="766140" biasprm="0 -766140 -76614" />
+    <general joint="J_RF_WHEEL" forcerange="-11000 11000" biastype="affine" gainprm="8500" biasprm="0 0 -8500" />
+    <general joint="J_LH_HFE" forcerange="-125000 125000" biastype="affine" gainprm="1594140" biasprm="0 -1594140 -159414" />
+    <general joint="J_LH_WHEEL" forcerange="-11000 11000" biastype="affine" gainprm="8500" biasprm="0 0 -8500" />
+    <general joint="J_RH_HFE" forcerange="-125000 125000" biastype="affine" gainprm="1594140" biasprm="0 -1594140 -159414" />
+    <general joint="J_RH_WHEEL" forcerange="-11000 11000" biastype="affine" gainprm="8500" biasprm="0 0 -8500" />
+    <general joint="J_LF_STEER" forcerange="-110000 110000" biastype="affine" gainprm="240000" biasprm="0 -240000 -22000" />
+    <general joint="J_RF_STEER" forcerange="-110000 110000" biastype="affine" gainprm="240000" biasprm="0 -240000 -22000" />
+    <general joint="J_LH_STEER" forcerange="-110000 110000" biastype="affine" gainprm="240000" biasprm="0 -240000 -22000" />
+    <general joint="J_RH_STEER" forcerange="-110000 110000" biastype="affine" gainprm="240000" biasprm="0 -240000 -22000" />
+  </actuator>
+
+  <sensor>
+    <touch site="LF_load" />
+    <touch site="RF_load" />
+    <touch site="LH_load" />
+    <touch site="RH_load" />
+  </sensor>
+</mujoco>

@@ -1,0 +1,12 @@
+{
+  "shared_exactly": {
+    "gain": true,
+    "hidden": true,
+    "hb": true,
+    "std": true
+  },
+  "zero_weight_norm": 0.0,
+  "random_weight_norm": 0.9984281063079834,
+  "zero_bias_norm": 0.0,
+  "random_bias_norm": 0.11337197571992874
+}

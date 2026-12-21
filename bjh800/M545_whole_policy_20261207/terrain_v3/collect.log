@@ -1,0 +1,2 @@
+train {'requested': 4096, 'episodes': 4096, 'transitions': 769283, 'timestep_s': 0.25, 'seconds_since_start': 228.11134616658092}
+valid {'requested': 256, 'episodes': 256, 'transitions': 47751, 'timestep_s': 0.25, 'seconds_since_start': 260.15419464558363}

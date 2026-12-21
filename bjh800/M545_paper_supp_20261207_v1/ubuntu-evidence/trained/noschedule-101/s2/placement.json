@@ -1,0 +1,8 @@
+{
+  "rollouts": "ubuntu-ps CPU",
+  "learner": "bja100-4 A100",
+  "gpu": 3,
+  "remote_dir": "/media/fulei/M545_paper_supp_20261207_v1/gpu-side/noschedule-101-1796579154463700091",
+  "updates": 112,
+  "batches": 127
+}

@@ -1,0 +1,171 @@
+[
+  {
+    "epoch": 1,
+    "rollouts": 24,
+    "decisions": 663,
+    "substeps": 397920,
+    "successes": 13,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 13.641916319727898,
+    "validation": [
+      3,
+      10,
+      -129.3823138759017
+    ]
+  },
+  {
+    "epoch": 2,
+    "rollouts": 24,
+    "decisions": 652,
+    "substeps": 365740,
+    "successes": 10,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 35.52513746358454
+  },
+  {
+    "epoch": 3,
+    "rollouts": 24,
+    "decisions": 658,
+    "substeps": 383870,
+    "successes": 12,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 47.57914005406201
+  },
+  {
+    "epoch": 4,
+    "rollouts": 24,
+    "decisions": 727,
+    "substeps": 458870,
+    "successes": 17,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 60.089099237695336,
+    "validation": [
+      3,
+      10,
+      -129.4941059871322
+    ]
+  },
+  {
+    "epoch": 5,
+    "rollouts": 24,
+    "decisions": 723,
+    "substeps": 452940,
+    "successes": 16,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 82.45756611600518
+  },
+  {
+    "epoch": 6,
+    "rollouts": 24,
+    "decisions": 621,
+    "substeps": 336290,
+    "successes": 8,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 94.47178179770708
+  },
+  {
+    "epoch": 7,
+    "rollouts": 24,
+    "decisions": 662,
+    "substeps": 373080,
+    "successes": 11,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 106.74478729255497
+  },
+  {
+    "epoch": 8,
+    "rollouts": 24,
+    "decisions": 681,
+    "substeps": 394220,
+    "successes": 13,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 119.09529036469758,
+    "validation": [
+      3,
+      10,
+      -129.0692241034316
+    ]
+  },
+  {
+    "epoch": 9,
+    "rollouts": 24,
+    "decisions": 643,
+    "substeps": 362850,
+    "successes": 11,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 141.39050312153995
+  },
+  {
+    "epoch": 10,
+    "rollouts": 24,
+    "decisions": 682,
+    "substeps": 395960,
+    "successes": 12,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 153.73197931423783
+  },
+  {
+    "epoch": 11,
+    "rollouts": 24,
+    "decisions": 661,
+    "substeps": 397490,
+    "successes": 13,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 166.1452049612999
+  },
+  {
+    "epoch": 12,
+    "rollouts": 24,
+    "decisions": 642,
+    "substeps": 360980,
+    "successes": 11,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 178.18357610329986,
+    "validation": [
+      3,
+      10,
+      -128.68660039987753
+    ]
+  },
+  {
+    "epoch": 13,
+    "rollouts": 24,
+    "decisions": 665,
+    "substeps": 398780,
+    "successes": 13,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 200.25685852766037
+  },
+  {
+    "epoch": 14,
+    "rollouts": 24,
+    "decisions": 673,
+    "substeps": 400300,
+    "successes": 13,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 212.56042191013694
+  },
+  {
+    "epoch": 15,
+    "rollouts": 24,
+    "decisions": 696,
+    "substeps": 431860,
+    "successes": 16,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 226.503772335127
+  },
+  {
+    "epoch": 16,
+    "rollouts": 24,
+    "decisions": 693,
+    "substeps": 421350,
+    "successes": 15,
+    "device": "NVIDIA A100 80GB PCIe",
+    "duration_s": 238.85461520776153,
+    "validation": [
+      3,
+      10,
+      -128.68362832582832
+    ]
+  }
+]

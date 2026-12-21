@@ -1,0 +1,6656 @@
+{
+  "heldout": [
+    {
+      "seed": 952100,
+      "case": {
+        "width": 0.4705949358285524,
+        "depth": 0.9730583384365445,
+        "skew": 0.7900467994834907,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.6,
+        "x": 13.14120295837893,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27120,
+        "three_wheel_ticks": 7047,
+        "min_bucket_kN": 27.48207321076299,
+        "min_margin_m": 1.0602324144741522,
+        "peak_tilt": 1.9806981709821267,
+        "peak_vz": 0.12582353198390042,
+        "peak_az": 1.5558490521345938,
+        "failure": null,
+        "max_contact_migration_m": 1.1223547018594886,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952101,
+      "case": {
+        "width": 0.43899659232891697,
+        "depth": 0.8430340417458182,
+        "skew": -0.6926007742511229,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.20000000000002,
+        "x": 13.140267378943596,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27840,
+        "three_wheel_ticks": 6571,
+        "min_bucket_kN": 27.193119137362874,
+        "min_margin_m": 1.0860745434196997,
+        "peak_tilt": 1.993446475030101,
+        "peak_vz": 0.12606290899032987,
+        "peak_az": 1.550942377476593,
+        "failure": null,
+        "max_contact_migration_m": 1.1354149951192616,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952102,
+      "case": {
+        "width": 0.45179384437528114,
+        "depth": 0.8420739351297383,
+        "skew": 0.6657369040569584,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.25,
+        "x": 13.143625471308171,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27650,
+        "three_wheel_ticks": 7111,
+        "min_bucket_kN": 27.617487225893715,
+        "min_margin_m": 1.0528877053985073,
+        "peak_tilt": 2.1290843304805622,
+        "peak_vz": 0.12004736566616002,
+        "peak_az": 1.5774778012985549,
+        "failure": null,
+        "max_contact_migration_m": 1.1140849218195905,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952103,
+      "case": {
+        "width": 0.40142855751299245,
+        "depth": 0.522030589596658,
+        "skew": -0.6924708033814964,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.0,
+        "x": 13.15396337106587,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27200,
+        "three_wheel_ticks": 5834,
+        "min_bucket_kN": 27.790394031032587,
+        "min_margin_m": 0.9781845021948041,
+        "peak_tilt": 1.963644576867806,
+        "peak_vz": 0.12657357799434132,
+        "peak_az": 1.5519032153641201,
+        "failure": null,
+        "max_contact_migration_m": 1.0874299310603044,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952104,
+      "case": {
+        "width": 0.49183926688052615,
+        "depth": 0.7028499678583113,
+        "skew": -0.8431794628708154,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.95000000000002,
+        "x": 13.143423363785516,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27390,
+        "three_wheel_ticks": 6758,
+        "min_bucket_kN": 27.537635193758454,
+        "min_margin_m": 1.0866244568109433,
+        "peak_tilt": 2.089902720508296,
+        "peak_vz": 0.12155138115691477,
+        "peak_az": 1.552647179063201,
+        "failure": null,
+        "max_contact_migration_m": 1.1043242114730627,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952105,
+      "case": {
+        "width": 0.4790843628454904,
+        "depth": 0.5568735914595142,
+        "skew": -0.7108663280797526,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.15,
+        "x": 13.134422410182411,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27830,
+        "three_wheel_ticks": 6687,
+        "min_bucket_kN": 27.538496884140322,
+        "min_margin_m": 0.9068708585004036,
+        "peak_tilt": 2.10013381889441,
+        "peak_vz": 0.1252957552841436,
+        "peak_az": 1.5498085292463317,
+        "failure": null,
+        "max_contact_migration_m": 1.1145238046072998,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952106,
+      "case": {
+        "width": 0.34631396622289007,
+        "depth": 0.550424843202288,
+        "skew": 0.838656882027216,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 133.6,
+        "x": 13.153981624395547,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26720,
+        "three_wheel_ticks": 5746,
+        "min_bucket_kN": 27.4820732107583,
+        "min_margin_m": 1.003670463901057,
+        "peak_tilt": 1.9858874179882366,
+        "peak_vz": 0.12582353198390003,
+        "peak_az": 1.556681022707622,
+        "failure": null,
+        "max_contact_migration_m": 1.1392290738333701,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952107,
+      "case": {
+        "width": 0.5104610907812818,
+        "depth": 0.5864391983660162,
+        "skew": -0.7573960471409997,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "phase 5 未达到稳定切换条件",
+        "seconds": 87.3,
+        "x": 5.989336162060501,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1
+        ],
+        "landed": [
+          0
+        ],
+        "crossed_unloaded": [
+          0
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 17460,
+        "three_wheel_ticks": 4334,
+        "min_bucket_kN": 27.606737238182408,
+        "min_margin_m": 1.0295832903826134,
+        "peak_tilt": 2.22780570327217,
+        "peak_vz": 0.12387147994661155,
+        "peak_az": 1.5837056837776915,
+        "failure": null,
+        "max_contact_migration_m": 1.0732575683203156,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952108,
+      "case": {
+        "width": 0.6659795881905123,
+        "depth": 0.49326143955233004,
+        "skew": -0.7583360655328653,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.25,
+        "x": 13.15024522421494,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27850,
+        "three_wheel_ticks": 7397,
+        "min_bucket_kN": 27.55099922343613,
+        "min_margin_m": 0.9600387803189556,
+        "peak_tilt": 2.2733771359241763,
+        "peak_vz": 0.12263258898993892,
+        "peak_az": 1.582715835452807,
+        "failure": null,
+        "max_contact_migration_m": 1.0872651552321837,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952109,
+      "case": {
+        "width": 0.43006071853011674,
+        "depth": 0.7880111088141819,
+        "skew": 0.7304789667586843,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "phase 5 未达到稳定切换条件",
+        "seconds": 88.35000000000001,
+        "x": 6.22105763915024,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1
+        ],
+        "landed": [
+          1
+        ],
+        "crossed_unloaded": [
+          1
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 17670,
+        "three_wheel_ticks": 4503,
+        "min_bucket_kN": 27.636419292235693,
+        "min_margin_m": 1.0519467297636127,
+        "peak_tilt": 2.1540893188039747,
+        "peak_vz": 0.119798156413841,
+        "peak_az": 1.5868598615869567,
+        "failure": null,
+        "max_contact_migration_m": 1.1344121366716269,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952110,
+      "case": {
+        "width": 0.5444286347593322,
+        "depth": 0.8242978831052881,
+        "skew": 0.6824837813436336,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.85,
+        "x": 13.145778026466832,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27970,
+        "three_wheel_ticks": 7605,
+        "min_bucket_kN": 27.5591223045665,
+        "min_margin_m": 1.0023227488314583,
+        "peak_tilt": 2.3032709571354917,
+        "peak_vz": 0.11979815641383475,
+        "peak_az": 1.5740743533128803,
+        "failure": null,
+        "max_contact_migration_m": 1.1151902088213226,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952111,
+      "case": {
+        "width": 0.48658039810732023,
+        "depth": 1.003083781586016,
+        "skew": 0.6831771800822021,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.70000000000002,
+        "x": 13.1610653448799,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27740,
+        "three_wheel_ticks": 7308,
+        "min_bucket_kN": 27.636419292224556,
+        "min_margin_m": 1.0058053076691524,
+        "peak_tilt": 2.203174311410969,
+        "peak_vz": 0.12072999917507773,
+        "peak_az": 1.5762623046526167,
+        "failure": null,
+        "max_contact_migration_m": 1.1113847911047472,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952112,
+      "case": {
+        "width": 0.35312171264027203,
+        "depth": 0.7105505859261265,
+        "skew": 0.9076971151451805,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.55,
+        "x": 13.137313174303058,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27110,
+        "three_wheel_ticks": 6758,
+        "min_bucket_kN": 27.761365862323707,
+        "min_margin_m": 1.0907328854203189,
+        "peak_tilt": 2.070425964016987,
+        "peak_vz": 0.12620294640028565,
+        "peak_az": 1.5534445905976813,
+        "failure": null,
+        "max_contact_migration_m": 1.1159713340975896,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952113,
+      "case": {
+        "width": 0.3912924467352785,
+        "depth": 0.7924329844377835,
+        "skew": -0.832554471639006,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.65,
+        "x": 13.145710404291846,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27330,
+        "three_wheel_ticks": 6236,
+        "min_bucket_kN": 27.550999223431866,
+        "min_margin_m": 1.0235192759640621,
+        "peak_tilt": 2.024113496748183,
+        "peak_vz": 0.12263258898993669,
+        "peak_az": 1.5527081892361085,
+        "failure": null,
+        "max_contact_migration_m": 1.089521290714412,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952114,
+      "case": {
+        "width": 0.4711540254512252,
+        "depth": 0.9651328368758056,
+        "skew": -0.8890902893675522,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.55,
+        "x": 13.147555055451589,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26910,
+        "three_wheel_ticks": 6338,
+        "min_bucket_kN": 27.57769552236483,
+        "min_margin_m": 1.057057217243205,
+        "peak_tilt": 2.087574854340874,
+        "peak_vz": 0.11948889089260281,
+        "peak_az": 1.5842138775968673,
+        "failure": null,
+        "max_contact_migration_m": 1.0964326639204411,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952115,
+      "case": {
+        "width": 0.5980619408270541,
+        "depth": 0.5807740733004962,
+        "skew": -0.6934677612878777,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.9,
+        "x": 13.14070858907412,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27980,
+        "three_wheel_ticks": 6996,
+        "min_bucket_kN": 27.538496884131725,
+        "min_margin_m": 0.8810652815525685,
+        "peak_tilt": 2.18673741659007,
+        "peak_vz": 0.12529575528414236,
+        "peak_az": 1.5836124531323503,
+        "failure": null,
+        "max_contact_migration_m": 1.1517505349160584,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952116,
+      "case": {
+        "width": 0.3551482597454001,
+        "depth": 0.9726306893504675,
+        "skew": 0.6819440007253778,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.5,
+        "x": 13.151970203486474,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27700,
+        "three_wheel_ticks": 6847,
+        "min_bucket_kN": 27.617487225893765,
+        "min_margin_m": 1.0615551981341191,
+        "peak_tilt": 2.0887982248870873,
+        "peak_vz": 0.1213164758493703,
+        "peak_az": 1.5822028726527833,
+        "failure": null,
+        "max_contact_migration_m": 1.1210315503911967,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952117,
+      "case": {
+        "width": 0.5245637812110535,
+        "depth": 0.6857577879286437,
+        "skew": 0.7256729180721997,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.25,
+        "x": 13.158284055179431,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27450,
+        "three_wheel_ticks": 7119,
+        "min_bucket_kN": 27.600494894644033,
+        "min_margin_m": 0.9962307225593651,
+        "peak_tilt": 2.2560114025409286,
+        "peak_vz": 0.12363151655739223,
+        "peak_az": 1.5776591993049724,
+        "failure": null,
+        "max_contact_migration_m": 1.1191763119720404,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952118,
+      "case": {
+        "width": 0.6447925766837124,
+        "depth": 0.7703196815302202,
+        "skew": -0.8325865077508099,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.05,
+        "x": 13.153207857929967,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27610,
+        "three_wheel_ticks": 7382,
+        "min_bucket_kN": 27.57769552236342,
+        "min_margin_m": 0.955851589554787,
+        "peak_tilt": 2.225436165641226,
+        "peak_vz": 0.1194888908926209,
+        "peak_az": 1.583613719065579,
+        "failure": null,
+        "max_contact_migration_m": 1.1066160814248938,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952119,
+      "case": {
+        "width": 0.3281910957512072,
+        "depth": 1.0455878548228725,
+        "skew": -0.7051451995471641,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.9,
+        "x": 13.136608869949734,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26980,
+        "three_wheel_ticks": 5703,
+        "min_bucket_kN": 27.79039403103717,
+        "min_margin_m": 1.017166303851238,
+        "peak_tilt": 1.9636445768670634,
+        "peak_vz": 0.12657357799434202,
+        "peak_az": 1.5519032153642196,
+        "failure": null,
+        "max_contact_migration_m": 1.114211575525015,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952120,
+      "case": {
+        "width": 0.29658672753019344,
+        "depth": 0.7183938174456612,
+        "skew": 0.8097909042730682,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.4,
+        "x": 13.15513837255474,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26880,
+        "three_wheel_ticks": 5719,
+        "min_bucket_kN": 27.595281003075225,
+        "min_margin_m": 1.0100015703306457,
+        "peak_tilt": 1.9844427639243967,
+        "peak_vz": 0.1251834854934429,
+        "peak_az": 1.5490604967928356,
+        "failure": null,
+        "max_contact_migration_m": 1.1365311380102314,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952121,
+      "case": {
+        "width": 0.46393852821399195,
+        "depth": 0.9742419015821981,
+        "skew": -0.8022599708426392,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "phase 5 未达到稳定切换条件",
+        "seconds": 87.3,
+        "x": 6.01454832878866,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1
+        ],
+        "landed": [
+          0
+        ],
+        "crossed_unloaded": [
+          0
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 17460,
+        "three_wheel_ticks": 4276,
+        "min_bucket_kN": 27.55099922344327,
+        "min_margin_m": 0.8443351998363072,
+        "peak_tilt": 2.154612426202586,
+        "peak_vz": 0.12263258898993999,
+        "peak_az": 1.5846141948163888,
+        "failure": null,
+        "max_contact_migration_m": 1.0812968348646017,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952122,
+      "case": {
+        "width": 0.6617642280666678,
+        "depth": 1.0197475924671198,
+        "skew": -0.7346929349840278,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 140.9,
+        "x": 13.145487381884928,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 28180,
+        "three_wheel_ticks": 7491,
+        "min_bucket_kN": 27.55099922344116,
+        "min_margin_m": 0.9924825970181055,
+        "peak_tilt": 2.2284449412697516,
+        "peak_vz": 0.12263258898993787,
+        "peak_az": 1.5844151970109333,
+        "failure": null,
+        "max_contact_migration_m": 1.174525032814042,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952123,
+      "case": {
+        "width": 0.4558084178255905,
+        "depth": 0.5208277128153885,
+        "skew": -0.6642012972461255,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.15,
+        "x": 13.155798672814104,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27630,
+        "three_wheel_ticks": 6451,
+        "min_bucket_kN": 27.79039403103318,
+        "min_margin_m": 0.9075812410158488,
+        "peak_tilt": 2.0130994330372314,
+        "peak_vz": 0.12657357799434119,
+        "peak_az": 1.5558971662817729,
+        "failure": null,
+        "max_contact_migration_m": 1.0986650321498999,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952124,
+      "case": {
+        "width": 0.5683098983954744,
+        "depth": 0.6823588515154455,
+        "skew": 0.6741974330778601,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.5,
+        "x": 13.14372084041507,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27900,
+        "three_wheel_ticks": 7711,
+        "min_bucket_kN": 27.56601270965569,
+        "min_margin_m": 1.0023220722197248,
+        "peak_tilt": 2.303170531530427,
+        "peak_vz": 0.11979815641383866,
+        "peak_az": 1.5740771547909993,
+        "failure": null,
+        "max_contact_migration_m": 1.1151981955085422,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952125,
+      "case": {
+        "width": 0.6885025948297465,
+        "depth": 0.9894739400572874,
+        "skew": -0.6710452973887365,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 140.4,
+        "x": 13.137878410058512,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 28080,
+        "three_wheel_ticks": 7682,
+        "min_bucket_kN": 27.593589849727486,
+        "min_margin_m": 0.9474941123205249,
+        "peak_tilt": 2.0267972886886576,
+        "peak_vz": 0.12487673958069131,
+        "peak_az": 1.5542977459232816,
+        "failure": null,
+        "max_contact_migration_m": 1.1791689813063195,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952126,
+      "case": {
+        "width": 0.6027286702911394,
+        "depth": 0.641856315904036,
+        "skew": -0.8413063886057953,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.85,
+        "x": 13.143740078867369,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27370,
+        "three_wheel_ticks": 7273,
+        "min_bucket_kN": 27.399691802505508,
+        "min_margin_m": 0.8306754801660602,
+        "peak_tilt": 2.148141918034916,
+        "peak_vz": 0.11948889089260557,
+        "peak_az": 1.547910513096874,
+        "failure": null,
+        "max_contact_migration_m": 1.0638128258232051,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952127,
+      "case": {
+        "width": 0.6550023679987246,
+        "depth": 0.8474118568601956,
+        "skew": 0.8812750339946334,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.3,
+        "x": 13.15799494486439,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27860,
+        "three_wheel_ticks": 7962,
+        "min_bucket_kN": 27.550500239945848,
+        "min_margin_m": 0.9878579642857209,
+        "peak_tilt": 2.009729326374556,
+        "peak_vz": 0.12570154478286016,
+        "peak_az": 1.5873794892846511,
+        "failure": null,
+        "max_contact_migration_m": 1.1970598558370469,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952128,
+      "case": {
+        "width": 0.36384859394375163,
+        "depth": 0.9037878355636175,
+        "skew": -0.752926461724442,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.70000000000002,
+        "x": 13.159042170790256,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27540,
+        "three_wheel_ticks": 6441,
+        "min_bucket_kN": 27.53849688413647,
+        "min_margin_m": 0.9133242798782696,
+        "peak_tilt": 1.98671958499631,
+        "peak_vz": 0.12529575528413006,
+        "peak_az": 1.5503866512116227,
+        "failure": null,
+        "max_contact_migration_m": 1.1173596092766684,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952129,
+      "case": {
+        "width": 0.44764229147380796,
+        "depth": 0.8842914317207273,
+        "skew": 0.815928429044755,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.75,
+        "x": 13.150904489701059,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27350,
+        "three_wheel_ticks": 6754,
+        "min_bucket_kN": 27.662868889545845,
+        "min_margin_m": 1.022388817109122,
+        "peak_tilt": 2.149424833210194,
+        "peak_vz": 0.1261198573392905,
+        "peak_az": 1.55525760215344,
+        "failure": null,
+        "max_contact_migration_m": 1.1112840332958114,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952130,
+      "case": {
+        "width": 0.4331582160861002,
+        "depth": 0.7128283805776889,
+        "skew": 0.9057703092181151,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.0,
+        "x": 13.152399025880559,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27200,
+        "three_wheel_ticks": 6834,
+        "min_bucket_kN": 27.547616525167573,
+        "min_margin_m": 1.0761010709179417,
+        "peak_tilt": 1.9794009179832506,
+        "peak_vz": 0.1258725642754593,
+        "peak_az": 1.5574249370891713,
+        "failure": null,
+        "max_contact_migration_m": 1.136505280176159,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952131,
+      "case": {
+        "width": 0.5676141656899409,
+        "depth": 0.4874507982126462,
+        "skew": -0.8813733328686577,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.2,
+        "x": 13.157017266774828,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27240,
+        "three_wheel_ticks": 6640,
+        "min_bucket_kN": 27.577695522359495,
+        "min_margin_m": 1.0232237308573426,
+        "peak_tilt": 2.1437287731489074,
+        "peak_vz": 0.11948889089261122,
+        "peak_az": 1.553723617652786,
+        "failure": null,
+        "max_contact_migration_m": 1.093543978026862,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952132,
+      "case": {
+        "width": 0.3345692438854039,
+        "depth": 0.7026874435777409,
+        "skew": 0.7698550314050604,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.3,
+        "x": 13.144055365784828,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27460,
+        "three_wheel_ticks": 6550,
+        "min_bucket_kN": 27.636419292227494,
+        "min_margin_m": 1.0057216595057412,
+        "peak_tilt": 1.9931230441444567,
+        "peak_vz": 0.11979815641383568,
+        "peak_az": 1.554786429649233,
+        "failure": null,
+        "max_contact_migration_m": 1.1210941456021324,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952133,
+      "case": {
+        "width": 0.6619687173231954,
+        "depth": 0.8668828518335279,
+        "skew": 0.6989216269982825,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.4,
+        "x": 13.144837490470854,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27880,
+        "three_wheel_ticks": 7588,
+        "min_bucket_kN": 27.239793704729045,
+        "min_margin_m": 1.0237870607530377,
+        "peak_tilt": 2.402670630015117,
+        "peak_vz": 0.12518348549344863,
+        "peak_az": 1.5786138896758741,
+        "failure": null,
+        "max_contact_migration_m": 1.1818720567313863,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952134,
+      "case": {
+        "width": 0.515944623541823,
+        "depth": 0.9963056406284676,
+        "skew": -0.7416190143634487,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.55,
+        "x": 13.141025039897112,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27910,
+        "three_wheel_ticks": 7270,
+        "min_bucket_kN": 27.349122605642048,
+        "min_margin_m": 1.007928853294219,
+        "peak_tilt": 2.172951777004168,
+        "peak_vz": 0.12387147994661069,
+        "peak_az": 1.584672910518537,
+        "failure": null,
+        "max_contact_migration_m": 1.1142406461560554,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952135,
+      "case": {
+        "width": 0.3971136009085458,
+        "depth": 0.9250065579101615,
+        "skew": 0.6636757821768346,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.4,
+        "x": 13.155196917150125,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27880,
+        "three_wheel_ticks": 7000,
+        "min_bucket_kN": 27.617487225923114,
+        "min_margin_m": 1.05849278839487,
+        "peak_tilt": 2.1178156266757036,
+        "peak_vz": 0.1218544877136038,
+        "peak_az": 1.5766577703779279,
+        "failure": null,
+        "max_contact_migration_m": 1.1126409188786108,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952136,
+      "case": {
+        "width": 0.6790374674750439,
+        "depth": 0.8765659684036216,
+        "skew": 0.7542110004344441,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "下一控制周期预测失去有效支撑，仿真停在上一有效状态",
+        "seconds": 81.2,
+        "x": 7.5751253385808255,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          3
+        ],
+        "landed": [
+          0,
+          1
+        ],
+        "crossed_unloaded": [
+          0,
+          1
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 1,
+        "committed_substeps": 16240,
+        "three_wheel_ticks": 4623,
+        "min_bucket_kN": 27.662868889539766,
+        "min_margin_m": 1.0154507952205483,
+        "peak_tilt": 2.081058863538151,
+        "peak_vz": 0.1390451920669381,
+        "peak_az": 1.5691879548884884,
+        "failure": {
+          "t": 81.21000000000001,
+          "phase": 4,
+          "leg": 3,
+          "loads_kN": [
+            27.52230349691916,
+            33.62310483028601,
+            37.92227919696261,
+            0.0
+          ],
+          "bucket_kN": 0.0,
+          "tilt_deg": 0.2157743367519622
+        },
+        "max_contact_migration_m": 1.1887221269686787,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952137,
+      "case": {
+        "width": 0.34447039641403976,
+        "depth": 1.0440133156654436,
+        "skew": -0.7352715862280621,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.45000000000002,
+        "x": 13.142280240763329,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27490,
+        "three_wheel_ticks": 6176,
+        "min_bucket_kN": 27.538496884143314,
+        "min_margin_m": 1.0064301226251195,
+        "peak_tilt": 1.990884423805228,
+        "peak_vz": 0.12529575528412618,
+        "peak_az": 1.550368680543877,
+        "failure": null,
+        "max_contact_migration_m": 1.111332312247498,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952138,
+      "case": {
+        "width": 0.6280822169883999,
+        "depth": 0.6128842114882608,
+        "skew": -0.8532154147826998,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.15,
+        "x": 13.154345652980204,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27430,
+        "three_wheel_ticks": 7252,
+        "min_bucket_kN": 27.577695522364092,
+        "min_margin_m": 0.8551660490743611,
+        "peak_tilt": 2.1251867869606906,
+        "peak_vz": 0.11948889089261706,
+        "peak_az": 1.5475426326364157,
+        "failure": null,
+        "max_contact_migration_m": 1.1038553561692726,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952139,
+      "case": {
+        "width": 0.33201755597448324,
+        "depth": 0.7941795483417118,
+        "skew": 0.6894721488089187,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.95000000000002,
+        "x": 13.149443280567226,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27790,
+        "three_wheel_ticks": 6723,
+        "min_bucket_kN": 27.61748722587725,
+        "min_margin_m": 1.0741521950533512,
+        "peak_tilt": 2.044999506798333,
+        "peak_vz": 0.11702070093130539,
+        "peak_az": 1.5801049698502885,
+        "failure": null,
+        "max_contact_migration_m": 1.1254109015951645,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952140,
+      "case": {
+        "width": 0.38962589796721137,
+        "depth": 0.9938430138616372,
+        "skew": -0.6813476735314148,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.05,
+        "x": 13.161793566734236,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27610,
+        "three_wheel_ticks": 6265,
+        "min_bucket_kN": 27.790394031032456,
+        "min_margin_m": 0.9020866316832137,
+        "peak_tilt": 1.981337798370239,
+        "peak_vz": 0.1265735779943408,
+        "peak_az": 1.550829870938561,
+        "failure": null,
+        "max_contact_migration_m": 1.109234996338535,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952141,
+      "case": {
+        "width": 0.6464735468149521,
+        "depth": 0.9280686588908265,
+        "skew": 0.8350852667266886,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.6,
+        "x": 13.138075507998181,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27320,
+        "three_wheel_ticks": 7701,
+        "min_bucket_kN": 27.547616525166575,
+        "min_margin_m": 1.0840055076663897,
+        "peak_tilt": 2.0560737208636364,
+        "peak_vz": 0.12587256427546367,
+        "peak_az": 1.553468762645327,
+        "failure": null,
+        "max_contact_migration_m": 1.1541594020800432,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952142,
+      "case": {
+        "width": 0.5150382955080877,
+        "depth": 0.9334158403911479,
+        "skew": -0.7047226641855833,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 140.1,
+        "x": 13.138933492765764,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 28020,
+        "three_wheel_ticks": 7138,
+        "min_bucket_kN": 27.538496884139636,
+        "min_margin_m": 0.8530200951309107,
+        "peak_tilt": 2.130103983668776,
+        "peak_vz": 0.12529575528414352,
+        "peak_az": 1.5841353850827644,
+        "failure": null,
+        "max_contact_migration_m": 1.1154181089740276,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952143,
+      "case": {
+        "width": 0.5782258437824784,
+        "depth": 0.6815682449213745,
+        "skew": -0.8899235857164658,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.55,
+        "x": 13.147536539267762,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27310,
+        "three_wheel_ticks": 7465,
+        "min_bucket_kN": 27.554912385094962,
+        "min_margin_m": 0.9811176803300214,
+        "peak_tilt": 2.1012038221089893,
+        "peak_vz": 0.11966165326401244,
+        "peak_az": 1.553473025898057,
+        "failure": null,
+        "max_contact_migration_m": 1.0888841541911842,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952144,
+      "case": {
+        "width": 0.5676823742036609,
+        "depth": 0.8372808976555531,
+        "skew": -0.8130398667231091,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.35,
+        "x": 13.148822621908597,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27670,
+        "three_wheel_ticks": 7243,
+        "min_bucket_kN": 27.537635193764437,
+        "min_margin_m": 0.9860136351784433,
+        "peak_tilt": 2.228432730789469,
+        "peak_vz": 0.12155138115690614,
+        "peak_az": 1.5840051404052005,
+        "failure": null,
+        "max_contact_migration_m": 1.1041874917037104,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952145,
+      "case": {
+        "width": 0.5921495490714657,
+        "depth": 0.9719909362414223,
+        "skew": 0.6717946924145709,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "下一控制周期预测失去有效支撑，仿真停在上一有效状态",
+        "seconds": 82.3,
+        "x": 7.697123229000201,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          3
+        ],
+        "landed": [
+          0,
+          1
+        ],
+        "crossed_unloaded": [
+          0,
+          1
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 1,
+        "committed_substeps": 16460,
+        "three_wheel_ticks": 4959,
+        "min_bucket_kN": 27.636419292224613,
+        "min_margin_m": 1.0034288893276262,
+        "peak_tilt": 2.1670890522241644,
+        "peak_vz": 0.11979815641383336,
+        "peak_az": 1.550409198377066,
+        "failure": {
+          "t": 82.31000000000002,
+          "phase": 4,
+          "leg": 3,
+          "loads_kN": [
+            27.432752223528453,
+            33.54251261125898,
+            37.18155224802349,
+            0.0
+          ],
+          "bucket_kN": 0.0,
+          "tilt_deg": 0.21904252538665797
+        },
+        "max_contact_migration_m": 1.1038344824079327,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952146,
+      "case": {
+        "width": 0.31697144418311973,
+        "depth": 0.5804446975280338,
+        "skew": 0.77464413573051,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.9,
+        "x": 13.13984839460022,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27180,
+        "three_wheel_ticks": 5816,
+        "min_bucket_kN": 27.636419292236177,
+        "min_margin_m": 1.0764120738818643,
+        "peak_tilt": 2.0108244309630434,
+        "peak_vz": 0.11979815641383575,
+        "peak_az": 1.5564257732937623,
+        "failure": null,
+        "max_contact_migration_m": 1.128819730286129,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952147,
+      "case": {
+        "width": 0.6047958959775261,
+        "depth": 0.6884563169276802,
+        "skew": -0.890673607171384,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "下一控制周期预测失去有效支撑，仿真停在上一有效状态",
+        "seconds": 112.10000000000001,
+        "x": 9.747682222669308,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 1,
+        "committed_substeps": 22420,
+        "three_wheel_ticks": 6329,
+        "min_bucket_kN": 27.55491238509223,
+        "min_margin_m": 0.931627810653376,
+        "peak_tilt": 2.122727271806602,
+        "peak_vz": 0.11966165326401493,
+        "peak_az": 1.553297038694345,
+        "failure": {
+          "t": 112.12500000000001,
+          "phase": 4,
+          "leg": 3,
+          "loads_kN": [
+            29.06292209678265,
+            33.04106856305561,
+            36.54993342411248,
+            0.0
+          ],
+          "bucket_kN": 0.0,
+          "tilt_deg": 0.23950215480540823
+        },
+        "max_contact_migration_m": 1.1283290183963657,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952148,
+      "case": {
+        "width": 0.34551704475640566,
+        "depth": 0.5952687853484913,
+        "skew": 0.6758499128786568,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.8,
+        "x": 13.154580299085067,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27760,
+        "three_wheel_ticks": 6744,
+        "min_bucket_kN": 27.617487225888905,
+        "min_margin_m": 1.0626636190791894,
+        "peak_tilt": 2.040178172093601,
+        "peak_vz": 0.11702070093131245,
+        "peak_az": 1.5811747607192745,
+        "failure": null,
+        "max_contact_migration_m": 1.1269886620811924,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952149,
+      "case": {
+        "width": 0.6939877330421272,
+        "depth": 0.5580455641217326,
+        "skew": 0.8815816978281887,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.65,
+        "x": 13.152978277908765,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27530,
+        "three_wheel_ticks": 7997,
+        "min_bucket_kN": 27.55050023995494,
+        "min_margin_m": 0.9824161944926519,
+        "peak_tilt": 1.9999644209618397,
+        "peak_vz": 0.12570154478286266,
+        "peak_az": 1.5530198355907687,
+        "failure": null,
+        "max_contact_migration_m": 1.1970598558369885,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952150,
+      "case": {
+        "width": 0.6921504559834106,
+        "depth": 0.5059358986658242,
+        "skew": -0.8780874156316574,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.4,
+        "x": 13.156199984543584,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27280,
+        "three_wheel_ticks": 7450,
+        "min_bucket_kN": 27.554912385095566,
+        "min_margin_m": 0.8138381165206545,
+        "peak_tilt": 2.1655700771757895,
+        "peak_vz": 0.11966165326401547,
+        "peak_az": 1.5510060781850392,
+        "failure": null,
+        "max_contact_migration_m": 1.093620379976015,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952151,
+      "case": {
+        "width": 0.5049065530024621,
+        "depth": 0.990877548847344,
+        "skew": -0.6930038125382096,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.9,
+        "x": 13.146996399279358,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27980,
+        "three_wheel_ticks": 7102,
+        "min_bucket_kN": 27.53849688414383,
+        "min_margin_m": 0.8926191940961519,
+        "peak_tilt": 2.1265691667413806,
+        "peak_vz": 0.12529575528414313,
+        "peak_az": 1.5835902882030735,
+        "failure": null,
+        "max_contact_migration_m": 1.1097763590981484,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952152,
+      "case": {
+        "width": 0.5427018878637696,
+        "depth": 1.007922751606092,
+        "skew": -0.8263036968185233,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.55,
+        "x": 13.154707232562375,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27510,
+        "three_wheel_ticks": 7189,
+        "min_bucket_kN": 27.562597159708876,
+        "min_margin_m": 0.8666817249838099,
+        "peak_tilt": 2.167509532943079,
+        "peak_vz": 0.11988876947934249,
+        "peak_az": 1.5843397152632375,
+        "failure": null,
+        "max_contact_migration_m": 1.0883421516866854,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952153,
+      "case": {
+        "width": 0.3263249602790312,
+        "depth": 0.8087723079654574,
+        "skew": 0.887880300473868,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.55,
+        "x": 13.143387469266647,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27110,
+        "three_wheel_ticks": 6565,
+        "min_bucket_kN": 27.761365862322155,
+        "min_margin_m": 1.1116288492783677,
+        "peak_tilt": 2.085359184795002,
+        "peak_vz": 0.1262029464002841,
+        "peak_az": 1.5534445905977494,
+        "failure": null,
+        "max_contact_migration_m": 1.1477779519167695,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952154,
+      "case": {
+        "width": 0.4185885627319717,
+        "depth": 0.8116174085536976,
+        "skew": -0.9045002740458779,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.9,
+        "x": 13.154014656811839,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26980,
+        "three_wheel_ticks": 6144,
+        "min_bucket_kN": 27.577695522360056,
+        "min_margin_m": 1.0337583599011373,
+        "peak_tilt": 2.0819354908229997,
+        "peak_vz": 0.11948889089260932,
+        "peak_az": 1.5838032296049926,
+        "failure": null,
+        "max_contact_migration_m": 1.1012774520020343,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952155,
+      "case": {
+        "width": 0.39239850745619403,
+        "depth": 0.6624230772169487,
+        "skew": 0.8553782537801241,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.05,
+        "x": 13.13907122006068,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27010,
+        "three_wheel_ticks": 6542,
+        "min_bucket_kN": 27.662868889535996,
+        "min_margin_m": 1.1033721083136225,
+        "peak_tilt": 1.952979852431829,
+        "peak_vz": 0.12611985733928371,
+        "peak_az": 1.5574740314504543,
+        "failure": null,
+        "max_contact_migration_m": 1.1231717417360143,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952156,
+      "case": {
+        "width": 0.3181173494949611,
+        "depth": 0.8514953456431622,
+        "skew": 0.6609751912929231,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.15,
+        "x": 13.159076245448606,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27830,
+        "three_wheel_ticks": 6521,
+        "min_bucket_kN": 27.622648105448633,
+        "min_margin_m": 0.9638185025763292,
+        "peak_tilt": 2.040564057359011,
+        "peak_vz": 0.1231285579878558,
+        "peak_az": 1.5809509116383873,
+        "failure": null,
+        "max_contact_migration_m": 1.1191132576294396,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952157,
+      "case": {
+        "width": 0.6836105790727118,
+        "depth": 0.7724799279574339,
+        "skew": -0.741556625855246,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 140.15,
+        "x": 13.141269479706683,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 28030,
+        "three_wheel_ticks": 7668,
+        "min_bucket_kN": 27.550999223442723,
+        "min_margin_m": 0.9722750900365098,
+        "peak_tilt": 2.229387970092391,
+        "peak_vz": 0.12263258898993505,
+        "peak_az": 1.5843644081610888,
+        "failure": null,
+        "max_contact_migration_m": 1.1121280985700117,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952158,
+      "case": {
+        "width": 0.4696085749340055,
+        "depth": 0.9289380096576836,
+        "skew": -0.9005183899806036,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.4,
+        "x": 13.142476967475664,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27280,
+        "three_wheel_ticks": 7087,
+        "min_bucket_kN": 27.57769552236119,
+        "min_margin_m": 0.855197378987862,
+        "peak_tilt": 2.1106922641933625,
+        "peak_vz": 0.1194888908926122,
+        "peak_az": 1.5842634687110957,
+        "failure": null,
+        "max_contact_migration_m": 1.1886735461121405,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952159,
+      "case": {
+        "width": 0.3178133481773788,
+        "depth": 0.7888824004581254,
+        "skew": -0.757097763164946,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.3,
+        "x": 13.157464629424915,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27060,
+        "three_wheel_ticks": 5930,
+        "min_bucket_kN": 27.53849688414161,
+        "min_margin_m": 0.9343090379832913,
+        "peak_tilt": 1.9550318773775008,
+        "peak_vz": 0.12529575528413964,
+        "peak_az": 1.5510327467159222,
+        "failure": null,
+        "max_contact_migration_m": 1.0967800094583058,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952160,
+      "case": {
+        "width": 0.49567043926898313,
+        "depth": 0.5318055984775067,
+        "skew": 0.7467558168738242,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.5,
+        "x": 13.13891801824355,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27500,
+        "three_wheel_ticks": 6953,
+        "min_bucket_kN": 27.600494894641724,
+        "min_margin_m": 0.9685468516698996,
+        "peak_tilt": 2.2056624039859853,
+        "peak_vz": 0.12363151655738518,
+        "peak_az": 1.5827330036105431,
+        "failure": null,
+        "max_contact_migration_m": 1.1229667567519384,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952161,
+      "case": {
+        "width": 0.49243914803282574,
+        "depth": 0.7741172670999908,
+        "skew": -0.8104361047968658,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "phase 5 未达到稳定切换条件",
+        "seconds": 87.5,
+        "x": 6.049949601269519,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1
+        ],
+        "landed": [
+          0
+        ],
+        "crossed_unloaded": [
+          0
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 17500,
+        "three_wheel_ticks": 4331,
+        "min_bucket_kN": 27.5376351937588,
+        "min_margin_m": 0.8716139543940372,
+        "peak_tilt": 2.1880106566664335,
+        "peak_vz": 0.12155138115692099,
+        "peak_az": 1.5836559240540413,
+        "failure": null,
+        "max_contact_migration_m": 1.078795167174725,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952162,
+      "case": {
+        "width": 0.39055589479812697,
+        "depth": 0.71325306096455,
+        "skew": -0.8564195903593171,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.0,
+        "x": 13.159050868935092,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27200,
+        "three_wheel_ticks": 6757,
+        "min_bucket_kN": 27.537635193762796,
+        "min_margin_m": 0.8259626872833535,
+        "peak_tilt": 2.0479597339525593,
+        "peak_vz": 0.12155138115692674,
+        "peak_az": 1.5545260955748836,
+        "failure": null,
+        "max_contact_migration_m": 1.2552181106001072,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952163,
+      "case": {
+        "width": 0.41809169726824186,
+        "depth": 0.5368910520453856,
+        "skew": 0.6955390065912952,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.4,
+        "x": 13.126233784880059,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27680,
+        "three_wheel_ticks": 6601,
+        "min_bucket_kN": 27.634940097190285,
+        "min_margin_m": 1.0220692509136666,
+        "peak_tilt": 2.0959741310999687,
+        "peak_vz": 0.11764864920245202,
+        "peak_az": 1.581466030787065,
+        "failure": null,
+        "max_contact_migration_m": 1.1274232649929923,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952164,
+      "case": {
+        "width": 0.6147825473842219,
+        "depth": 0.8304497121680977,
+        "skew": 0.6936481855576748,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.1,
+        "x": 13.15986798340185,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27620,
+        "three_wheel_ticks": 7603,
+        "min_bucket_kN": 27.476171406831003,
+        "min_margin_m": 0.9959214417016253,
+        "peak_tilt": 2.2746397160342546,
+        "peak_vz": 0.12363151655738096,
+        "peak_az": 1.5791304812658942,
+        "failure": null,
+        "max_contact_migration_m": 1.1269882263493565,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952165,
+      "case": {
+        "width": 0.6735623155832189,
+        "depth": 0.9925867652617899,
+        "skew": 0.8995888589700736,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.0,
+        "x": 13.16400936098544,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27600,
+        "three_wheel_ticks": 7572,
+        "min_bucket_kN": 27.450312578785443,
+        "min_margin_m": 0.9861747931537164,
+        "peak_tilt": 2.1447930719131687,
+        "peak_vz": 0.12541404623950989,
+        "peak_az": 1.5816043356533624,
+        "failure": null,
+        "max_contact_migration_m": 1.1418087564589263,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952166,
+      "case": {
+        "width": 0.5963743903808643,
+        "depth": 0.9258002210980105,
+        "skew": 0.7930643221416793,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.45000000000002,
+        "x": 13.161826424342037,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27690,
+        "three_wheel_ticks": 7426,
+        "min_bucket_kN": 27.662868889545226,
+        "min_margin_m": 1.0225310885186853,
+        "peak_tilt": 1.9937583678849895,
+        "peak_vz": 0.1261198573392888,
+        "peak_az": 1.5577368392823006,
+        "failure": null,
+        "max_contact_migration_m": 1.1384245522843612,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952167,
+      "case": {
+        "width": 0.5574443044009652,
+        "depth": 0.7149301025992267,
+        "skew": -0.8232803254840089,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.9,
+        "x": 13.158305626357102,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27580,
+        "three_wheel_ticks": 7198,
+        "min_bucket_kN": 27.537635193758035,
+        "min_margin_m": 0.8758295538694525,
+        "peak_tilt": 2.1930842916296736,
+        "peak_vz": 0.12155138115690341,
+        "peak_az": 1.5840106000952665,
+        "failure": null,
+        "max_contact_migration_m": 1.0877192370236526,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952168,
+      "case": {
+        "width": 0.4360079425395005,
+        "depth": 0.5556679623236129,
+        "skew": -0.744952156389515,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.3,
+        "x": 13.142520557357617,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27660,
+        "three_wheel_ticks": 6608,
+        "min_bucket_kN": 27.593589849722537,
+        "min_margin_m": 0.90417324876078,
+        "peak_tilt": 2.152313534364421,
+        "peak_vz": 0.12487673958069273,
+        "peak_az": 1.5851390425060945,
+        "failure": null,
+        "max_contact_migration_m": 1.1149063333786977,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952169,
+      "case": {
+        "width": 0.3834111593105422,
+        "depth": 0.6008410358312728,
+        "skew": -0.9072188214572449,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.25,
+        "x": 13.143364671559647,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26850,
+        "three_wheel_ticks": 6203,
+        "min_bucket_kN": 27.577695522362934,
+        "min_margin_m": 1.0629327251488327,
+        "peak_tilt": 2.060432793061779,
+        "peak_vz": 0.11948889089260384,
+        "peak_az": 1.5840458588136346,
+        "failure": null,
+        "max_contact_migration_m": 1.105467091942615,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952170,
+      "case": {
+        "width": 0.5678499559037665,
+        "depth": 0.6574186252888998,
+        "skew": 0.7474677506196894,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.05,
+        "x": 13.148208746110091,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27410,
+        "three_wheel_ticks": 7524,
+        "min_bucket_kN": 27.595281003066532,
+        "min_margin_m": 1.0166913028556888,
+        "peak_tilt": 2.2899656241553057,
+        "peak_vz": 0.1251834854934411,
+        "peak_az": 1.581916317912222,
+        "failure": null,
+        "max_contact_migration_m": 1.1258657101635041,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952171,
+      "case": {
+        "width": 0.6629497892675698,
+        "depth": 0.5558909770353084,
+        "skew": 0.8928098097746537,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.1,
+        "x": 13.156190705664452,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27420,
+        "three_wheel_ticks": 7848,
+        "min_bucket_kN": 27.550500239961174,
+        "min_margin_m": 0.9842039085591912,
+        "peak_tilt": 1.998531547162328,
+        "peak_vz": 0.12570154478286308,
+        "peak_az": 1.555358405607161,
+        "failure": null,
+        "max_contact_migration_m": 1.1964438752490505,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952172,
+      "case": {
+        "width": 0.45610021254707755,
+        "depth": 0.8355728905745903,
+        "skew": 0.6633953823572363,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.5,
+        "x": 13.13850965686086,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27700,
+        "three_wheel_ticks": 7130,
+        "min_bucket_kN": 27.617487225885494,
+        "min_margin_m": 1.0527352251476807,
+        "peak_tilt": 2.128551946432323,
+        "peak_vz": 0.12004731364944088,
+        "peak_az": 1.5774740827616542,
+        "failure": null,
+        "max_contact_migration_m": 1.114087653589881,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952173,
+      "case": {
+        "width": 0.3918693911734643,
+        "depth": 0.7814155091391295,
+        "skew": 0.734435290851929,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "phase 5 未达到稳定切换条件",
+        "seconds": 87.8,
+        "x": 6.057921412686808,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1
+        ],
+        "landed": [
+          1
+        ],
+        "crossed_unloaded": [
+          1
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 17560,
+        "three_wheel_ticks": 4329,
+        "min_bucket_kN": 27.636419292234404,
+        "min_margin_m": 1.1057929201861831,
+        "peak_tilt": 2.123146271980499,
+        "peak_vz": 0.11979815641383497,
+        "peak_az": 1.588019071088945,
+        "failure": null,
+        "max_contact_migration_m": 1.1413578326511988,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952174,
+      "case": {
+        "width": 0.6491387359443319,
+        "depth": 0.9173768795876147,
+        "skew": 0.7488336947268395,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.05,
+        "x": 13.145973236173122,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27810,
+        "three_wheel_ticks": 7654,
+        "min_bucket_kN": 27.4820732107614,
+        "min_margin_m": 1.003020775622841,
+        "peak_tilt": 2.1916572443204996,
+        "peak_vz": 0.12582353198390234,
+        "peak_az": 1.5865829252558847,
+        "failure": null,
+        "max_contact_migration_m": 1.1611434423265328,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952175,
+      "case": {
+        "width": 0.393578275398516,
+        "depth": 0.6026256287287475,
+        "skew": -0.7152462186656556,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.0,
+        "x": 13.157500093320476,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27200,
+        "three_wheel_ticks": 5963,
+        "min_bucket_kN": 27.530310501860242,
+        "min_margin_m": 0.9313870301643247,
+        "peak_tilt": 1.9586583451941464,
+        "peak_vz": 0.12606290899033187,
+        "peak_az": 1.5511553946932644,
+        "failure": null,
+        "max_contact_migration_m": 1.0861195413212015,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952176,
+      "case": {
+        "width": 0.500892946584625,
+        "depth": 0.8076424778424413,
+        "skew": -0.7771751349463432,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "phase 5 未达到稳定切换条件",
+        "seconds": 87.4,
+        "x": 5.9856596110975095,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1
+        ],
+        "landed": [
+          0
+        ],
+        "crossed_unloaded": [
+          0
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 17480,
+        "three_wheel_ticks": 4266,
+        "min_bucket_kN": 27.60673723819073,
+        "min_margin_m": 0.8998383507012823,
+        "peak_tilt": 2.1982828324577697,
+        "peak_vz": 0.12387147994661354,
+        "peak_az": 1.5837400021893397,
+        "failure": null,
+        "max_contact_migration_m": 1.0779431815114935,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952177,
+      "case": {
+        "width": 0.3037635452352763,
+        "depth": 0.5604924071434718,
+        "skew": 0.6965209711508334,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.3,
+        "x": 13.155654602462967,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27660,
+        "three_wheel_ticks": 6652,
+        "min_bucket_kN": 27.61748722592564,
+        "min_margin_m": 1.039060550105651,
+        "peak_tilt": 2.0569749787694787,
+        "peak_vz": 0.11702070093131318,
+        "peak_az": 1.5843055175968384,
+        "failure": null,
+        "max_contact_migration_m": 1.1309593113758083,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952178,
+      "case": {
+        "width": 0.6739691730719373,
+        "depth": 0.8625729558806147,
+        "skew": 0.781470051958754,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.05,
+        "x": 13.143548721612142,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27810,
+        "three_wheel_ticks": 7987,
+        "min_bucket_kN": 27.761365862332983,
+        "min_margin_m": 1.0029064574159048,
+        "peak_tilt": 2.0886350872279724,
+        "peak_vz": 0.12620294640028715,
+        "peak_az": 1.5894043007881689,
+        "failure": null,
+        "max_contact_migration_m": 1.1793154823589858,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952179,
+      "case": {
+        "width": 0.37310021187191306,
+        "depth": 0.6464455167624616,
+        "skew": -0.7961742994139417,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.85,
+        "x": 13.146253680047094,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27370,
+        "three_wheel_ticks": 6259,
+        "min_bucket_kN": 27.606737238179534,
+        "min_margin_m": 1.0679164592233032,
+        "peak_tilt": 1.9918129404954779,
+        "peak_vz": 0.12387147994660926,
+        "peak_az": 1.5533926213900995,
+        "failure": null,
+        "max_contact_migration_m": 1.1059645696000862,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952180,
+      "case": {
+        "width": 0.4787987047313682,
+        "depth": 0.6423072590250949,
+        "skew": 0.7874296110132071,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "下一控制周期预测失去有效支撑，仿真停在上一有效状态",
+        "seconds": 79.9,
+        "x": 7.616446382981316,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          3
+        ],
+        "landed": [
+          0,
+          1
+        ],
+        "crossed_unloaded": [
+          0,
+          1
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 1,
+        "committed_substeps": 15980,
+        "three_wheel_ticks": 4134,
+        "min_bucket_kN": 27.595281003082025,
+        "min_margin_m": 1.0218752691640487,
+        "peak_tilt": 2.0241742754775944,
+        "peak_vz": 0.12518348549344185,
+        "peak_az": 1.5904007588621358,
+        "failure": {
+          "t": 79.91000000000001,
+          "phase": 4,
+          "leg": 3,
+          "loads_kN": [
+            27.676017581677478,
+            33.46814497777842,
+            38.05890565490508,
+            0.0
+          ],
+          "bucket_kN": 0.0,
+          "tilt_deg": 0.1778710382823412
+        },
+        "max_contact_migration_m": 1.1476869803228407,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952181,
+      "case": {
+        "width": 0.36884947273282714,
+        "depth": 0.9711834599153566,
+        "skew": 0.8728566687576285,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.65,
+        "x": 13.139994600833656,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27130,
+        "three_wheel_ticks": 6747,
+        "min_bucket_kN": 27.761365862318733,
+        "min_margin_m": 1.0767945254596825,
+        "peak_tilt": 1.9741518181827564,
+        "peak_vz": 0.126202946400289,
+        "peak_az": 1.5569387302999171,
+        "failure": null,
+        "max_contact_migration_m": 1.1227757066854454,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952182,
+      "case": {
+        "width": 0.4762902251673339,
+        "depth": 0.8300605793473754,
+        "skew": 0.790655407181111,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.1,
+        "x": 13.152929974201998,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27220,
+        "three_wheel_ticks": 6884,
+        "min_bucket_kN": 27.482073210763485,
+        "min_margin_m": 1.0895158373769982,
+        "peak_tilt": 1.9677243168410108,
+        "peak_vz": 0.12582353198389395,
+        "peak_az": 1.5529712371142634,
+        "failure": null,
+        "max_contact_migration_m": 1.1292241708144959,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952183,
+      "case": {
+        "width": 0.5916267853500854,
+        "depth": 1.0199979529320595,
+        "skew": -0.7519313817892745,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.3,
+        "x": 13.146222814834129,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27860,
+        "three_wheel_ticks": 7662,
+        "min_bucket_kN": 27.550999223444922,
+        "min_margin_m": 0.9495325638101847,
+        "peak_tilt": 2.218217791139836,
+        "peak_vz": 0.12263258898993709,
+        "peak_az": 1.5829004025433129,
+        "failure": null,
+        "max_contact_migration_m": 1.1121497534889582,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952184,
+      "case": {
+        "width": 0.5496119256292986,
+        "depth": 1.0161978212957292,
+        "skew": -0.8618653428685891,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.9,
+        "x": 13.154091950594447,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27380,
+        "three_wheel_ticks": 6941,
+        "min_bucket_kN": 27.577695522358923,
+        "min_margin_m": 1.0860284665840998,
+        "peak_tilt": 2.0854896492723074,
+        "peak_vz": 0.1194888908926106,
+        "peak_az": 1.552518872668761,
+        "failure": null,
+        "max_contact_migration_m": 1.1025869952159546,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952185,
+      "case": {
+        "width": 0.6424260631885288,
+        "depth": 1.0049255618869757,
+        "skew": -0.8567285160679489,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.05,
+        "x": 13.133725456499011,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27210,
+        "three_wheel_ticks": 7344,
+        "min_bucket_kN": 27.55491238510204,
+        "min_margin_m": 0.8847805477044787,
+        "peak_tilt": 2.077403112486371,
+        "peak_vz": 0.11966165326401283,
+        "peak_az": 1.5530731486807439,
+        "failure": null,
+        "max_contact_migration_m": 1.1246324517958073,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952186,
+      "case": {
+        "width": 0.6837998991247469,
+        "depth": 0.9436805540518589,
+        "skew": 0.7292949718184515,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.4,
+        "x": 13.141296704034454,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27880,
+        "three_wheel_ticks": 7564,
+        "min_bucket_kN": 27.482073210759193,
+        "min_margin_m": 1.021741701036318,
+        "peak_tilt": 2.0807753798630304,
+        "peak_vz": 0.1258235319839036,
+        "peak_az": 1.5888454415057367,
+        "failure": null,
+        "max_contact_migration_m": 1.1789601528451488,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952187,
+      "case": {
+        "width": 0.445549013419687,
+        "depth": 0.6431301033634143,
+        "skew": 0.7709485582699318,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.45,
+        "x": 13.149853709273287,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27290,
+        "three_wheel_ticks": 6637,
+        "min_bucket_kN": 27.59528100307784,
+        "min_margin_m": 1.039643626857523,
+        "peak_tilt": 2.037051546234351,
+        "peak_vz": 0.12518348549344568,
+        "peak_az": 1.5896742845877259,
+        "failure": null,
+        "max_contact_migration_m": 1.1474588921192026,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952188,
+      "case": {
+        "width": 0.3778608671251071,
+        "depth": 0.7470867973149119,
+        "skew": 0.7809677268910045,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.35,
+        "x": 13.154007504161497,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27070,
+        "three_wheel_ticks": 6286,
+        "min_bucket_kN": 27.59528100307862,
+        "min_margin_m": 1.092248093304015,
+        "peak_tilt": 1.9893922316114614,
+        "peak_vz": 0.12518348549344172,
+        "peak_az": 1.5909782443935865,
+        "failure": null,
+        "max_contact_migration_m": 1.1493140726090911,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952189,
+      "case": {
+        "width": 0.5506318309154588,
+        "depth": 0.9870341656433075,
+        "skew": 0.9061703759123021,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.45000000000002,
+        "x": 13.167097716759775,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27490,
+        "three_wheel_ticks": 7349,
+        "min_bucket_kN": 27.550500239955085,
+        "min_margin_m": 1.0092147738041304,
+        "peak_tilt": 2.1015282286345864,
+        "peak_vz": 0.12570154478285794,
+        "peak_az": 1.5855327581732852,
+        "failure": null,
+        "max_contact_migration_m": 1.1486139980479513,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952190,
+      "case": {
+        "width": 0.6388373130915497,
+        "depth": 0.7365205989975561,
+        "skew": -0.909699916373328,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.55,
+        "x": 13.159957197024344,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27310,
+        "three_wheel_ticks": 7587,
+        "min_bucket_kN": 27.542437794461897,
+        "min_margin_m": 0.9525015176879824,
+        "peak_tilt": 2.115830810914964,
+        "peak_vz": 0.1210758599446558,
+        "peak_az": 1.5527245285235525,
+        "failure": null,
+        "max_contact_migration_m": 1.125144030017701,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952191,
+      "case": {
+        "width": 0.4713653754154741,
+        "depth": 0.8710379958962957,
+        "skew": -0.8981713453829813,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.45,
+        "x": 13.150278528451642,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27290,
+        "three_wheel_ticks": 7093,
+        "min_bucket_kN": 27.577695522358784,
+        "min_margin_m": 0.8367247063648147,
+        "peak_tilt": 2.106868737029565,
+        "peak_vz": 0.11948889089261329,
+        "peak_az": 1.5849622909996153,
+        "failure": null,
+        "max_contact_migration_m": 1.2155378300812472,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952192,
+      "case": {
+        "width": 0.5326059792328894,
+        "depth": 0.784090925136175,
+        "skew": -0.7451709419527623,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.3,
+        "x": 13.140730509965973,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27860,
+        "three_wheel_ticks": 7309,
+        "min_bucket_kN": 27.12783121238366,
+        "min_margin_m": 1.0159068598146592,
+        "peak_tilt": 2.2538904252907654,
+        "peak_vz": 0.1238714799466117,
+        "peak_az": 1.5834413366553806,
+        "failure": null,
+        "max_contact_migration_m": 1.1080917346038142,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952193,
+      "case": {
+        "width": 0.5106133154948745,
+        "depth": 0.8262033647271332,
+        "skew": 0.7590378994759289,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "phase 5 未达到稳定切换条件",
+        "seconds": 87.0,
+        "x": 6.350893871634062,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1
+        ],
+        "landed": [
+          1
+        ],
+        "crossed_unloaded": [
+          1
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 17400,
+        "three_wheel_ticks": 4449,
+        "min_bucket_kN": 27.575467927986477,
+        "min_margin_m": 1.0557697997977855,
+        "peak_tilt": 2.2279023973609173,
+        "peak_vz": 0.12518348549344524,
+        "peak_az": 1.5834305449232566,
+        "failure": null,
+        "max_contact_migration_m": 1.1283546189334417,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952194,
+      "case": {
+        "width": 0.49960831783907966,
+        "depth": 1.003006574401426,
+        "skew": 0.763343451174511,
+        "side": 0
+      },
+      "result": {
+        "ok": false,
+        "parked": false,
+        "reason": "phase 5 未达到稳定切换条件",
+        "seconds": 87.0,
+        "x": 6.3513796457834335,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1
+        ],
+        "landed": [
+          1
+        ],
+        "crossed_unloaded": [
+          1
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 17400,
+        "three_wheel_ticks": 4440,
+        "min_bucket_kN": 27.560930893162382,
+        "min_margin_m": 1.058151092483502,
+        "peak_tilt": 2.218632877596114,
+        "peak_vz": 0.12518348549344518,
+        "peak_az": 1.5834733406438115,
+        "failure": null,
+        "max_contact_migration_m": 1.128494549316473,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952195,
+      "case": {
+        "width": 0.5975215739205899,
+        "depth": 0.8013527822528529,
+        "skew": 0.8807093346863657,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.65,
+        "x": 13.150719296888841,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27330,
+        "three_wheel_ticks": 7584,
+        "min_bucket_kN": 27.41487978458227,
+        "min_margin_m": 0.9839928137675843,
+        "peak_tilt": 1.991425710838884,
+        "peak_vz": 0.1256875290143364,
+        "peak_az": 1.5537413324541993,
+        "failure": null,
+        "max_contact_migration_m": 1.1765596509563223,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952196,
+      "case": {
+        "width": 0.6911434146959888,
+        "depth": 0.7442782272095855,
+        "skew": -0.874892692501023,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.1,
+        "x": 13.137693478781962,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27620,
+        "three_wheel_ticks": 7941,
+        "min_bucket_kN": 27.54243779445721,
+        "min_margin_m": 0.9670321036739127,
+        "peak_tilt": 2.080675042025419,
+        "peak_vz": 0.12107585994465164,
+        "peak_az": 1.5554461392349084,
+        "failure": null,
+        "max_contact_migration_m": 1.1290655227528723,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952197,
+      "case": {
+        "width": 0.3407353491446848,
+        "depth": 0.7998901776218359,
+        "skew": -0.6579668145319904,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.95000000000002,
+        "x": 13.157875234720414,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27590,
+        "three_wheel_ticks": 6234,
+        "min_bucket_kN": 27.934569753644045,
+        "min_margin_m": 0.9056941608854407,
+        "peak_tilt": 1.992640530521936,
+        "peak_vz": 0.12655437331088956,
+        "peak_az": 1.5508166460564616,
+        "failure": null,
+        "max_contact_migration_m": 1.1381736950972405,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952198,
+      "case": {
+        "width": 0.44336198482150857,
+        "depth": 0.8273272623306485,
+        "skew": 0.8996859366748688,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.85,
+        "x": 13.156528169114486,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27170,
+        "three_wheel_ticks": 6883,
+        "min_bucket_kN": 27.5476165251688,
+        "min_margin_m": 1.0754020876005936,
+        "peak_tilt": 1.994389989990412,
+        "peak_vz": 0.12587256427546697,
+        "peak_az": 1.5898885339387845,
+        "failure": null,
+        "max_contact_migration_m": 1.1509627460441527,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952199,
+      "case": {
+        "width": 0.3253517382901104,
+        "depth": 0.575384881053752,
+        "skew": 0.7841639026173808,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.75,
+        "x": 13.138151998495765,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26950,
+        "three_wheel_ticks": 5862,
+        "min_bucket_kN": 27.600494894641187,
+        "min_margin_m": 1.090790503257004,
+        "peak_tilt": 2.021673282406502,
+        "peak_vz": 0.12363151655738432,
+        "peak_az": 1.5912146367956637,
+        "failure": null,
+        "max_contact_migration_m": 1.1482071962441442,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952200,
+      "case": {
+        "width": 0.5842731691708387,
+        "depth": 0.9718466360898244,
+        "skew": 0.8396377496800946,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.1,
+        "x": 13.144670412443556,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27420,
+        "three_wheel_ticks": 7458,
+        "min_bucket_kN": 27.54761652516869,
+        "min_margin_m": 0.9850166983019417,
+        "peak_tilt": 1.9635462732484428,
+        "peak_vz": 0.12587256427545968,
+        "peak_az": 1.555548232073385,
+        "failure": null,
+        "max_contact_migration_m": 1.1496737813836722,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952201,
+      "case": {
+        "width": 0.469840657239356,
+        "depth": 0.6003781975596387,
+        "skew": 0.7770934493220162,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.7,
+        "x": 13.145815933845723,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26940,
+        "three_wheel_ticks": 6728,
+        "min_bucket_kN": 27.595281003078263,
+        "min_margin_m": 1.0400177660823127,
+        "peak_tilt": 2.0392073706302796,
+        "peak_vz": 0.1251834854934432,
+        "peak_az": 1.5896669239730958,
+        "failure": null,
+        "max_contact_migration_m": 1.1474019276941088,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952202,
+      "case": {
+        "width": 0.5517727678811413,
+        "depth": 0.943629384578565,
+        "skew": -0.7631160350403484,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.65,
+        "x": 13.146958360342143,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27730,
+        "three_wheel_ticks": 7497,
+        "min_bucket_kN": 27.550999223443053,
+        "min_margin_m": 0.9498566982761969,
+        "peak_tilt": 2.2336756728391896,
+        "peak_vz": 0.12263258898993663,
+        "peak_az": 1.583479756348341,
+        "failure": null,
+        "max_contact_migration_m": 1.1054002416598385,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952203,
+      "case": {
+        "width": 0.3390284282772813,
+        "depth": 0.6353132246458674,
+        "skew": -0.7904748556562893,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.0,
+        "x": 13.138602892860138,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27200,
+        "three_wheel_ticks": 5848,
+        "min_bucket_kN": 27.593589849719038,
+        "min_margin_m": 1.043554749492713,
+        "peak_tilt": 1.9674242397620159,
+        "peak_vz": 0.12487673958068925,
+        "peak_az": 1.5552271673882043,
+        "failure": null,
+        "max_contact_migration_m": 1.1000663337541092,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952204,
+      "case": {
+        "width": 0.6948807074833913,
+        "depth": 0.6590397517992437,
+        "skew": 0.7420831748114612,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.70000000000002,
+        "x": 13.151877987721086,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27740,
+        "three_wheel_ticks": 7656,
+        "min_bucket_kN": 27.48207321075828,
+        "min_margin_m": 1.00447425344926,
+        "peak_tilt": 2.2025160515536495,
+        "peak_vz": 0.12582353198390273,
+        "peak_az": 1.5537099812431232,
+        "failure": null,
+        "max_contact_migration_m": 1.1601149387407586,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952205,
+      "case": {
+        "width": 0.5152692159471581,
+        "depth": 0.9089968539078594,
+        "skew": 0.8665396770336242,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.6,
+        "x": 13.162476236504778,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27320,
+        "three_wheel_ticks": 7193,
+        "min_bucket_kN": 27.547616525166514,
+        "min_margin_m": 1.0304047926202944,
+        "peak_tilt": 1.9845633229620376,
+        "peak_vz": 0.1258725642754626,
+        "peak_az": 1.5490751191605314,
+        "failure": null,
+        "max_contact_migration_m": 1.1467389111113204,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952206,
+      "case": {
+        "width": 0.599622395700633,
+        "depth": 0.5357600647362474,
+        "skew": 0.8238030604325994,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.20000000000002,
+        "x": 13.140232509876771,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27440,
+        "three_wheel_ticks": 7533,
+        "min_bucket_kN": 27.761365862321906,
+        "min_margin_m": 0.9781344366288042,
+        "peak_tilt": 1.9838439414123068,
+        "peak_vz": 0.12620294640028873,
+        "peak_az": 1.5527867892680802,
+        "failure": null,
+        "max_contact_migration_m": 1.1280155825098117,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952207,
+      "case": {
+        "width": 0.6705216433203983,
+        "depth": 0.673335004477345,
+        "skew": -0.7715186931588149,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.8,
+        "x": 13.140438215818122,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27760,
+        "three_wheel_ticks": 7527,
+        "min_bucket_kN": 27.537635193764526,
+        "min_margin_m": 0.9779804268097628,
+        "peak_tilt": 2.2191352142239613,
+        "peak_vz": 0.12155138115690989,
+        "peak_az": 1.5829676427572235,
+        "failure": null,
+        "max_contact_migration_m": 1.080288291570527,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952208,
+      "case": {
+        "width": 0.6906442460824616,
+        "depth": 0.8213128805632354,
+        "skew": 0.8845051184985735,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.5,
+        "x": 13.134560736552269,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27900,
+        "three_wheel_ticks": 8116,
+        "min_bucket_kN": 27.550500239948324,
+        "min_margin_m": 1.0778732755352183,
+        "peak_tilt": 1.9999644209643914,
+        "peak_vz": 0.12570154478286152,
+        "peak_az": 1.553019835590768,
+        "failure": null,
+        "max_contact_migration_m": 1.1970598558370011,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952209,
+      "case": {
+        "width": 0.5605024389343267,
+        "depth": 0.7002212441638942,
+        "skew": 0.7957973433075263,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.70000000000002,
+        "x": 13.149107947548918,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27540,
+        "three_wheel_ticks": 7049,
+        "min_bucket_kN": 27.66286888954317,
+        "min_margin_m": 1.032909041456008,
+        "peak_tilt": 2.080414003878141,
+        "peak_vz": 0.12611985733928333,
+        "peak_az": 1.55539262087344,
+        "failure": null,
+        "max_contact_migration_m": 1.1203801590239404,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952210,
+      "case": {
+        "width": 0.6005051766744968,
+        "depth": 0.6013061975895525,
+        "skew": -0.6555345978107394,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 138.3,
+        "x": 13.14862725395671,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27660,
+        "three_wheel_ticks": 6890,
+        "min_bucket_kN": 27.530310501850746,
+        "min_margin_m": 0.9348542694442532,
+        "peak_tilt": 2.0529564036982104,
+        "peak_vz": 0.12606290899033037,
+        "peak_az": 1.5833454278342145,
+        "failure": null,
+        "max_contact_migration_m": 1.1390252897872148,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952211,
+      "case": {
+        "width": 0.3931536140249837,
+        "depth": 0.7186933957862345,
+        "skew": -0.8810069283984912,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.4,
+        "x": 13.147912382559012,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26880,
+        "three_wheel_ticks": 6091,
+        "min_bucket_kN": 27.562597159712762,
+        "min_margin_m": 1.0318541182608285,
+        "peak_tilt": 2.0573792855840365,
+        "peak_vz": 0.11988876947934352,
+        "peak_az": 1.5853571614362916,
+        "failure": null,
+        "max_contact_migration_m": 1.0955073670251156,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952212,
+      "case": {
+        "width": 0.37895446628766866,
+        "depth": 0.9635832215246876,
+        "skew": 0.7412271841401056,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.70000000000002,
+        "x": 13.158322497937764,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27540,
+        "three_wheel_ticks": 6509,
+        "min_bucket_kN": 27.63641929222629,
+        "min_margin_m": 1.102891482635702,
+        "peak_tilt": 2.0277817601320707,
+        "peak_vz": 0.11979815641383822,
+        "peak_az": 1.5538332500932865,
+        "failure": null,
+        "max_contact_migration_m": 1.1212225070190855,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952213,
+      "case": {
+        "width": 0.2906148437427873,
+        "depth": 0.6046894568488801,
+        "skew": 0.9083600990012286,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.0,
+        "x": 13.137558015473706,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26800,
+        "three_wheel_ticks": 6089,
+        "min_bucket_kN": 27.662868889545862,
+        "min_margin_m": 1.1121986593327862,
+        "peak_tilt": 2.009853730689388,
+        "peak_vz": 0.12611985733928452,
+        "peak_az": 1.5821315853871112,
+        "failure": null,
+        "max_contact_migration_m": 1.1339171625897522,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952214,
+      "case": {
+        "width": 0.4595433861057644,
+        "depth": 0.562724977735839,
+        "skew": 0.7853982265987278,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.55,
+        "x": 13.142181107544197,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27110,
+        "three_wheel_ticks": 6355,
+        "min_bucket_kN": 27.595281003083606,
+        "min_margin_m": 1.0260799101721232,
+        "peak_tilt": 2.02202751541395,
+        "peak_vz": 0.12518348549344194,
+        "peak_az": 1.5896806350435249,
+        "failure": null,
+        "max_contact_migration_m": 1.147528469843875,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952215,
+      "case": {
+        "width": 0.4842709916670266,
+        "depth": 0.7349100963776241,
+        "skew": 0.7323222857290862,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.05,
+        "x": 13.154952845212533,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27210,
+        "three_wheel_ticks": 6935,
+        "min_bucket_kN": 27.600494894633893,
+        "min_margin_m": 0.9974797546299333,
+        "peak_tilt": 2.161802104012179,
+        "peak_vz": 0.12363151655738676,
+        "peak_az": 1.5810512451341456,
+        "failure": null,
+        "max_contact_migration_m": 1.1197147355146309,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952216,
+      "case": {
+        "width": 0.48881775034406066,
+        "depth": 0.5795694916795843,
+        "skew": 0.7424650668916801,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.20000000000002,
+        "x": 13.141293182959183,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27440,
+        "three_wheel_ticks": 6972,
+        "min_bucket_kN": 27.600494894636462,
+        "min_margin_m": 0.999056751828552,
+        "peak_tilt": 2.1882072101533385,
+        "peak_vz": 0.12363151655739497,
+        "peak_az": 1.584754783695888,
+        "failure": null,
+        "max_contact_migration_m": 1.1228948928950866,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952217,
+      "case": {
+        "width": 0.5940347182444261,
+        "depth": 0.9611089602854823,
+        "skew": -0.8160309987903032,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.9,
+        "x": 13.15995291685112,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27580,
+        "three_wheel_ticks": 7358,
+        "min_bucket_kN": 27.562597159704065,
+        "min_margin_m": 0.9843734335511495,
+        "peak_tilt": 2.2271025140329197,
+        "peak_vz": 0.119888769479345,
+        "peak_az": 1.5835127793753143,
+        "failure": null,
+        "max_contact_migration_m": 1.091309608983944,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952218,
+      "case": {
+        "width": 0.28443425271008743,
+        "depth": 0.8603853372516593,
+        "skew": -0.7899134659611233,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 134.15,
+        "x": 13.154320201851947,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 26830,
+        "three_wheel_ticks": 5979,
+        "min_bucket_kN": 27.59358984972182,
+        "min_margin_m": 0.94625434565877,
+        "peak_tilt": 1.9689437714985472,
+        "peak_vz": 0.12487673958068818,
+        "peak_az": 1.5551585297604449,
+        "failure": null,
+        "max_contact_migration_m": 1.1377107806215292,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952219,
+      "case": {
+        "width": 0.45888399589211293,
+        "depth": 0.8723538502631843,
+        "skew": -0.6581032109691091,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.75,
+        "x": 13.132907938631922,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27950,
+        "three_wheel_ticks": 6660,
+        "min_bucket_kN": 26.81132373009943,
+        "min_margin_m": 1.087825876554962,
+        "peak_tilt": 1.988940808453858,
+        "peak_vz": 0.12657357799434024,
+        "peak_az": 1.5521505268389604,
+        "failure": null,
+        "max_contact_migration_m": 1.140191697774994,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952220,
+      "case": {
+        "width": 0.5438732755979157,
+        "depth": 0.8499065054443841,
+        "skew": 0.7704189350003713,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 137.25,
+        "x": 13.149699922093747,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27450,
+        "three_wheel_ticks": 7289,
+        "min_bucket_kN": 27.48207321075344,
+        "min_margin_m": 1.0715456541201374,
+        "peak_tilt": 1.990151237318119,
+        "peak_vz": 0.12582353198390248,
+        "peak_az": 1.5527698607565532,
+        "failure": null,
+        "max_contact_migration_m": 1.1272967179037667,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952221,
+      "case": {
+        "width": 0.4964446426980431,
+        "depth": 0.6288337013865971,
+        "skew": 0.8707185858114619,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 136.9,
+        "x": 13.161850731968952,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27380,
+        "three_wheel_ticks": 7080,
+        "min_bucket_kN": 27.547616525160745,
+        "min_margin_m": 0.9936073599056814,
+        "peak_tilt": 1.9896977840342727,
+        "peak_vz": 0.12587256427546017,
+        "peak_az": 1.5483456595535219,
+        "failure": null,
+        "max_contact_migration_m": 1.1470752164588724,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952222,
+      "case": {
+        "width": 0.4414698266042134,
+        "depth": 0.8611463132371224,
+        "skew": 0.7422735384010324,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.5,
+        "x": 13.159407423922111,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27100,
+        "three_wheel_ticks": 6978,
+        "min_bucket_kN": 27.600494894643994,
+        "min_margin_m": 1.0024762479828653,
+        "peak_tilt": 2.1637681236733637,
+        "peak_vz": 0.12363151655738425,
+        "peak_az": 1.5840356860853968,
+        "failure": null,
+        "max_contact_migration_m": 1.1219515655089047,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952223,
+      "case": {
+        "width": 0.30745366957061065,
+        "depth": 0.8248817706160845,
+        "skew": 0.9037739285493832,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.25,
+        "x": 13.144346648028558,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27050,
+        "three_wheel_ticks": 6381,
+        "min_bucket_kN": 27.76136586232299,
+        "min_margin_m": 1.0725748105265784,
+        "peak_tilt": 2.0369671412403685,
+        "peak_vz": 0.12620294640028856,
+        "peak_az": 1.5823090603318806,
+        "failure": null,
+        "max_contact_migration_m": 1.1292904216490856,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952224,
+      "case": {
+        "width": 0.6523351708435026,
+        "depth": 0.46957775327597984,
+        "skew": 0.6510322060509198,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 140.0,
+        "x": 13.150293294025378,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 28000,
+        "three_wheel_ticks": 7751,
+        "min_bucket_kN": 27.63641929223491,
+        "min_margin_m": 1.0004633687843143,
+        "peak_tilt": 2.2028211099274433,
+        "peak_vz": 0.11979815641383422,
+        "peak_az": 1.5556154252723051,
+        "failure": null,
+        "max_contact_migration_m": 1.1115847478745524,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952225,
+      "case": {
+        "width": 0.6287435643658901,
+        "depth": 0.9640751872396944,
+        "skew": 0.7463503277334633,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.20000000000002,
+        "x": 13.145128338909473,
+        "events": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27840,
+        "three_wheel_ticks": 7786,
+        "min_bucket_kN": 27.482073210758834,
+        "min_margin_m": 1.0255061721867555,
+        "peak_tilt": 2.1608633945945646,
+        "peak_vz": 0.12582353198390225,
+        "peak_az": 1.5873885482012735,
+        "failure": null,
+        "max_contact_migration_m": 1.134878822453005,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952226,
+      "case": {
+        "width": 0.31136959311169343,
+        "depth": 0.8962012491662448,
+        "skew": -0.724414392088216,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 135.95,
+        "x": 13.159668580813102,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27190,
+        "three_wheel_ticks": 5786,
+        "min_bucket_kN": 27.53031050185277,
+        "min_margin_m": 0.9141022297710606,
+        "peak_tilt": 1.9652119175095615,
+        "peak_vz": 0.12606290899033712,
+        "peak_az": 1.5521928974895103,
+        "failure": null,
+        "max_contact_migration_m": 1.114515596386075,
+        "other_contact_N": 0.0
+      }
+    },
+    {
+      "seed": 952227,
+      "case": {
+        "width": 0.4778029591408537,
+        "depth": 0.9588933543776317,
+        "skew": -0.7391572919675916,
+        "side": 0
+      },
+      "result": {
+        "ok": true,
+        "parked": true,
+        "reason": "parked",
+        "seconds": 139.45000000000002,
+        "x": 13.15771388351072,
+        "events": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "landed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "crossed_unloaded": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "unsupported_ticks": 0,
+        "rejected_unsafe_ticks": 0,
+        "committed_substeps": 27890,
+        "three_wheel_ticks": 6975,
+        "min_bucket_kN": 27.593589849722267,
+        "min_margin_m": 1.0133362004318,
+        "peak_tilt": 2.2056732480118724,
+        "peak_vz": 0.12487673958068803,
+        "peak_az": 1.5858536884310963,
+        "failure": null,
+        "max_contact_migration_m": 1.1154991521863782,
+        "other_contact_N": 0.0
+      }
+    }
+  ],
+  "disabled": {
+    "ok": false,
+    "parked": false,
+    "reason": "phase 2 未达到稳定切换条件",
+    "seconds": 42.300000000000004,
+    "x": 2.5158687990925537,
+    "events": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "lifted": [],
+    "landed": [],
+    "crossed_unloaded": [],
+    "unsupported_ticks": 0,
+    "rejected_unsafe_ticks": 0,
+    "committed_substeps": 8460,
+    "three_wheel_ticks": 0,
+    "min_bucket_kN": null,
+    "min_margin_m": null,
+    "peak_tilt": 1.2939492346545822,
+    "peak_vz": 0.02050807669380556,
+    "peak_az": 0.4244285225051592,
+    "failure": null,
+    "max_contact_migration_m": 0.0,
+    "other_contact_N": 0.0
+  },
+  "wide_rejection": "当前进沟方向无法安排逐轮承载，需换入沟角度或绕行"
+}

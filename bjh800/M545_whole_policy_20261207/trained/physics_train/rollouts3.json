@@ -1,0 +1,2520 @@
+{
+ "cases": [
+  [
+   612036,
+   "random"
+  ],
+  [
+   612037,
+   "cross"
+  ]
+ ],
+ "score": [
+  [
+   [
+    -4.136863791394447,
+    -6.308239345280871
+   ],
+   [
+    -4.363435591462777,
+    -2.0866626564516064
+   ],
+   [
+    -3.7002553680738095,
+    2.257880657851716
+   ],
+   [
+    -6.438173524754987,
+    -7.944147853386146
+   ],
+   [
+    -6.357428131951598,
+    1.2869794928188152
+   ],
+   [
+    -4.162831892615876,
+    -8.024760544378502
+   ]
+  ],
+  [
+   [
+    -11.986762173818114,
+    -6.769539469091004
+   ],
+   [
+    -6.089648288466532,
+    -8.462316209554126
+   ],
+   [
+    -4.512045872765878,
+    -6.940771557083323
+   ],
+   [
+    -7.472400419612652,
+    2.5710615838439423
+   ],
+   [
+    -0.7954873198579079,
+    -2.987255143942086
+   ],
+   [
+    -6.045689893880341,
+    0.31301424799039246
+   ]
+  ],
+  [
+   [
+    -4.2555415567248565,
+    -8.628361398103477
+   ],
+   [
+    -7.9360205900382885,
+    -7.939465960311812
+   ],
+   [
+    -5.393416342323503,
+    -2.838596644022707
+   ],
+   [
+    -7.878666638106666,
+    -6.126516809883315
+   ],
+   [
+    -3.249490369126113,
+    -4.674361335677402
+   ],
+   [
+    -2.0372551282693494,
+    -6.0414748264493
+   ]
+  ],
+  [
+   [
+    -2.6372296466005176,
+    -3.5190896824751663
+   ],
+   [
+    -0.4935172095515712,
+    -6.54487317907646
+   ],
+   [
+    -4.371528506806431,
+    -4.419895632976033
+   ],
+   [
+    -4.322164143254936,
+    -2.9150560228380944
+   ],
+   [
+    -3.1775115716333895,
+    -2.997461387552975
+   ],
+   [
+    -3.080330568377155,
+    -7.463082373953197
+   ]
+  ]
+ ],
+ "results": [
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 5.038566887378693,
+   "work_kj": 664.8314751278782,
+   "time_s": 52.649999999999146,
+   "error_m": 0.14864968535736234,
+   "peak_deg": 3.604072879052369,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    24,
+    727,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 0.5159373684145683
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 7.262220606207848,
+   "work_kj": 680.0710094267156,
+   "time_s": 46.29999999999951,
+   "error_m": 0.41566046201697465,
+   "peak_deg": 13.304152871129581,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    11,
+    1,
+    483,
+    52
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.789664951203461
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.982525482773781,
+   "work_kj": 452.4519034190554,
+   "time_s": 48.74999999999937,
+   "error_m": 0.23977511556511505,
+   "peak_deg": 5.6316005262541555,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    5,
+    0,
+    0,
+    634
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -5.040283261378533
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.826651886105537,
+   "work_kj": 317.4114938000524,
+   "time_s": 42.8999999999997,
+   "error_m": 12.113598992926331,
+   "peak_deg": 19.70427737998819,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    17,
+    0,
+    2,
+    787
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.576195429183209
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.950426518917084,
+   "work_kj": 457.1928455495261,
+   "time_s": 43.24999999999968,
+   "error_m": 0.02330953312415358,
+   "peak_deg": 4.449140034545601,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    1,
+    0,
+    0,
+    5
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.1914107142264214
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.760356619954109,
+   "work_kj": 404.81507133315307,
+   "time_s": 44.44999999999961,
+   "error_m": 5.390524557253588,
+   "peak_deg": 13.470773271314112,
+   "contact_ticks": 198,
+   "max_unloaded": 2,
+   "air_ticks": [
+    161,
+    0,
+    0,
+    352
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -10.918281897151976
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.972366616129875,
+   "work_kj": 411.0256019234721,
+   "time_s": 40.59999999999983,
+   "error_m": 0.06710229406531866,
+   "peak_deg": 4.302173789441809,
+   "contact_ticks": 0,
+   "max_unloaded": 0,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.602663733699767
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.875758662819862,
+   "work_kj": 263.1233264204379,
+   "time_s": 43.24999999999968,
+   "error_m": 12.1767281934109,
+   "peak_deg": 16.40657055760773,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    5,
+    0,
+    17,
+    556
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -6.775989046602979
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 7.777446880936623,
+   "work_kj": 489.2109670764863,
+   "time_s": 47.199999999999456,
+   "error_m": 0.23467441680844384,
+   "peak_deg": 2.4445673339747143,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    4,
+    29,
+    2
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.0431265161988312
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.980394616723061,
+   "work_kj": 567.1348804061997,
+   "time_s": 44.14999999999963,
+   "error_m": 0.3616850229494391,
+   "peak_deg": 16.66975195933926,
+   "contact_ticks": 7,
+   "max_unloaded": 2,
+   "air_ticks": [
+    9,
+    4,
+    23,
+    80
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -9.44363725234645
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.880594089627266,
+   "work_kj": 340.8767277748311,
+   "time_s": 41.34999999999979,
+   "error_m": 0.21928060774000793,
+   "peak_deg": 2.816520075197944,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    7,
+    0,
+    0,
+    10
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 3.2356607925249516
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.888961091637611,
+   "work_kj": 361.7016634359421,
+   "time_s": 44.5999999999996,
+   "error_m": 0.2378882040745007,
+   "peak_deg": 11.943715608053827,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    21,
+    0,
+    0,
+    67
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 1.2801005231784803
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 5.106495693325996,
+   "work_kj": 727.2519355830732,
+   "time_s": 47.99999999999941,
+   "error_m": 0.22372915174396896,
+   "peak_deg": 3.6974320046603797,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    2,
+    0,
+    19,
+    3
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 0.14431021779731967
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.6570878475904465,
+   "work_kj": 607.9260756657113,
+   "time_s": 46.4499999999995,
+   "error_m": 5.512640570770698,
+   "peak_deg": 15.512137315503608,
+   "contact_ticks": 189,
+   "max_unloaded": 2,
+   "air_ticks": [
+    122,
+    0,
+    4,
+    364
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -13.020657267307293
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.961557850241661,
+   "work_kj": 779.1138771358525,
+   "time_s": 49.04999999999935,
+   "error_m": 0.2789796094344733,
+   "peak_deg": 8.268696427452976,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    7,
+    273,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.725289916387368
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 7.266245782375336,
+   "work_kj": 586.7924302625653,
+   "time_s": 43.39999999999967,
+   "error_m": 1.130796957868684,
+   "peak_deg": 15.31590511678736,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    10,
+    6,
+    7,
+    258
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.163005790384924
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.908695816993713,
+   "work_kj": 489.86881266168433,
+   "time_s": 51.099999999999234,
+   "error_m": 0.2586364310210338,
+   "peak_deg": 2.17801518556368,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    1,
+    543,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -5.026668491264413
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.2826907485723495,
+   "work_kj": 396.63335655252,
+   "time_s": 45.24999999999957,
+   "error_m": 11.89349412407513,
+   "peak_deg": 13.32722283177316,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    4,
+    2,
+    266,
+    377
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.688187772638782
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.905972629785538,
+   "work_kj": 360.4138497572734,
+   "time_s": 41.84999999999976,
+   "error_m": 0.010016746388175068,
+   "peak_deg": 3.7581842153533165,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    422
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 3.0079764384757457
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.71038743853569,
+   "work_kj": 597.7067683486197,
+   "time_s": 43.19999999999968,
+   "error_m": 0.04400141146232352,
+   "peak_deg": 8.49646296095412,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    52,
+    17,
+    29,
+    425
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": -0.43401745283811555
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.729984328150749,
+   "work_kj": 648.0263231925862,
+   "time_s": 49.9499999999993,
+   "error_m": 0.15920050682493536,
+   "peak_deg": 2.4809320485448576,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    5,
+    1,
+    8,
+    27
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 0.8128021922845536
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.603961482644081,
+   "work_kj": 691.3568675222659,
+   "time_s": 44.949999999999584,
+   "error_m": 0.24744991578271805,
+   "peak_deg": 16.369039945184536,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    10,
+    2,
+    22,
+    47
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -9.138465977516306
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.8854779452085495,
+   "work_kj": 627.1296664684689,
+   "time_s": 49.9999999999993,
+   "error_m": 0.2632293866766208,
+   "peak_deg": 3.575257112793228,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    17,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -6.154549412485114
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.346253514289856,
+   "work_kj": 557.4359730535782,
+   "time_s": 43.849999999999646,
+   "error_m": 0.20930026109087432,
+   "peak_deg": 16.334779674598327,
+   "contact_ticks": 10,
+   "max_unloaded": 2,
+   "air_ticks": [
+    26,
+    0,
+    211,
+    130
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -9.89497167627189
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.780203104019165,
+   "work_kj": 801.7333794852474,
+   "time_s": 50.09999999999929,
+   "error_m": 1.6681780963617885,
+   "peak_deg": 6.453072083044299,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    57,
+    0,
+    72,
+    18
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.881042313522396
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.220988765358925,
+   "work_kj": 811.3599299985937,
+   "time_s": 44.09999999999963,
+   "error_m": 13.54371417838004,
+   "peak_deg": 18.267623529127928,
+   "contact_ticks": 298,
+   "max_unloaded": 3,
+   "air_ticks": [
+    142,
+    66,
+    309,
+    52
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -16.092482034113832
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.7964975237846375,
+   "work_kj": 561.9572316155964,
+   "time_s": 50.09999999999929,
+   "error_m": 0.2490909113568391,
+   "peak_deg": 4.297956185345142,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    3,
+    836,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -5.7467305406486755
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.7825295478105545,
+   "work_kj": 562.8957310995355,
+   "time_s": 44.29999999999962,
+   "error_m": 0.22820977176158005,
+   "peak_deg": 14.66789584824159,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    4,
+    18,
+    699,
+    39
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.792348397533332
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.333727225661278,
+   "work_kj": 396.0058182114682,
+   "time_s": 50.199999999999285,
+   "error_m": 0.00812011099848347,
+   "peak_deg": 4.6063701339270455,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    52,
+    973,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -4.529963735730612
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.974791780114174,
+   "work_kj": 385.8093614171684,
+   "time_s": 44.049999999999635,
+   "error_m": 12.267723408811147,
+   "peak_deg": 13.765455087557104,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    2,
+    54,
+    303,
+    528
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.649332841202452
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.014657974243164,
+   "work_kj": 681.4297565047264,
+   "time_s": 49.74999999999931,
+   "error_m": 1.8438990813029421,
+   "peak_deg": 6.608002199078164,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    351,
+    0,
+    1,
+    193
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.0193902236332795
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.919847473502159,
+   "work_kj": 791.2347262695973,
+   "time_s": 43.19999999999968,
+   "error_m": 4.888392691494907,
+   "peak_deg": 9.577318674633686,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    321,
+    1,
+    43,
+    386
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -9.905242195474974
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.747062921524048,
+   "work_kj": 669.7664833516187,
+   "time_s": 53.64999999999909,
+   "error_m": 0.21341098623962024,
+   "peak_deg": 13.121327241578363,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    5,
+    844,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": -0.501866575410892
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.153566598892212,
+   "work_kj": 644.3465422046664,
+   "time_s": 46.79999999999948,
+   "error_m": 0.30338810804001515,
+   "peak_deg": 13.84802948852243,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    2,
+    34,
+    746,
+    52
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.522225170120864
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.7693997621536255,
+   "work_kj": 529.6436294599187,
+   "time_s": 42.54999999999972,
+   "error_m": 0.20848260671703736,
+   "peak_deg": 2.6748229078938164,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    12
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 1.8307241037379116
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.519162699580193,
+   "work_kj": 773.8205271832389,
+   "time_s": 42.49999999999972,
+   "error_m": 13.170357599122166,
+   "peak_deg": 18.767103132933077,
+   "contact_ticks": 349,
+   "max_unloaded": 3,
+   "air_ticks": [
+    27,
+    92,
+    503,
+    31
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -15.712267217904559
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.904227331280708,
+   "work_kj": 512.9105544114723,
+   "time_s": 52.19999999999917,
+   "error_m": 0.12958630129971013,
+   "peak_deg": 2.290915209445574,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    402,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -5.219494048983568
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.153646692633629,
+   "work_kj": 545.1604992980056,
+   "time_s": 45.799999999999535,
+   "error_m": 0.08108788989154636,
+   "peak_deg": 15.36410427416218,
+   "contact_ticks": 10,
+   "max_unloaded": 2,
+   "air_ticks": [
+    6,
+    1,
+    431,
+    83
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -9.725306790241735
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.608357325196266,
+   "work_kj": 329.2600498901999,
+   "time_s": 39.3999999999999,
+   "error_m": 0.05461484953979182,
+   "peak_deg": 1.5350854590652399,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 3.5114116808588793
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.713527858257294,
+   "work_kj": 334.2328171764832,
+   "time_s": 36.40000000000007,
+   "error_m": 0.23708804101739933,
+   "peak_deg": 13.19217360459034,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    12,
+    0,
+    0,
+    55
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 1.630711486829005
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.933055490255356,
+   "work_kj": 783.6820369158592,
+   "time_s": 45.19999999999957,
+   "error_m": 0.12723262202505076,
+   "peak_deg": 7.3607188021496865,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    8,
+    849,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": -0.5642748833976028
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.987470805644989,
+   "work_kj": 680.4772076573101,
+   "time_s": 37.84999999999999,
+   "error_m": 0.13066544538543287,
+   "peak_deg": 8.356633606223992,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    6,
+    15,
+    639,
+    5
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": -1.026699756318213
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 5.209455266594887,
+   "work_kj": 443.2958474069986,
+   "time_s": 42.14999999999974,
+   "error_m": 0.18296809518792595,
+   "peak_deg": 3.094425553829259,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    124
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.4377157759408856
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.514953121542931,
+   "work_kj": 413.53146188200276,
+   "time_s": 45.19999999999957,
+   "error_m": 12.044753100814257,
+   "peak_deg": 18.86728149040017,
+   "contact_ticks": 0,
+   "max_unloaded": 3,
+   "air_ticks": [
+    9,
+    3,
+    2,
+    636
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.412226063825058
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.606947302818298,
+   "work_kj": 526.7510411359964,
+   "time_s": 40.64999999999983,
+   "error_m": 0.07790818866650347,
+   "peak_deg": 5.051729214236148,
+   "contact_ticks": 0,
+   "max_unloaded": 0,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 1.6715337448365057
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.699287936091423,
+   "work_kj": 775.0939463852869,
+   "time_s": 42.449999999999726,
+   "error_m": 0.06643511605130192,
+   "peak_deg": 30.010427523350202,
+   "contact_ticks": 13,
+   "max_unloaded": 2,
+   "air_ticks": [
+    106,
+    0,
+    13,
+    68
+   ],
+   "clear_cross_ticks": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -13.762913532597187
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.861278459429741,
+   "work_kj": 553.7460835022116,
+   "time_s": 41.79999999999976,
+   "error_m": 0.0829603245963987,
+   "peak_deg": 6.586846848791491,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 1.2920390562887185
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 5.181355401873589,
+   "work_kj": 524.359960509297,
+   "time_s": 42.04999999999975,
+   "error_m": 0.21613341839200978,
+   "peak_deg": 17.512506482912123,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    6,
+    1,
+    121,
+    52
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": -0.6660105603079336
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 5.142999812960625,
+   "work_kj": 690.9574244290648,
+   "time_s": 48.29999999999939,
+   "error_m": 0.23793845639817895,
+   "peak_deg": 3.1450385986781186,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    32
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 0.4590034322505432
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.7558750957250595,
+   "work_kj": 499.5555226647715,
+   "time_s": 44.84999999999959,
+   "error_m": 11.877284825745146,
+   "peak_deg": 17.021133033911447,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    6,
+    5,
+    1,
+    431
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.970086545700257
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.775583744049072,
+   "work_kj": 857.2258801038412,
+   "time_s": 52.09999999999918,
+   "error_m": 0.18743512987852817,
+   "peak_deg": 4.5810896138584205,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    7,
+    661,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.992895693461582
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.370583221316338,
+   "work_kj": 732.7812266866714,
+   "time_s": 45.04999999999958,
+   "error_m": 0.9371012786984241,
+   "peak_deg": 12.98277915070623,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    27,
+    29,
+    559,
+    39
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -9.263827102745372
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.665089771151543,
+   "work_kj": 662.0906353404163,
+   "time_s": 48.49999999999938,
+   "error_m": 0.1064426166402599,
+   "peak_deg": 2.254287911827213,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    12,
+    0,
+    6,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 0.7703685318443214
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.703506827354431,
+   "work_kj": 894.0205921346105,
+   "time_s": 45.49999999999955,
+   "error_m": 13.2367352507537,
+   "peak_deg": 16.33672710404418,
+   "contact_ticks": 357,
+   "max_unloaded": 2,
+   "air_ticks": [
+    33,
+    76,
+    653,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -16.642409711920898
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.558393731713295,
+   "work_kj": 720.6150839920974,
+   "time_s": 50.79999999999925,
+   "error_m": 1.3604008352422243,
+   "peak_deg": 4.578319014859416,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    51,
+    36,
+    6
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.078570892247541
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.485087469220161,
+   "work_kj": 603.7994001858092,
+   "time_s": 44.99999999999958,
+   "error_m": 0.8490651225712079,
+   "peak_deg": 18.076341064807167,
+   "contact_ticks": 1,
+   "max_unloaded": 3,
+   "air_ticks": [
+    4,
+    65,
+    5,
+    284
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.800361028376082
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 5.011865869164467,
+   "work_kj": 404.0453796124854,
+   "time_s": 41.949999999999754,
+   "error_m": 0.016711926461084603,
+   "peak_deg": 5.217186844051656,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    19,
+    0,
+    7,
+    12
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.537146319532018
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.746533930301666,
+   "work_kj": 652.3366918524179,
+   "time_s": 43.19999999999968,
+   "error_m": 0.23104614956637165,
+   "peak_deg": 22.242089530290503,
+   "contact_ticks": 37,
+   "max_unloaded": 2,
+   "air_ticks": [
+    124,
+    0,
+    50,
+    74
+   ],
+   "clear_cross_ticks": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -13.323979004179025
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.624435678124428,
+   "work_kj": 409.16269375039934,
+   "time_s": 42.24999999999974,
+   "error_m": 0.09682696093558259,
+   "peak_deg": 4.625739796753446,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    18,
+    10,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.5432359325926424
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.645569249987602,
+   "work_kj": 368.43518669317046,
+   "time_s": 44.949999999999584,
+   "error_m": 11.536055176327215,
+   "peak_deg": 17.72870248120767,
+   "contact_ticks": 2,
+   "max_unloaded": 3,
+   "air_ticks": [
+    5,
+    30,
+    75,
+    546
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.220429220638056
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.949774593114853,
+   "work_kj": 684.6649237864598,
+   "time_s": 49.44999999999933,
+   "error_m": 1.1444200906017152,
+   "peak_deg": 3.12046468600575,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    23,
+    64,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -6.613924722720649
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.599543288350105,
+   "work_kj": 680.3145770256992,
+   "time_s": 43.64999999999966,
+   "error_m": 1.8991347500100826,
+   "peak_deg": 15.651294790373072,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    11,
+    53,
+    60,
+    241
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -9.143408553492684
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.158586427569389,
+   "work_kj": 609.6109024257473,
+   "time_s": 55.199999999999,
+   "error_m": 0.5104187216379463,
+   "peak_deg": 2.5181217071646924,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    5,
+    0,
+    1,
+    104
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -6.064388150016143
+  },
+  {
+   "ok": false,
+   "arrived": true,
+   "ms": 4.707220941781998,
+   "work_kj": 566.8500883373106,
+   "time_s": 40.64999999999983,
+   "error_m": 0.07104036908614957,
+   "peak_deg": 15.493301241911587,
+   "contact_ticks": 2,
+   "max_unloaded": 2,
+   "air_ticks": [
+    45,
+    0,
+    19,
+    104
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": -6.188645469750486
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.741065204143524,
+   "work_kj": 549.8662404641382,
+   "time_s": 40.24999999999985,
+   "error_m": 0.060108830026717554,
+   "peak_deg": 3.1777684136147624,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    1,
+    10,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 1.6993833015591886
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.8827845603227615,
+   "work_kj": 429.5094372961287,
+   "time_s": 43.04999999999969,
+   "error_m": 12.116667735191866,
+   "peak_deg": 15.797686624820416,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    5,
+    1,
+    24,
+    487
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.198364039811414
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.756635054945946,
+   "work_kj": 557.5619396710832,
+   "time_s": 45.69999999999954,
+   "error_m": 0.07344486889475331,
+   "peak_deg": 2.8795721437491597,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 1.546543379216577
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.040645599365234,
+   "work_kj": 646.3475402125491,
+   "time_s": 45.799999999999535,
+   "error_m": 0.12054631678424531,
+   "peak_deg": 15.911795859223801,
+   "contact_ticks": 11,
+   "max_unloaded": 2,
+   "air_ticks": [
+    55,
+    0,
+    227,
+    126
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -10.89526605057138
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.7020576894283295,
+   "work_kj": 415.3819995158092,
+   "time_s": 47.64999999999943,
+   "error_m": 0.09200113016920272,
+   "peak_deg": 2.3160444737196846,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.60549600382251
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.592534154653549,
+   "work_kj": 357.8507328205118,
+   "time_s": 49.19999999999934,
+   "error_m": 0.2880667760574602,
+   "peak_deg": 14.546041530960245,
+   "contact_ticks": 3,
+   "max_unloaded": 2,
+   "air_ticks": [
+    8,
+    0,
+    0,
+    293
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -6.680006260361209
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.137914791703224,
+   "work_kj": 475.28966358540475,
+   "time_s": 47.79999999999942,
+   "error_m": 0.01654785205174766,
+   "peak_deg": 2.854518233834295,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    713,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -4.885859318233126
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.844607785344124,
+   "work_kj": 498.142100548425,
+   "time_s": 41.84999999999976,
+   "error_m": 0.14449276780527046,
+   "peak_deg": 15.329184204117757,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    6,
+    0,
+    644,
+    47
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.197090334665474
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.545439034700394,
+   "work_kj": 600.8602898234129,
+   "time_s": 50.49999999999927,
+   "error_m": 0.3747080614145927,
+   "peak_deg": 2.719666850697052,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    2,
+    0,
+    0,
+    56
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -5.89832888259357
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.499955102801323,
+   "work_kj": 540.8371554664818,
+   "time_s": 44.09999999999963,
+   "error_m": 0.16810419326520754,
+   "peak_deg": 2.6226703008882972,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    5,
+    3,
+    3,
+    76
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 0.6238695893925343
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.676025360822678,
+   "work_kj": 425.2711338427896,
+   "time_s": 40.59999999999983,
+   "error_m": 0.20947738743243763,
+   "peak_deg": 3.0336195824112853,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    632,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.609399270387847
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.518564790487289,
+   "work_kj": 678.6666166874376,
+   "time_s": 42.69999999999971,
+   "error_m": 1.3892900676786832,
+   "peak_deg": 21.76080852339956,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    12,
+    99,
+    464,
+    115
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -9.64757863533818
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.361532628536224,
+   "work_kj": 593.2647994909114,
+   "time_s": 44.09999999999963,
+   "error_m": 0.18282911349991626,
+   "peak_deg": 6.7186473002833695,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    3,
+    2,
+    8,
+    20
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 0.9242098529682035
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.537995904684067,
+   "work_kj": 668.4706286478288,
+   "time_s": 34.550000000000175,
+   "error_m": 0.1292543969393822,
+   "peak_deg": 19.202532534905774,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    3,
+    14,
+    32,
+    125
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": -1.9112442720713458
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.49320487678051,
+   "work_kj": 526.6345473346352,
+   "time_s": 51.6999999999992,
+   "error_m": 0.2879404752886434,
+   "peak_deg": 5.19063073745291,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -5.6160023003881765
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.919324070215225,
+   "work_kj": 630.6869340574784,
+   "time_s": 45.999999999999524,
+   "error_m": 0.25399221482793866,
+   "peak_deg": 4.878011606077742,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    25,
+    10
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.473744057764744
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.920920357108116,
+   "work_kj": 688.8335917183813,
+   "time_s": 49.849999999999305,
+   "error_m": 0.16743228662069365,
+   "peak_deg": 3.204442045734721,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    2,
+    907,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -6.559233782973098
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 5.014639347791672,
+   "work_kj": 820.9444525931884,
+   "time_s": 41.1999999999998,
+   "error_m": 0.21672910651279906,
+   "peak_deg": 6.25041493585228,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    9,
+    5,
+    560,
+    1
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": -2.183823230639765
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.768051207065582,
+   "work_kj": 710.489009391071,
+   "time_s": 49.499999999999325,
+   "error_m": 0.12451498574064968,
+   "peak_deg": 5.676560966611947,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    1,
+    16,
+    0,
+    446
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 0.04628469198526686
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.555536434054375,
+   "work_kj": 779.3273802730523,
+   "time_s": 43.39999999999967,
+   "error_m": 0.37294110913710915,
+   "peak_deg": 6.2029639198279405,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    1,
+    25,
+    8,
+    511
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.886075957937333
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.948742687702179,
+   "work_kj": 623.5956347205989,
+   "time_s": 45.69999999999954,
+   "error_m": 0.05945401386157305,
+   "peak_deg": 4.456654206872888,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    9,
+    424,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 0.9030727078059142
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.681793972849846,
+   "work_kj": 618.1521815699236,
+   "time_s": 42.59999999999972,
+   "error_m": 14.287596469367925,
+   "peak_deg": 9.65652394627512,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    1,
+    1,
+    232,
+    34
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -9.547400994315785
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 5.124272778630257,
+   "work_kj": 554.6349104578352,
+   "time_s": 50.29999999999928,
+   "error_m": 0.13823595522357185,
+   "peak_deg": 1.2767976661884388,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    0,
+    339
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 1.616531273692788
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.255717784166336,
+   "work_kj": 631.0478959976635,
+   "time_s": 44.399999999999615,
+   "error_m": 0.13843585434765787,
+   "peak_deg": 5.168456863611882,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    1,
+    3,
+    7,
+    451
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.4466433193689765
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.504071548581123,
+   "work_kj": 410.6501386577704,
+   "time_s": 41.949999999999754,
+   "error_m": 0.23335433855666535,
+   "peak_deg": 4.882890021757989,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    68,
+    0,
+    2,
+    40
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.4990060123343696
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.7874730080366135,
+   "work_kj": 780.213909371707,
+   "time_s": 42.9499999999997,
+   "error_m": 0.05835804478127209,
+   "peak_deg": 6.332250966832017,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    261,
+    1,
+    10,
+    183
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.854029155601149
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.75623644888401,
+   "work_kj": 411.89212878521096,
+   "time_s": 43.499999999999666,
+   "error_m": 0.00832301740805763,
+   "peak_deg": 9.955191746991302,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    541,
+    238,
+    12
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 1.9709321667811452
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.7927796840667725,
+   "work_kj": 533.874542737539,
+   "time_s": 43.849999999999646,
+   "error_m": 0.23141000513566226,
+   "peak_deg": 19.134420058172076,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    0,
+    270,
+    176,
+    126
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    6,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -7.965854941887096
+  },
+  {
+   "ok": true,
+   "arrived": true,
+   "ms": 4.724903032183647,
+   "work_kj": 502.52153182006134,
+   "time_s": 39.449999999999896,
+   "error_m": 0.14300683824254018,
+   "peak_deg": 1.4280753061213927,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    3,
+    0
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "",
+   "score": 2.233223675864893
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.245640873908997,
+   "work_kj": 572.0651454556814,
+   "time_s": 41.64999999999977,
+   "error_m": 0.25153428189276916,
+   "peak_deg": 20.566310727206172,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    30,
+    20,
+    53,
+    76
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.393884812619204
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 5.259642377495766,
+   "work_kj": 658.332380574378,
+   "time_s": 50.84999999999925,
+   "error_m": 0.1930027559179034,
+   "peak_deg": 2.498198446987473,
+   "contact_ticks": 0,
+   "max_unloaded": 1,
+   "air_ticks": [
+    0,
+    0,
+    29,
+    1
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -6.289086646731842
+  },
+  {
+   "ok": false,
+   "arrived": false,
+   "ms": 4.534794017672539,
+   "work_kj": 559.6910539076918,
+   "time_s": 44.79999999999959,
+   "error_m": 14.035874922922066,
+   "peak_deg": 5.522505462657025,
+   "contact_ticks": 0,
+   "max_unloaded": 2,
+   "air_ticks": [
+    3,
+    0,
+    7,
+    131
+   ],
+   "clear_cross_ticks": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "reason": "终点跟踪超时",
+   "score": -8.637078101174552
+  }
+ ]
+}

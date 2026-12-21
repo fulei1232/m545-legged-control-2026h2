@@ -1,0 +1,17 @@
+训练与选模
+初段直接从零优化支腿控制。训练中的车辆有随机轮速、转向、停车和短时倒车，基于 MuJoCo 模型车身姿态、轮载和动作连续性计算回报。训练地图种子低于 1000000。第二阶段使用第一阶段验证分最高的权重，用单张 A100 对每轮新采集的轨迹做 PPO 优化，地图种子为 3100000 至 5699999。初始两阶段使用 ground_stage1.py。
+
+加入复合工地后，从同一份第二阶段权重开始，比较两种优化方式。一份继续 PPO，一份固定神经网络，成对扰动策略中的 21 个系数，按完整行驶回合的回报更新。各自从不同种子抽取三档难度地图。两种方式均只基于同一组 24 张验证地图的平均回报选取版本。正式测试地图号 1600000 至 1600095，模拟按键驾驶地图号 12600000 至 12600035。它们不参与学习和选模。Windows 手动驾驶地图号大于等于 2000000000。
+
+部署只需要冻结的策略和 MuJoCo。保存的动作参数只接收车身姿态、角速度、关节跟踪误差、支腿伸缩量与自己的指令状态。策略不接收路面起伏、轮载、渲染画面或转弯预瞄。自动试验的驾驶器使用路线控制车轮，手动驾驶则由操作者直接控制车轮。模拟的是低速滚动调腿，未训练轮胎离地迈步、绕障或自主规划。
+
+复现实验的 Linux 命令（工作目录为 m545_drive，要求 MuJoCo 3.12、NumPy、SciPy、PyTorch）
+M545_TRAIN_CURRICULUM=initial OPENBLAS_NUM_THREADS=1 python train.py --workers 24 --rounds 120 --out new_ars
+M545_TRAIN_CURRICULUM=initial OPENBLAS_NUM_THREADS=1 python ppo.py --init new_ars/best.npy --updates 112 --out new_ppo
+OPENBLAS_NUM_THREADS=1 python ppo.py --construction --init new_ppo/best.npz --updates 152 --out new_site_ppo
+OPENBLAS_NUM_THREADS=1 python train.py --workers 24 --rounds 88 --site-init new_ppo/best.npz --out new_site_ars
+选择验证分最高的权重后运行 python evaluate.py --weights 选中的权重.npz --workers 24 --out new_test.json
+同一数据与随机种子在不同平台上可能出现浮点差异。
+
+test.json 中 rms_deg 为单次车身向上轴相对世界竖直方向角度的均方根。汇总时对各驾驶回合的 RMS 取算术平均。unloaded_s 是任意车轮低于 100 N 的累计秒数，以 200 Hz 记录。参考路线测试途中允许变速，两种驾驶方式分别为持续前进和停车后短时倒车再继续前进。独立按键指令测试在地图和策略之间不使用路线反馈，同图的三种策略收到完全相同的按键时序。固定腿长维持初始目标，仍有弹性伺服。
+候选各自在 24 张验证地图上挑出检查点后，在同一台机器上对这 24 张图各跑两种驾驶方式，再选出平均回报最高的权重。测试地图在最终权重冻结后才打开。summary.json 的 selected_lineage 只统计通向发布权重的三份入选检查点，排除另一候选、未采用的后续更新及中断的尝试。

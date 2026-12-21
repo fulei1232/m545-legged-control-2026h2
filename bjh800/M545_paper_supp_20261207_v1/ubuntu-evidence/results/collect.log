@@ -1,0 +1,23 @@
+evaluate nores-101-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/trained/nores-101/ars/best.npz
+evaluate full-101-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/full-101/ars/best.npz
+evaluate full-202-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/full-202/ars/best.npz
+evaluate full-303-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/full-303/ars/best.npz
+evaluate linear-101-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/linear-101/ars/best.npz
+evaluate gainonly-101-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/gainonly-101/ars/best.npy
+evaluate full-101-ppo /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/full-101/ppo/best.npz
+evaluate full-202-ppo /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/full-202/ppo/best.npz
+evaluate full-303-ppo /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/full-303/ppo/best.npz
+evaluate nocurr_ars-101-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/nocurr_ars-101/ars/best.npy
+evaluate noschedule-101-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/trained/noschedule-101/ars/best.npz
+evaluate nocurr_ppo-101-ppo /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/nocurr_ppo-101/ppo/best.npz
+evaluate nodiag-303-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/nodiag-303/ars/best.npz
+evaluate nodiag-101-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/nodiag-101/ars/best.npz
+evaluate nodiag-202-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/nodiag-202/ars/best.npz
+evaluate direct_ppo-303-ppo /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/direct_ppo-303/ppo/best.npz
+evaluate direct_struct-101-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/direct_struct-101/ars/best.npz
+evaluate oracle-101-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/oracle-101/ars/best.npz
+evaluate direct_ppo-101-ppo /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/direct_ppo-101/ppo/best.npz
+evaluate oracle-202-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/oracle-202/ars/best.npz
+evaluate oracle-303-ars /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/oracle-303/ars/best.npz
+evaluate direct_ppo-202-ppo /home/ps/Documents/Codex/2026-12-06/https-github-com-getpaseo-paseo-https/work/codex/m545_paper_experiments/remote-trained/direct_ppo-202/ppo/best.npz
+Complete

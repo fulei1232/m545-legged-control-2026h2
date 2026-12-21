@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "parked": true,
+  "reason": "parked",
+  "seconds": 136.4,
+  "x": 13.14324018285938,
+  "events": [
+    1,
+    0,
+    3,
+    2
+  ],
+  "lifted": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "landed": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "crossed_unloaded": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "unsupported_ticks": 0,
+  "rejected_unsafe_ticks": 0,
+  "committed_substeps": 27280,
+  "three_wheel_ticks": 7081,
+  "min_bucket_kN": 27.59528100308766,
+  "min_margin_m": 1.0183533979548256,
+  "peak_tilt": 2.121452230414224,
+  "peak_vz": 0.1251834854934447,
+  "peak_az": 1.5903337018083992,
+  "failure": null,
+  "max_contact_migration_m": 1.1409266521334573,
+  "other_contact_N": 0.0
+}

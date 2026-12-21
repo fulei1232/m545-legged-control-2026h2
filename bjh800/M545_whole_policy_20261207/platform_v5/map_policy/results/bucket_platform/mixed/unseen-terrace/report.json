@@ -1,0 +1,17 @@
+{
+  "parked": true,
+  "stable": true,
+  "why": "parked",
+  "stage": 9,
+  "peak_vz": 0.2532427640254037,
+  "peak_az": 2.825148484315565,
+  "peak_tilt": 4.044062686511685,
+  "wheel_air_ticks": 0,
+  "air_ticks": 0,
+  "other_kN": 0.0,
+  "peak_bucket_kN": 78.24060769629354,
+  "seconds": 101.80000000000001,
+  "work_kJ": 465.3178445442954,
+  "progress": 7.781906530170466,
+  "action": 8
+}

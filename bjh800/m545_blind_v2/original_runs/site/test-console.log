@@ -1,0 +1,35 @@
+{
+  "blind": {
+    "runs": 192,
+    "finished": 192,
+    "body_contacts": 10,
+    "mean_run_rms_deg": 1.3197989583333334,
+    "worst_peak_deg": 19.8481,
+    "worst_seed": 1600031,
+    "unloaded_runs": 93,
+    "unloaded_s": 381.985,
+    "min_wheel_N": 0.0
+  },
+  "legacy": {
+    "runs": 192,
+    "finished": 192,
+    "body_contacts": 10,
+    "mean_run_rms_deg": 1.3382046875,
+    "worst_peak_deg": 23.7427,
+    "worst_seed": 1600031,
+    "unloaded_runs": 106,
+    "unloaded_s": 601.145,
+    "min_wheel_N": 0.0
+  },
+  "hold": {
+    "runs": 192,
+    "finished": 175,
+    "body_contacts": 0,
+    "mean_run_rms_deg": 6.724872395833333,
+    "worst_peak_deg": 32.9658,
+    "worst_seed": 1600031,
+    "unloaded_runs": 192,
+    "unloaded_s": 9657.835,
+    "min_wheel_N": 0.0
+  }
+}

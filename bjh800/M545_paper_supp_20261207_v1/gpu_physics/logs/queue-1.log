@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "/media/fulei/M545_paper_supp_20261207_v1/gpu_physics/queue.py", line 4, in <module>
+    from paired_drive import main
+  File "/usr/local/lib/python3.12/dist-packages/sm120_nms_patch.py", line 20, in _hook
+    m = _orig_import(name, *a, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/fulei/M545_paper_supp_20261207_v1/gpu_physics/paired_drive.py", line 4, in <module>
+    import numpy as np,mujoco as mj,mujoco_warp as mw,warp as wp
+  File "/usr/local/lib/python3.12/dist-packages/sm120_nms_patch.py", line 20, in _hook
+    m = _orig_import(name, *a, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/fulei/M545_paper_supp_20261207_v1/envs/m545-mj312/lib/python3.12/site-packages/mujoco_warp/__init__.py", line 26, in <module>
+    from mujoco_warp._src.forward import step as step
+  File "/usr/local/lib/python3.12/dist-packages/sm120_nms_patch.py", line 20, in _hook
+    m = _orig_import(name, *a, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/fulei/M545_paper_supp_20261207_v1/envs/m545-mj312/lib/python3.12/site-packages/mujoco_warp/_src/forward.py", line 18, in <module>
+    import warp as wp
+  File "/usr/local/lib/python3.12/dist-packages/sm120_nms_patch.py", line 20, in _hook
+    m = _orig_import(name, *a, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/fulei/M545_paper_supp_20261207_v1/envs/m545-mj312/lib/python3.12/site-packages/warp/__init__.py", line 25, in <module>
+    from warp._src.context import DeviceLike as DeviceLike
+  File "/usr/local/lib/python3.12/dist-packages/sm120_nms_patch.py", line 20, in _hook
+    m = _orig_import(name, *a, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/fulei/M545_paper_supp_20261207_v1/envs/m545-mj312/lib/python3.12/site-packages/warp/_src/context.py", line 30, in <module>
+    from concurrent.futures import ThreadPoolExecutor
+  File "/usr/local/lib/python3.12/dist-packages/sm120_nms_patch.py", line 20, in _hook
+    m = _orig_import(name, *a, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/__init__.py", line 50, in __getattr__
+    from .thread import ThreadPoolExecutor as te
+  File "/usr/local/lib/python3.12/dist-packages/sm120_nms_patch.py", line 20, in _hook
+    m = _orig_import(name, *a, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 10, in <module>
+    import queue
+  File "/usr/local/lib/python3.12/dist-packages/sm120_nms_patch.py", line 20, in _hook
+    m = _orig_import(name, *a, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/fulei/M545_paper_supp_20261207_v1/gpu_physics/queue.py", line 4, in <module>
+    from paired_drive import main
+ImportError: cannot import name 'main' from partially initialized module 'paired_drive' (most likely due to a circular import) (/media/fulei/M545_paper_supp_20261207_v1/gpu_physics/paired_drive.py)

@@ -1,0 +1,1 @@
+{"lane_mae": 2.0829782485961914, "map_draws": 131072, "heldout_1s_axis_mae_deg": [0.324735552072525, 0.15128405392169952], "heldout_persistence_1s_axis_mae_deg": [0.3060736358165741, 0.21118757128715515], "seed": 65993, "world_updates": 2200, "policy_updates": 1200, "world_horizon_s": 1.0, "seconds": 95.407668935135}

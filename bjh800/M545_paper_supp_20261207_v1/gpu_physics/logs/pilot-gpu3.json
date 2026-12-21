@@ -1,0 +1,37 @@
+{
+  "map": 11300102,
+  "worlds": 8,
+  "gpu_index": 3,
+  "model": "engine/m545.xml",
+  "mujoco": "3.12.0",
+  "warp": "1.15.0",
+  "nq": 23,
+  "nv": 22,
+  "nu": 12,
+  "nequality": 4,
+  "touch_sensors": 4,
+  "dt": 0.005,
+  "first_step_compile_s": 83.57962240837514,
+  "parallel_steps_per_s": 2031.1992240220748,
+  "gpu_z": 0.9687455296516418,
+  "cpu_z": 0.9791721662451427,
+  "base_z_error_m": 0.010426636593500849,
+  "gpu_wheel_N": [
+    40729.87109375,
+    43675.7265625,
+    29160.84765625,
+    31567.4296875
+  ],
+  "cpu_wheel_N": [
+    40324.788797512745,
+    43301.52465218348,
+    29272.321350184535,
+    31407.25191818524
+  ],
+  "max_force_error_N": 405.0822962372549,
+  "gpu_min_force_N": 29160.8046875,
+  "tested_control_periods": 20,
+  "raw_model_unmodified": true,
+  "gravity_support_check": true,
+  "status": "static_pass"
+}

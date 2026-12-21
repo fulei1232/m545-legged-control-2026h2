@@ -1,0 +1,1 @@
+{"weight": "/media/fulei/M545_whole_policy_20261207/terrain_v3/trained/trimmed.pt", "criterion": ["stable5", "passed", "all_rolling_loaded", "negative_p95"], "score": [140, 142, 93, -3.851164794367907]}

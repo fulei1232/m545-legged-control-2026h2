@@ -1,0 +1,257 @@
+<mujoco model="M545">
+  <compiler angle="radian" />
+
+  <option timestep="0.005" integrator="implicitfast" cone="elliptic" iterations="50" />
+
+  <asset>
+    <hfield name="track" size="10 6 4 .15" nrow="97" ncol="161" />
+  
+    <mesh name="bucket_edge" vertex="0.76219955 1.0155228 -0.046068832 0.86137336 1.0154997 -0.13867232 0.84562296 1.0155413 -0.15331934 0.77795594 1.0154811 -0.031413727 0.85862664 -1.0154997 -0.14132768 0.75945284 -1.0154765 -0.048724191 0.84287625 -1.015458 -0.1559747 0.77520923 -1.0155182 -0.034069085"/>
+    <mesh name="bucket_sole0" vertex="0.84171084 0.97192109 -0.14651618 0.83751433 0.97193171 -0.15005051 0.83908211 -0.97183887 -0.14905748 0.8348856 -0.97182825 -0.15259181 0.61721615 -0.97188497 0.13380757 0.61984488 0.97187499 0.13634887 0.61841206 -7.5343157e-06 0.13547176"/>
+    <mesh name="bucket_sole1" vertex="0.61721615 -0.97188497 0.13380757 0.61984488 0.97187499 0.13634887 0.61841206 -7.5343157e-06 0.13547176 0.61648526 0.97188553 0.13194492 0.61385653 -0.97187443 0.12940362 0.61507659 2.9880524e-06 0.13105052"/>
+    <mesh name="bucket_sole2" vertex="0.61648526 0.97188553 0.13194492 0.61385653 -0.97187443 0.12940362 0.61507659 2.9880524e-06 0.13105052 0.46979945 -0.9718085 0.23892461 0.47242818 0.97195146 0.24146591 0.47079635 6.9797658e-05 0.24014429"/>
+    <mesh name="bucket_sole3" vertex="0.46979945 -0.9718085 0.23892461 0.47242818 0.97195146 0.24146591 0.47079635 6.9797658e-05 0.24014429 0.46978055 0.97196158 0.23659145 0.46715182 -0.97179838 0.23405015 0.46816957 7.9889767e-05 0.23526616"/>
+    <mesh name="bucket_sole4" vertex="0.46978055 0.97196158 0.23659145 0.46715182 -0.97179838 0.23405015 0.46816957 7.9889767e-05 0.23526616 0.3995146 -0.9717475 0.2700651 0.40214333 0.97201246 0.2726064 0.40051272 0.00013096897 0.27114865"/>
+    <mesh name="bucket_sole5" vertex="0.3995146 -0.9717475 0.2700651 0.40214333 0.97201246 0.2726064 0.40051272 0.00013096897 0.27114865 0.4004952 0.97202167 0.26732082 0.39786647 -0.97173829 0.26477952 0.39886452 0.00014017768 0.26586335"/>
+    <mesh name="bucket_sole6" vertex="0.4004952 0.97202167 0.26732082 0.39786647 -0.97173829 0.26477952 0.39886452 0.00014017768 0.26586335 0.32435466 -0.97165605 0.28308509 0.32698339 0.97210391 0.28562639 0.32537934 0.00022248669 0.28408761"/>
+    <mesh name="bucket_sole7" vertex="0.32435466 -0.97165605 0.28308509 0.32698339 0.97210391 0.28562639 0.32537934 0.00022248669 0.28408761 0.32497035 0.00023019005 0.27858573 0.32394221 -0.97164836 0.27759698 0.32657094 0.9721116 0.28013828"/>
+    <mesh name="bucket_sole8" vertex="0.32497035 0.00023019005 0.27858573 0.32394221 -0.97164836 0.27759698 0.32657094 0.9721116 0.28013828 0.25943562 -0.97155706 0.27886302 0.26206435 0.9722029 0.28140432 0.2605098 0.00032146845 0.27981767"/>
+    <mesh name="bucket_sole9" vertex="0.25943562 -0.97155706 0.27886302 0.26206435 0.9722029 0.28140432 0.2605098 0.00032146845 0.27981767 0.2603038 -0.97155132 0.27345988 0.26293253 0.97220864 0.27600118 0.26138545 0.00032720079 0.27440873"/>
+    <mesh name="bucket_sole10" vertex="0.2603038 -0.97155132 0.27345988 0.26293253 0.97220864 0.27600118 0.26138545 0.00032720079 0.27440873 0.18347937 0.97235643 0.25023206 0.18085064 -0.97140353 0.24769076 0.18200431 0.00047490938 0.24862402"/>
+    <mesh name="bucket_sole11" vertex="0.18347937 0.97235643 0.25023206 0.18085064 -0.97140353 0.24769076 0.18200431 0.00047490938 0.24862402 0.178721 -0.97140691 0.25267647 0.18134973 0.97235305 0.25521777 0.17987467 0.00047153098 0.25360973"/>
+    <mesh name="bucket_sole12" vertex="0.178721 -0.97140691 0.25267647 0.18134973 0.97235305 0.25521777 0.17987467 0.00047153098 0.25360973 0.11353734 0.97251936 0.20216151 0.11090861 -0.9712406 0.19962021 0.11213521 0.00063770331 0.20057399"/>
+    <mesh name="bucket_sole13" vertex="0.11353734 0.97251936 0.20216151 0.11090861 -0.9712406 0.19962021 0.11213521 0.00063770331 0.20057399 0.10834694 0.97252379 0.20451587 0.10571821 -0.97123617 0.20197457 0.10695081 0.0006421174 0.2029369"/>
+    <mesh name="bucket_sole14" vertex="0.10834694 0.97252379 0.20451587 0.10571821 -0.97123617 0.20197457 0.10695081 0.0006421174 0.2029369 0.13344595 0.9729517 -0.15438498 0.13231483 0.0010696095 -0.1559369 0.13081722 -0.97080826 -0.15692628"/>
+    <mesh name="bucket_sole15" vertex="0.13344595 0.9729517 -0.15438498 0.13231483 0.0010696095 -0.1559369 0.13081722 -0.97080826 -0.15692628 0.12745338 0.0010773604 -0.15651444 0.12859268 0.97295944 -0.15496784 0.12596395 -0.97080051 -0.15750914"/>
+    <mesh name="bucket_cheek6" vertex="0.61718711 -0.99335577 0.1337795 0.76627369 -0.99332482 -0.056275947 0.76630273 -0.97185401 -0.056247876 0.61721615 -0.97188497 0.13380757 0.46979945 -0.9718085 0.23892461 0.46977041 -0.9932793 0.23889654 0.3995146 -0.9717475 0.2700651 0.39948557 -0.9932183 0.27003703 0.32435466 -0.97165605 0.28308509 0.32432562 -0.99312685 0.28305702 0.10734326 -0.99241941 -0.022291093 0.094570663 -0.99268945 0.20077888 0.1073723 -0.97094861 -0.022263022 0.0945997 -0.97121864 0.20080695 0.178721 -0.97140691 0.25267647 0.25943562 -0.97155706 0.27886302 0.17869196 -0.99287771 0.2526484 0.25940658 -0.99302786 0.27883495"/>
+    <mesh name="bucket_cheek7" vertex="0.097257469 0.99401332 0.20337632 0.11003007 0.99428335 -0.019693648 0.11000103 0.97281135 -0.019721721 0.09722843 0.97254132 0.20334825 0.7689605 0.99337794 -0.053678502 0.76893146 0.97190594 -0.053706575 0.61987391 0.99334699 0.13637694 0.47245722 0.99342346 0.24149398 0.40217237 0.99348446 0.27263448 0.32701243 0.99357591 0.28565446 0.26209339 0.9936749 0.28143239 0.18137877 0.99382505 0.25524584 0.18134973 0.97235305 0.25521777 0.26206435 0.9722029 0.28140432 0.32698339 0.97210391 0.28562639 0.40214333 0.97201246 0.2726064 0.47242818 0.97195146 0.24146591 0.61984488 0.97187499 0.13634887"/>
+    <mesh name="bucket_cheek9" vertex="0.034438324 1.0023577 -0.23502312 0.14080277 1.0021993 -0.23104617 0.034388494 0.9655114 -0.2350713 0.14075294 0.96535301 -0.23109435 0.84175028 1.0010821 -0.14647806 0.75830376 1.0010636 -0.039210644 0.75825393 0.9642153 -0.03925882 0.84170044 0.96423378 -0.14652623 0.024390045 1.0021684 -0.077453776 0.024340214 0.96532214 -0.077501949 0.11137204 1.0019635 -0.014363351 0.20044544 1.0017858 0.024619201 0.31546445 1.0015909 0.046400599 0.41547264 1.0014322 0.056141278 0.52134218 1.0012809 0.055230577 0.64585976 1.0011558 0.013234927 0.1113222 0.96511393 -0.014411528 0.2003956 0.96493519 0.024571022 0.31541462 0.96474262 0.046352423 0.41542281 0.96458594 0.056093104 0.52129235 0.96443459 0.055182404 0.64580993 0.96430949 0.013186753"/>
+    <mesh name="bucket_cheek13" vertex="0.031780561 -0.96286999 -0.23759249 0.13809516 -0.99988168 -0.23366372 0.031730721 -0.9997233 -0.23764067 0.138145 -0.96302838 -0.23361554 0.83909249 -0.96416168 -0.14904745 0.75559616 -1.0010194 -0.041828197 0.83904267 -1.0010009 -0.14909561 0.755646 -0.96416609 -0.041780014 0.021682441 -0.99991256 -0.080071326 0.021732282 -0.96305926 -0.080023143 0.10866443 -1.0001195 -0.016980904 0.19773783 -1.0002982 0.022001647 0.31275685 -1.0004921 0.043783046 0.41276504 -1.0006488 0.053523727 0.51863458 -1.0008001 0.052613027 0.64315216 -1.0009252 0.010617376 0.10871427 -0.96326615 -0.016932721 0.19778767 -0.96344489 0.022049829 0.31280669 -0.96363877 0.043831228 0.41281488 -0.96379545 0.05357191 0.51868442 -0.9639468 0.05266121 0.643202 -0.9640719 0.010665559 0.64511463 -0.96394906 -0.086470369"/>
+    <mesh name="bucket_mount0" vertex="0.034662739 0.97308843 -0.15006175 0.047059072 0.97305585 -0.13867922 0.032034009 -0.97067153 -0.15260305 0.044430341 -0.97070411 -0.14122052 0.038826978 0.97316629 -0.21491843 0.037614695 0.0012841637 -0.21634934 0.13228124 0.97292108 -0.12940563 0.14728348 0.97299689 -0.20475127 0.14251078 0.0010408726 -0.1450732 0.14617504 0.0011147236 -0.20627061 0.14364018 0.97292295 -0.14350756 0.1350632 0.9730303 -0.21697476 0.13394648 0.0011481398 -0.21848844 0.048725666 0.9731665 -0.22610974 0.047520561 0.0012843701 -0.22754648 0.046096935 -0.97059346 -0.22865104 0.036198247 -0.97059367 -0.21745973 0.12965251 -0.97083888 -0.13194693 0.14465475 -0.97076307 -0.20729257 0.14101145 -0.97083701 -0.14604886 0.13243447 -0.97072966 -0.21951606"/>
+    <mesh name="bucket_mount2" vertex="0.11440703 0.14552522 0.13832947 0.11215403 0.15517137 0.13810501 0.011811757 0.093626247 0.12772989 0.0095599884 0.10327245 0.12754122 0.030556121 0.10400252 0.16727865 0.068218148 0.12414166 0.21897387 0.1216454 0.15179871 0.25781358 0.17731769 0.17991813 0.27345461 0.2465556 0.21434145 0.27375251 0.11936903 0.16144487 0.25760612 0.17501431 0.18956443 0.27324247 0.065955 0.1337878 0.21876921 0.028304376 0.11364862 0.16709037 0.17979287 0.19149887 0.25343177 0.24423863 0.22398909 0.27353791"/>
+    <mesh name="bucket_mount16" vertex="0.17683226 -0.17901772 0.27298533 0.11893386 -0.16033515 0.25718542 0.1745028 -0.18865668 0.27274798 0.12123631 -0.15069615 0.25741809 0.11401535 -0.14409285 0.13795082 0.11173627 -0.15373197 0.13770115 0.065594977 -0.13242392 0.21842116 0.067884206 -0.122785 0.21865104 0.0092830412 -0.10151041 0.12727348 0.02799915 -0.11204427 0.1667953 0.011560891 -0.091871281 0.12748736 0.030276978 -0.1024037 0.16700879 0.17927618 -0.19055224 0.25293227 0.2459768 -0.21364098 0.27319296 0.24363375 -0.22328 0.27295314"/>
+    <mesh name="bucket_mount17" vertex="0.061113151 0.80652548 -0.030619156 0.063765051 0.82123852 -0.030274135 0.056146233 0.79164995 0.096173756 0.063430735 0.7808649 0.09689861 0.073486585 0.83577565 0.098194073 0.06350441 0.83184792 0.097109224 0.073401314 0.77690556 0.097936857 0.056186611 0.82108578 0.096297973 0.083391447 0.7808334 0.099016571 0.098010101 0.82118435 -0.026535864 0.10065734 0.80646294 -0.026316367 0.05349139 0.80637285 0.095959674 0.063746522 0.79180267 -0.030401999 0.07098819 0.78101767 -0.029670474 0.093410942 0.80630984 0.10020966 0.090756013 0.82103119 0.099995681 0.07101682 0.83200073 -0.029439917 0.08090874 0.83592858 -0.028349731 0.080873855 0.77705838 -0.028619047 0.090765379 0.78098641 -0.027528938 0.11467283 0.80641041 -0.0013062846 0.10995054 0.78028849 -0.0019716514 0.057084472 0.76114033 0.072752772 0.074762915 0.75411067 0.074580434 0.092460434 0.7610845 0.076512203 0.10543742 0.78019157 0.07801297 0.090712459 0.7915954 0.09984908 0.061965785 0.85175078 -0.0068751863 0.079565034 0.85872344 -0.0049327159 0.11020436 0.80631351 0.078658072 0.061906978 0.76123684 -0.0072609308 0.079492223 0.75420729 -0.0054148287 0.049078961 0.83264353 -0.0083305158 0.10549825 0.83245026 0.078272568 0.097077722 0.76118127 -0.0034746652 0.044339549 0.80652161 -0.0089346511 0.092574634 0.85159842 0.076943999 0.03945363 0.80642524 0.07108855 0.044159617 0.78028831 0.071473836 0.074891349 0.85862674 0.075058475 0.057193805 0.85165433 0.073126577 0.10997483 0.83254722 -0.0016970947 0.044229418 0.83254707 0.071677868 0.097128112 0.85169528 -0.0030332036 0.049037754 0.78038474 -0.0085439682 0.098001143 0.79174851 -0.026683341 0.090783908 0.83196946 -0.027278301 0.083460627 0.8318164 0.099254751"/>
+  </asset>
+
+  <worldbody>
+    <geom name="track" pos="5 0 -2" type="hfield" conaffinity="2" rgba="0.34 0.5 0.56 1" hfield="track" />
+    <body name="BASE">
+      <inertial pos="-0.011048 -0.00166819 0.164556" quat="0.499124 0.498861 -0.500797 0.501214" mass="1700" diaginertia="941.707 712.364 294.811" />
+      <joint type="free" />
+      <geom size="0.575 0.9 0.2375" pos="0 0 0.225" type="box" contype="2" />
+      <body name="LF_SWIVEL" pos="0.55 0.85 0.1335">
+        <inertial pos="0.163192 0.0200924 0.0486032" quat="0.736177 -0.240625 -0.121962 0.6207" mass="115" diaginertia="6.40604 4.45153 3.88071" />
+        <geom size="0.29 0.11 0.25" pos="0.18 0 0" type="box" contype="2" />
+        <body name="LF_BEAM" pos="0.28 0.0011 -0.0895">
+          <inertial pos="0.584125 0 0.0669435" quat="0.499199 0.497151 0.500719 0.502913" mass="200" diaginertia="32.4573 30.0221 3.42696" />
+          <joint name="J_LF_HFE" range="-0.3159 0.8238" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+          <geom size="0.55 0.14 0.125" pos="0.6 0 -0.025" type="box" contype="2" />
+          <body name="LF_BEARING" pos="1.2 0 0">
+            <inertial pos="0.145289 -0.0570622 0.0453806" quat="0.931546 0.326869 -0.0384656 -0.154592" mass="100" diaginertia="3.61028 2.57867 1.99271" />
+            <joint name="J_LF_PARALLEL" range="-0.8238 0.3159" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+            <geom size="0.09 0.15 0.1625" pos="0.2 0.2 0" type="box" contype="2" />
+            <geom size="0.1375 0.1375 0.2625" pos="0.125 0.025 0.1" quat="0.968912 0 0.247404 0" type="box" contype="2" />
+            <body name="LF_KNUCKLE" pos="0.235 0.298 -0.003">
+              <inertial pos="0.256157 0.0821767 0.0303583" quat="0.00420129 0.707506 -0.00563091 0.706673" mass="270" diaginertia="12.6785 10.9461 6.97477" />
+              <joint name="J_LF_STEER" range="-0.8517 0.8115" actuatorfrcrange="-1500000 1500000" />
+              <geom size="0.175 0.075 0.175" pos="0.075 0.075 0" quat="0.916121 0 0 0.400901" type="box" contype="2" />
+              <geom size="0.2 0.15 0.1" pos="0.35 0 0" quat="0.988771 0 0 0.149438" type="box" contype="2" />
+              <geom size="0.18 0.175" pos="0.275 0.2 0" quat="0.707388 0.706825 0 0" type="cylinder" contype="2" />
+              <body name="LF_WHEEL" pos="0.27 0.471 0.003">
+                <inertial pos="0 0.0079232 0" quat="0.707107 0 0 0.707107" mass="280" diaginertia="62.3722 38.8178 38.815" />
+                <joint name="J_LF_WHEEL" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+                <geom name="LF" size="0.6296" quat="0.707388 0.706825 0 0" contype="2" group="3" priority="1" friction="0.85" solref="0.06" solimp="0.65 0.7" />
+                <site name="LF_load" size="0.6796" rgba="0 0 0 0" />
+                <body name="LF_WHEEL_CONTACT" />
+              </body>
+            <site name="LF_KNUCKLE_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+          <site name="LF_BEARING_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+        <site name="LF_BEAM_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+        <body name="LF_PARALLEL" pos="0.4249 0.0017 0.2105">
+          <inertial pos="0.611998 0 0.0149375" quat="-0.000412961 0.710327 -0.000361561 0.703872" mass="75" diaginertia="8.06388 7.44281 0.763811" />
+          <joint name="J_LF_PARALLEL2" range="-0.3159 0.8238" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+          <geom size="0.65 0.14 0.05" pos="0.6 0 0.01" type="box" contype="2" />
+        <site name="LF_PARALLEL_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <joint name="J_LF_HAA" axis="0 0 1" type="hinge" range="-0.5201 0.7802" /><site name="LF_SWIVEL_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <body name="LH_ROTATOR" pos="-0.64 0.755 0.06">
+        <inertial pos="-0.0908322 0.00274413 0.144031" quat="0.935056 0.327709 -0.0681994 0.116728" mass="115" diaginertia="3.95799 2.70808 2.52208" />
+        <joint name="J_LH_HFE" range="-0.8343 0.2618" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+        <geom size="0.18035 0.202 0.2" pos="-0.05 0 0.12" type="box" contype="2" />
+        <body name="LH_BEAM" pos="-0.205 0.102 0.12">
+          <inertial pos="-0.488514 -0.0427558 -0.0383313" quat="0.0546775 0.664447 0.126395 0.734537" mass="280" diaginertia="27.3489 24.5438 6.67137" />
+          <geom size="0.475 0.225 0.15" pos="-0.5 -0.15 0.05" type="box" contype="2" />
+          <body name="LH_KNUCKLE" pos="-0.975 0 -0.045">
+            <inertial pos="-0.419372 0.213688 0.0563062" quat="0.172145 0.592187 0.378849 0.690039" mass="370" diaginertia="31.9928 26.6002 16.9313" />
+            <joint name="J_LH_STEER" range="-0.816743 1.28631" actuatorfrcrange="-1500000 1500000" />
+            <geom size="0.4 0.1 0.275" pos="-0.4 0 0.125" type="box" contype="2" />
+            <body name="LH_WHEEL" pos="-0.5 0.398 0.0305">
+              <inertial pos="0 0.0079232 0" quat="0.707107 0 0 0.707107" mass="280" diaginertia="62.3722 38.8178 38.815" />
+              <joint name="J_LH_WHEEL" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+              <geom name="LH" size="0.6296" quat="0.707388 0.706825 0 0" contype="2" group="3" priority="1" friction="0.85" solref="0.06" solimp="0.65 0.7" />
+              <site name="LH_load" size="0.6796" rgba="0 0 0 0" />
+              <body name="LH_WHEEL_CONTACT" />
+            </body>
+            <body name="LH_OUTRIGGER" pos="-0.7921 0.019 -0.0105" quat="0.780707 0 0.624897 0">
+              <inertial pos="-0.555493 0 -0.140023" quat="0 0.747057 0 0.66476" mass="110" diaginertia="6.09069 5.35649 2.16109" />
+              <geom size="0.175 0.225 0.2" pos="-0.725 0 -0.2" type="box" contype="2" />
+              <geom size="0.2625 0.075 0.08" pos="-0.325 0 -0.125" type="box" contype="2" />
+            <site name="LH_OUTRIGGER_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+          <site name="LH_KNUCKLE_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+        <joint name="J_LH_HAA" axis="0 0 1" type="hinge" range="-0.731292957 0.542797397" /><site name="LH_BEAM_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <site name="LH_ROTATOR_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <body name="RF_SWIVEL" pos="0.55 -0.85 0.1335">
+        <inertial pos="0.163192 -0.0200924 0.0486032" quat="0.6207 -0.121962 -0.240625 0.736177" mass="115" diaginertia="6.40604 4.45153 3.88071" />
+        <geom size="0.29 0.11 0.25" pos="0.18 0 0" type="box" contype="2" />
+        <body name="RF_BEAM" pos="0.28 -0.0011 -0.0895">
+          <inertial pos="0.584125 0 0.0669435" quat="0.502913 0.500719 0.497151 0.499199" mass="200" diaginertia="32.4573 30.0221 3.42696" />
+          <joint name="J_RF_HFE" range="-0.3159 0.8238" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+          <geom size="0.55 0.14 0.125" pos="0.6 0 -0.025" type="box" contype="2" />
+          <body name="RF_BEARING" pos="1.2 0 0">
+            <inertial pos="0.145289 0.0570622 0.0453806" quat="0.931546 -0.326869 -0.0384656 0.154592" mass="100" diaginertia="3.61028 2.57867 1.99271" />
+            <joint name="J_RF_PARALLEL" range="-0.8238 0.3159" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+            <geom size="0.09 0.15 0.1625" pos="0.2 -0.2 0" type="box" contype="2" />
+            <geom size="0.1375 0.1375 0.2625" pos="0.125 -0.025 0.1" quat="0.968912 0 0.247404 0" type="box" contype="2" />
+            <body name="RF_KNUCKLE" pos="0.235 -0.298 -0.003">
+              <inertial pos="0.256157 -0.0821767 0.0303583" quat="-0.00420129 0.707506 0.00563091 0.706673" mass="270" diaginertia="12.6785 10.9461 6.97477" />
+              <joint name="J_RF_STEER" range="-0.8115 0.8517" actuatorfrcrange="-1500000 1500000" />
+              <geom size="0.175 0.075 0.175" pos="0.075 -0.075 0" quat="0.916121 0 0 -0.400901" type="box" contype="2" />
+              <geom size="0.2 0.15 0.1" pos="0.35 0 0" quat="0.988771 0 0 -0.149438" type="box" contype="2" />
+              <geom size="0.18 0.175" pos="0.275 -0.2 0" quat="0.707388 0.706825 0 0" type="cylinder" contype="2" />
+              <body name="RF_WHEEL" pos="0.27 -0.471 0.003">
+                <inertial pos="0 -0.0079232 0" quat="0.707107 0 0 0.707107" mass="280" diaginertia="62.3722 38.8178 38.815" />
+                <joint name="J_RF_WHEEL" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+                <geom name="RF" size="0.6296" quat="0.707388 0.706825 0 0" contype="2" group="3" priority="1" friction="0.85" solref="0.06" solimp="0.65 0.7" />
+                <site name="RF_load" size="0.6796" rgba="0 0 0 0" />
+                <body name="RF_WHEEL_CONTACT" />
+              </body>
+            <site name="RF_KNUCKLE_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+          <site name="RF_BEARING_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+        <site name="RF_BEAM_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+        <body name="RF_PARALLEL" pos="0.4249 -0.0017 0.2105">
+          <inertial pos="0.611998 0 0.0149375" quat="0.000412961 0.710327 0.000361561 0.703872" mass="75" diaginertia="8.06388 7.44281 0.763811" />
+          <joint name="J_RF_PARALLEL2" range="-0.3159 0.8238" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+          <geom size="0.65 0.14 0.05" pos="0.6 0 0.01" type="box" contype="2" />
+        <site name="RF_PARALLEL_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <joint name="J_RF_HAA" axis="0 0 1" type="hinge" range="-0.7802 0.5201" /><site name="RF_SWIVEL_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <body name="RH_ROTATOR" pos="-0.64 -0.755 0.06">
+        <inertial pos="-0.0908322 -0.00274413 0.144031" quat="0.935056 -0.327709 -0.0681994 -0.116728" mass="115" diaginertia="3.95799 2.70808 2.52208" />
+        <joint name="J_RH_HFE" range="-0.8343 0.2618" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+        <geom size="0.18035 0.202 0.2" pos="-0.05 0 0.12" type="box" contype="2" />
+        <body name="RH_BEAM" pos="-0.205 -0.102 0.12">
+          <inertial pos="-0.488514 0.0427558 -0.0383313" quat="-0.0546775 0.664447 -0.126395 0.734537" mass="280" diaginertia="27.3489 24.5438 6.67137" />
+          <geom size="0.475 0.225 0.15" pos="-0.5 0.15 0.05" type="box" contype="2" />
+          <body name="RH_KNUCKLE" pos="-0.975 0 -0.045">
+            <inertial pos="-0.419372 -0.213688 0.0563062" quat="0.690039 0.378849 0.592187 0.172145" mass="370" diaginertia="31.9928 26.6002 16.9313" />
+            <joint name="J_RH_STEER" range="-1.28631 0.816743" actuatorfrcrange="-1500000 1500000" />
+            <geom size="0.4 0.1 0.275" pos="-0.4 0 0.125" type="box" contype="2" />
+            <body name="RH_WHEEL" pos="-0.5 -0.398 0.0305">
+              <inertial pos="0 -0.0079232 0" quat="0.707107 0 0 0.707107" mass="280" diaginertia="62.3722 38.8178 38.815" />
+              <joint name="J_RH_WHEEL" actuatorfrcrange="-1500000 1500000" axis="0 1 0" />
+              <geom name="RH" size="0.6296" quat="0.707388 0.706825 0 0" contype="2" group="3" priority="1" friction="0.85" solref="0.06" solimp="0.65 0.7" />
+              <site name="RH_load" size="0.6796" rgba="0 0 0 0" />
+              <body name="RH_WHEEL_CONTACT" />
+            </body>
+            <body name="RH_OUTRIGGER" pos="-0.7921 -0.019 -0.0105" quat="0.780707 0 0.624897 0">
+              <inertial pos="-0.555493 0 -0.140023" quat="0 0.747057 0 0.66476" mass="110" diaginertia="6.09069 5.35649 2.16109" />
+              <geom size="0.175 0.225 0.2" pos="-0.725 0 -0.2" type="box" contype="2" />
+              <geom size="0.2625 0.075 0.08" pos="-0.325 0 -0.125" type="box" contype="2" />
+            <site name="RH_OUTRIGGER_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+          <site name="RH_KNUCKLE_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+        <joint name="J_RH_HAA" axis="0 0 1" type="hinge" range="-0.542797397 0.731292957" /><site name="RH_BEAM_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <site name="RH_ROTATOR_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <body name="CABIN" pos="0 0 0.516">
+        <inertial pos="-0.3727 0.1 0.9551" mass="4400" diaginertia="2485.29 1640.58 1600.99" />
+        <geom size="0.8 1 0.25" pos="0 0 0.25" type="box" contype="2" />
+        <geom size="0.85 0.725 0.65" pos="0 0.25 1.1" type="box" contype="2" />
+        <geom size="0.425 1" pos="-0.8 0 0.6" quat="0.707388 0.706825 0 0" type="cylinder" contype="2" />
+        <body name="BOOM" pos="0.703 -0.292 0.5494">
+          <inertial pos="1.38936 -0.0004 0.0178046" quat="0.0134825 0.71667 0.0133455 0.697155" mass="1400" diaginertia="3294.04 3291.58 60.2446" />
+          <geom size="1.5 0.2 0.125" pos="1.3 0 -0.05" type="box" contype="2" />
+          <body name="DIPPER" pos="2.84 0 0">
+            <inertial pos="0.0492387 0.000321755 0.0561925" quat="0.0419558 0.707058 0.0417065 0.704677" mass="1222.46" diaginertia="388.504 388.5 12.1937" />
+            <geom size="1.35 0.125 0.175" pos="0.15 0 0.32" type="box" contype="2" />
+            <body name="TELE" pos="0 0 0.369">
+              <inertial pos="1.57108 0 0.315267" quat="0.248873 0.666309 0.254506 0.655226" mass="526.462" diaginertia="2349 2342.95 47.5009" />
+              <geom size="1.4 0.125 0.15" pos="0.6 0.0189 0" type="box" contype="2" />
+              <geom size="0.9 0.225 0.2" pos="0.85 0.1 0.375" type="box" contype="2" />
+              <body name="ROTO_BASE" pos="2.0266 0 0" quat="0.930508 0 0.366273 0">
+                <inertial pos="0.059285 0.00330444 0.387339" quat="0.999166 0.0345189 -0.0196392 -0.00948331" mass="128" diaginertia="5.87383 4.23018 2.52984" />
+                <geom size="0.22 0.325 0.385" pos="0.101 -0.001 0.301" type="box" contype="2" />
+                <body name="ROTO" pos="0.263 0 0.342">
+                  <inertial pos="0.0749009 -0.00404749 0.00135156" quat="0.999297 -0.0366843 0.00308902 0.00709359" mass="260" diaginertia="5.28939 3.87684 2.18377" />
+                  <geom size="0.135 0.28 0.34" pos="0.051 0.009 0" type="box" contype="2" />
+                  <body name="ENDEFFECTOR" pos="0.147 0 0">
+                    <inertial pos="0.0987 0 0.0266" quat="0.999901 0 0.0140765 0" mass="125" diaginertia="1.80676 1.391 0.84724" />
+                    <geom size="0.135 0.28 0.34" pos="0.127 0 0.044" type="box" contype="2" />
+                    <body name="SHOVEL" pos="0.148 0 -0.149">
+                      <inertial pos="0.15 0.00015 0.147" quat="0.987255 -0.00475571 0.159074 0.000201052" mass="480" diaginertia="93.4516 70.6515 68.1555" />
+                      <geom name="bucket_edge" type="mesh" mesh="bucket_edge" contype="2"/>
+                      <geom name="bucket_sole0" type="mesh" mesh="bucket_sole0" contype="2"/>
+                      <geom name="bucket_sole1" type="mesh" mesh="bucket_sole1" contype="2"/>
+                      <geom name="bucket_sole2" type="mesh" mesh="bucket_sole2" contype="2"/>
+                      <geom name="bucket_sole3" type="mesh" mesh="bucket_sole3" contype="2"/>
+                      <geom name="bucket_sole4" type="mesh" mesh="bucket_sole4" contype="2"/>
+                      <geom name="bucket_sole5" type="mesh" mesh="bucket_sole5" contype="2"/>
+                      <geom name="bucket_sole6" type="mesh" mesh="bucket_sole6" contype="2"/>
+                      <geom name="bucket_sole7" type="mesh" mesh="bucket_sole7" contype="2"/>
+                      <geom name="bucket_sole8" type="mesh" mesh="bucket_sole8" contype="2"/>
+                      <geom name="bucket_sole9" type="mesh" mesh="bucket_sole9" contype="2"/>
+                      <geom name="bucket_sole10" type="mesh" mesh="bucket_sole10" contype="2"/>
+                      <geom name="bucket_sole11" type="mesh" mesh="bucket_sole11" contype="2"/>
+                      <geom name="bucket_sole12" type="mesh" mesh="bucket_sole12" contype="2"/>
+                      <geom name="bucket_sole13" type="mesh" mesh="bucket_sole13" contype="2"/>
+                      <geom name="bucket_sole14" type="mesh" mesh="bucket_sole14" contype="2"/>
+                      <geom name="bucket_sole15" type="mesh" mesh="bucket_sole15" contype="2"/>
+                      <geom name="bucket_cheek6" type="mesh" mesh="bucket_cheek6" contype="2"/>
+                      <geom name="bucket_cheek7" type="mesh" mesh="bucket_cheek7" contype="2"/>
+                      <geom name="bucket_cheek9" type="mesh" mesh="bucket_cheek9" contype="2"/>
+                      <geom name="bucket_cheek13" type="mesh" mesh="bucket_cheek13" contype="2"/>
+                      <geom name="bucket_mount0" type="mesh" mesh="bucket_mount0" contype="2"/>
+                      <geom name="bucket_mount2" type="mesh" mesh="bucket_mount2" contype="2"/>
+                      <geom name="bucket_mount16" type="mesh" mesh="bucket_mount16" contype="2"/>
+                      <geom name="bucket_mount17" type="mesh" mesh="bucket_mount17" contype="2"/>
+                      <body name="ENDEFFECTOR_CONTACT" pos="0.86 0 -0.14" quat="0.992567 0 -0.121698 0" />
+                    <site name="SHOVEL_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+                  <site name="ENDEFFECTOR_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+                <site name="ROTO_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+              <site name="ROTO_BASE_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+            <joint name="J_TELE" axis="1 0 0" type="slide" range="0 1.8" /><site name="TELE_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+          <joint name="J_DIPPER" axis="0 1 0" type="hinge" range="0.58 2.78" /><site name="DIPPER_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+        <joint name="J_BOOM" axis="0 1 0" type="hinge" range="-1.34 0.44" /><site name="BOOM_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <joint name="J_TURN" axis="0 0 1" type="hinge" /><site name="CABIN_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+      <body name="IMU_base_link" quat="0.5 -0.5 0.5 0.5">
+        <geom size="0.023 0.0225 0.012" pos="0 0 -0.012" type="box" contype="2" rgba="1 0 0 1" />
+        <body name="IMU_link" pos="-0.0107 -0.00505 -0.00705" />
+      <site name="IMU_base_link_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+    <site name="BASE_body_load" size="8" rgba="0 0 0 0" group="5" /></body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="J_LF_PARALLEL" joint2="J_LF_HFE" polycoef="0 -1 0 0 0" solref="0.01" solimp="0.999 0.999" />
+    <joint joint1="J_LF_PARALLEL2" joint2="J_LF_HFE" solref="0.01" solimp="0.999 0.999" />
+    <joint joint1="J_RF_PARALLEL" joint2="J_RF_HFE" polycoef="0 -1 0 0 0" solref="0.01" solimp="0.999 0.999" />
+    <joint joint1="J_RF_PARALLEL2" joint2="J_RF_HFE" solref="0.01" solimp="0.999 0.999" />
+  </equality>
+
+  <actuator>
+    <general joint="J_LF_HFE" forcerange="-125000 125000" biastype="affine" gainprm="766140" biasprm="0 -766140 -76614" />
+    <general joint="J_LF_WHEEL" forcerange="-11000 11000" biastype="affine" gainprm="8500" biasprm="0 0 -8500" />
+    <general joint="J_RF_HFE" forcerange="-125000 125000" biastype="affine" gainprm="766140" biasprm="0 -766140 -76614" />
+    <general joint="J_RF_WHEEL" forcerange="-11000 11000" biastype="affine" gainprm="8500" biasprm="0 0 -8500" />
+    <general joint="J_LH_HFE" forcerange="-125000 125000" biastype="affine" gainprm="1594140" biasprm="0 -1594140 -159414" />
+    <general joint="J_LH_WHEEL" forcerange="-11000 11000" biastype="affine" gainprm="8500" biasprm="0 0 -8500" />
+    <general joint="J_RH_HFE" forcerange="-125000 125000" biastype="affine" gainprm="1594140" biasprm="0 -1594140 -159414" />
+    <general joint="J_RH_WHEEL" forcerange="-11000 11000" biastype="affine" gainprm="8500" biasprm="0 0 -8500" />
+    <general joint="J_LF_STEER" forcerange="-110000 110000" biastype="affine" gainprm="240000" biasprm="0 -240000 -22000" />
+    <general joint="J_RF_STEER" forcerange="-110000 110000" biastype="affine" gainprm="240000" biasprm="0 -240000 -22000" />
+    <general joint="J_LH_STEER" forcerange="-110000 110000" biastype="affine" gainprm="240000" biasprm="0 -240000 -22000" />
+    <general joint="J_RH_STEER" forcerange="-110000 110000" biastype="affine" gainprm="240000" biasprm="0 -240000 -22000" />
+  <general joint="J_LF_HAA" biastype="affine" gainprm="650000" biasprm="0 -650000 -65000" forcerange="-115000 115000" /><general joint="J_RF_HAA" biastype="affine" gainprm="650000" biasprm="0 -650000 -65000" forcerange="-115000 115000" /><general joint="J_LH_HAA" biastype="affine" gainprm="650000" biasprm="0 -650000 -65000" forcerange="-115000 115000" /><general joint="J_RH_HAA" biastype="affine" gainprm="650000" biasprm="0 -650000 -65000" forcerange="-115000 115000" /><general joint="J_TURN" biastype="affine" gainprm="650000" biasprm="0 -650000 -100000" forcerange="-125000 125000" /><general joint="J_BOOM" biastype="affine" gainprm="650000" biasprm="0 -650000 -100000" forcerange="-125000 125000" /><general joint="J_DIPPER" biastype="affine" gainprm="650000" biasprm="0 -650000 -100000" forcerange="-125000 125000" /><general joint="J_TELE" biastype="affine" gainprm="650000" biasprm="0 -650000 -100000" forcerange="-125000 125000" /></actuator>
+
+  <sensor>
+    <touch site="LF_load" />
+    <touch site="RF_load" />
+    <touch site="LH_load" />
+    <touch site="RH_load" />
+  <framepos objtype="geom" objname="LF" /><framepos objtype="geom" objname="RF" /><framepos objtype="geom" objname="LH" /><framepos objtype="geom" objname="RH" /><subtreecom body="BASE" /><framepos objtype="body" objname="SHOVEL" /><touch site="BASE_body_load" name="BASE_body_load" /><touch site="LF_SWIVEL_body_load" name="LF_SWIVEL_body_load" /><touch site="LF_BEAM_body_load" name="LF_BEAM_body_load" /><touch site="LF_BEARING_body_load" name="LF_BEARING_body_load" /><touch site="LF_KNUCKLE_body_load" name="LF_KNUCKLE_body_load" /><touch site="LF_PARALLEL_body_load" name="LF_PARALLEL_body_load" /><touch site="LH_ROTATOR_body_load" name="LH_ROTATOR_body_load" /><touch site="LH_BEAM_body_load" name="LH_BEAM_body_load" /><touch site="LH_KNUCKLE_body_load" name="LH_KNUCKLE_body_load" /><touch site="LH_OUTRIGGER_body_load" name="LH_OUTRIGGER_body_load" /><touch site="RF_SWIVEL_body_load" name="RF_SWIVEL_body_load" /><touch site="RF_BEAM_body_load" name="RF_BEAM_body_load" /><touch site="RF_BEARING_body_load" name="RF_BEARING_body_load" /><touch site="RF_KNUCKLE_body_load" name="RF_KNUCKLE_body_load" /><touch site="RF_PARALLEL_body_load" name="RF_PARALLEL_body_load" /><touch site="RH_ROTATOR_body_load" name="RH_ROTATOR_body_load" /><touch site="RH_BEAM_body_load" name="RH_BEAM_body_load" /><touch site="RH_KNUCKLE_body_load" name="RH_KNUCKLE_body_load" /><touch site="RH_OUTRIGGER_body_load" name="RH_OUTRIGGER_body_load" /><touch site="CABIN_body_load" name="CABIN_body_load" /><touch site="BOOM_body_load" name="BOOM_body_load" /><touch site="DIPPER_body_load" name="DIPPER_body_load" /><touch site="TELE_body_load" name="TELE_body_load" /><touch site="ROTO_BASE_body_load" name="ROTO_BASE_body_load" /><touch site="ROTO_body_load" name="ROTO_body_load" /><touch site="ENDEFFECTOR_body_load" name="ENDEFFECTOR_body_load" /><touch site="SHOVEL_body_load" name="SHOVEL_body_load" /><touch site="IMU_base_link_body_load" name="IMU_base_link_body_load" /></sensor>
+</mujoco>

@@ -1,0 +1,2 @@
+{"iteration": 0, "device": "NVIDIA A100 80GB PCIe", "validation_reward": -0.8407612546344746, "selected": true, "training_steps": 0, "training_episodes": 0, "training_maps": 0, "elapsed_s": 7.18}
+{"iteration": 1, "device": "NVIDIA A100 80GB PCIe", "mean_step_reward": -0.9602823257446289, "std": [0.09022454917430878, 0.0905616357922554, 0.09043537825345993], "validation_reward": -0.8404795424432318, "selected": true, "training_steps": 32867, "training_episodes": 24, "training_maps": 24, "elapsed_s": 20.11}

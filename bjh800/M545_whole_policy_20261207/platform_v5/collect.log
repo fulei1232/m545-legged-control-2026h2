@@ -1,0 +1,8 @@
+train 256 76
+train 512 212
+train 768 281
+train 1024 342
+train 1280 388
+train 1536 417
+train 1792 431
+train 2048 431

@@ -1,0 +1,9 @@
+{
+  "selection": "Maximum mean reward, 24 validation seeds, two driving styles per seed.",
+  "candidate_validation_rewards": {
+    "candidate_ars.npz": -1.3190023995356301,
+    "candidate_ppo.npz": -1.347196774590806
+  },
+  "selected": "candidate_ars.npz",
+  "sha256": "b4622bcf0c0cf5f190f47acf2dc44d8000933741806af1d300ae27794d380758"
+}

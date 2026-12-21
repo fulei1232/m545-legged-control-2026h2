@@ -1,0 +1,190 @@
+{
+  "start": [
+    0.0,
+    0.0
+  ],
+  "goal": [
+    70.0,
+    0.0
+  ],
+  "seconds": 0.44676788710057735,
+  "sections": [
+    {
+      "pace": 0,
+      "duration_s": 45.0,
+      "work_features": [
+        1.0,
+        0.7985276778010402,
+        0.17857108673093425,
+        0.8499316710241198,
+        0.512294267042247,
+        0.0,
+        0.0
+      ],
+      "mode": 0,
+      "y0": 0.0,
+      "y1": -3.75,
+      "start": 0,
+      "end": 900,
+      "edge_enter": null,
+      "edge_exit": null,
+      "positive_work_kJ": 110.32825215612992,
+      "support_kN": 4.564020988565189,
+      "ok": true
+    },
+    {
+      "pace": 0,
+      "duration_s": 36.0,
+      "work_features": [
+        1.0,
+        0.0,
+        0.0,
+        1.1143424678796132,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": 0,
+      "y0": -3.75,
+      "y1": -3.75,
+      "start": 900,
+      "end": 1620,
+      "edge_enter": null,
+      "edge_exit": null,
+      "positive_work_kJ": 107.80676732938363,
+      "support_kN": 20.84073024841001,
+      "ok": true
+    },
+    {
+      "pace": 0,
+      "duration_s": 45.0,
+      "work_features": [
+        1.0,
+        0.7985276778010402,
+        0.06558026369523162,
+        0.48796184463096137,
+        0.512294267042247,
+        0.0,
+        0.0
+      ],
+      "mode": 0,
+      "y0": -3.75,
+      "y1": 0.0,
+      "start": 1620,
+      "end": 2520,
+      "edge_enter": null,
+      "edge_exit": null,
+      "positive_work_kJ": 123.0496487485725,
+      "support_kN": 6.386267155344169,
+      "ok": true
+    },
+    {
+      "pace": 0,
+      "duration_s": 36.0,
+      "work_features": [
+        1.0,
+        0.0,
+        0.20129426471448097,
+        1.0817174663638087,
+        0.0,
+        1.0,
+        1.044776119402985
+      ],
+      "mode": 1,
+      "y0": 0.0,
+      "y1": 0.0,
+      "start": 2520,
+      "end": 3240,
+      "edge_enter": 32.23880597014925,
+      "edge_exit": 33.28358208955224,
+      "positive_work_kJ": 161.94931705992968,
+      "cross_gap": 0.48389628622615344,
+      "air_s": 6.91,
+      "liftoff": [
+        33.80280506331002,
+        1.6247288523294026
+      ],
+      "support_kN": 17.17547904202958,
+      "ok": true
+    },
+    {
+      "pace": 0,
+      "duration_s": 45.0,
+      "work_features": [
+        1.0,
+        0.7985276778010402,
+        0.0,
+        0.5914464024793811,
+        0.512294267042247,
+        0.0,
+        0.0
+      ],
+      "mode": 0,
+      "y0": 0.0,
+      "y1": 3.75,
+      "start": 3240,
+      "end": 4140,
+      "edge_enter": null,
+      "edge_exit": null,
+      "positive_work_kJ": 132.82205964497027,
+      "support_kN": 0.0,
+      "ok": false
+    },
+    {
+      "pace": 0,
+      "duration_s": 36.0,
+      "work_features": [
+        1.0,
+        0.0,
+        0.15893533991877384,
+        0.7116360869744273,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": 0,
+      "y0": 3.75,
+      "y1": 3.75,
+      "start": 4140,
+      "end": 4860,
+      "edge_enter": null,
+      "edge_exit": null,
+      "positive_work_kJ": 158.45062345685287,
+      "support_kN": 22.86350592499879,
+      "ok": true
+    },
+    {
+      "pace": 0,
+      "duration_s": 45.0,
+      "work_features": [
+        1.0,
+        0.7985276778010402,
+        0.08100510222786428,
+        1.0685826445961517,
+        0.512294267042247,
+        0.0,
+        0.0
+      ],
+      "mode": 0,
+      "y0": 3.75,
+      "y1": 0.0,
+      "start": 4860,
+      "end": 5760,
+      "edge_enter": null,
+      "edge_exit": null,
+      "positive_work_kJ": 122.72040749430411,
+      "support_kN": 0.0,
+      "ok": false
+    }
+  ],
+  "length_m": 73.19467512111093,
+  "duration_s": 288.0,
+  "lifts": 1,
+  "objective": "baseline",
+  "positive_work_kJ": 917.1270758901429,
+  "negative_work_kJ": 459.23552637663886,
+  "enderr_m": 0.041835716626497,
+  "body_contact_steps": 0,
+  "bucket_contact_steps": 0,
+  "ok": false
+}

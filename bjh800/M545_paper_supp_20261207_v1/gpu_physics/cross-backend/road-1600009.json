@@ -1,0 +1,74 @@
+{
+  "protocol": "road",
+  "device": 1,
+  "capacity": 128,
+  "model": "unmodified XML",
+  "compute": "MuJoCo Warp for all physics steps; NumPy policy on host",
+  "gpu_closed_loop_elapsed_s": 15.555169152095914,
+  "case": [
+    {
+      "seed": 1600009,
+      "style": 0,
+      "cpu": {
+        "seed": 1600009,
+        "style": 0,
+        "mode": "blind",
+        "finish": true,
+        "peak_deg": 6.589,
+        "rms_deg": 1.5478,
+        "unloaded_s": 0.0,
+        "body_contact": false,
+        "min_wheel_N": 9925.6,
+        "max_offset_m": 1.069,
+        "reward": -0.8138799,
+        "steps": 1435,
+        "exposure_s": 71.75,
+        "rear_contact": false,
+        "other_contact": false
+      },
+      "gpu": {
+        "finish": true,
+        "rms_deg": 1.535657286643982,
+        "peak_deg": 6.886608123779297,
+        "unloaded_s": 0.0,
+        "exposure_s": 72.69999694824219,
+        "overflow": 0
+      },
+      "rms_difference_deg": -0.012142713356018131,
+      "unloaded_difference_pp": 0.0,
+      "eligible": true
+    },
+    {
+      "seed": 1600009,
+      "style": 2,
+      "cpu": {
+        "seed": 1600009,
+        "style": 2,
+        "mode": "blind",
+        "finish": true,
+        "peak_deg": 6.4181,
+        "rms_deg": 1.5044,
+        "unloaded_s": 0.16,
+        "body_contact": false,
+        "min_wheel_N": 0.0,
+        "max_offset_m": 0.676,
+        "reward": -0.8291163,
+        "steps": 1489,
+        "exposure_s": 74.45,
+        "rear_contact": false,
+        "other_contact": false
+      },
+      "gpu": {
+        "finish": true,
+        "rms_deg": 1.5696265697479248,
+        "peak_deg": 6.932510852813721,
+        "unloaded_s": 0.0,
+        "exposure_s": 75.1500015258789,
+        "overflow": 0
+      },
+      "rms_difference_deg": 0.06522656974792485,
+      "unloaded_difference_pp": -0.21490933512424443,
+      "eligible": true
+    }
+  ]
+}

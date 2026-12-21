@@ -1,0 +1,7 @@
+Linux-5.15.0-151-generic-x86_64-with-glibc2.35
+3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]
+MuJoCo 3.12.0
+NumPy 2.2.6
+PyTorch 2.10.0+cu129
+CUDA 12.9
+NVIDIA A100 80GB PCIe

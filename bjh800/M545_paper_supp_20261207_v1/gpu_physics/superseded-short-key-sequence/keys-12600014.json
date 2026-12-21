@@ -1,0 +1,38 @@
+{
+  "protocol": "keys",
+  "device": 2,
+  "capacity": 128,
+  "model": "unmodified XML",
+  "compute": "MuJoCo Warp for all physics steps; NumPy policy on host",
+  "gpu_closed_loop_elapsed_s": 9.280914219096303,
+  "case": [
+    {
+      "seed": 12600014,
+      "style": -1,
+      "cpu": {
+        "seed": 12600014,
+        "mode": "blind",
+        "finished_commands": true,
+        "rms_deg": 10.9593,
+        "peak_deg": 19.2178,
+        "unloaded_s": 19.085,
+        "body_contact": false,
+        "exposure_s": 53.25,
+        "rear_contact": false,
+        "other_contact": false,
+        "max_offroad_m": 9.54
+      },
+      "gpu": {
+        "finish": true,
+        "rms_deg": 11.944365501403809,
+        "peak_deg": 26.162107467651367,
+        "unloaded_s": 22.799999237060547,
+        "exposure_s": 48.25,
+        "overflow": 0
+      },
+      "rms_difference_deg": 0.9850655014038079,
+      "unloaded_difference_pp": 11.413508842286568,
+      "eligible": false
+    }
+  ]
+}

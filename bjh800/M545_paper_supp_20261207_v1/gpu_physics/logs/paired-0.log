@@ -1,0 +1,45 @@
+Warp 1.15.0 initialized:
+   CUDA Toolkit 12.9, Driver 12.9
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100 80GB PCIe" (79 GiB, sm_80, mempool enabled)
+   Kernel cache:
+     /media/fulei/M545_paper_supp_20261207_v1/cache/warp/1.15.0
+/media/fulei/M545_paper_supp_20261207_v1/envs/m545-mj312/lib/python3.12/site-packages/mujoco_warp/_src/io.py:709: UserWarning: MULTICCD is enabled, but the scene contains CCD pairs without multicontact support: [('HFIELD', 'CYLINDER'), ('HFIELD', 'BOX')]. At most 1 contact will be generated for these pairs.
+  warnings.warn(
+Module mujoco_warp._src.smooth 2b7c7bf load on device 'cuda:0' took 6.97 ms  (cached)
+Module _nxn_broadphase__locals__kernel_502d4f40 502d4f4 load on device 'cuda:0' took 0.62 ms  (cached)
+Module ccd_hfield_kernel_builder__locals__ccd_hfield_kernel_27b33bc9 27b33bc load on device 'cuda:0' took 2.36 ms  (cached)
+Module ccd_hfield_kernel_builder__locals__ccd_hfield_kernel_4a7df1e4 4a7df1e load on device 'cuda:0' took 1.70 ms  (cached)
+Module ccd_hfield_kernel_builder__locals__ccd_hfield_kernel_79dea4c7 79dea4c load on device 'cuda:0' took 2.03 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_abf8b400 abf8b40 load on device 'cuda:0' took 0.58 ms  (cached)
+Module mujoco_warp._src.constraint 5b5fe2d load on device 'cuda:0' took 0.55 ms  (cached)
+Module _equality_joint__locals__kernel_ace1ab4b ace1ab4 load on device 'cuda:0' took 0.67 ms  (cached)
+Module _friction_dof__locals__kernel_65e5a165 65e5a16 load on device 'cuda:0' took 0.63 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_62f69aed 62f69ae load on device 'cuda:0' took 0.66 ms  (cached)
+Module _efc_contact_init__locals__kernel_15aa04a1 15aa04a load on device 'cuda:0' took 0.61 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_28813d8f 81d46d3 load on device 'cuda:0' took 0.70 ms  (cached)
+Module _efc_contact_update__locals__kernel_8803df2e 8803df2 load on device 'cuda:0' took 0.66 ms  (cached)
+Module mujoco_warp._src.forward 7b12154 load on device 'cuda:0' took 1.66 ms  (cached)
+Module mujoco_warp._src.passive d8c18c6 load on device 'cuda:0' took 2.00 ms  (cached)
+Module mujoco_warp._src.forward 8f02867 load on device 'cuda:0' took 1.42 ms  (cached)
+Module _qfrc_smooth__locals__kernel_f1330af6 f1330af load on device 'cuda:0' took 0.54 ms  (cached)
+Module mujoco_warp._src.support 5a42e80 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_8de70387 6884c0c load on device 'cuda:0' took 39.68 ms  (cached)
+Module _solve_init_dof__locals__kernel_131453e8 131453e load on device 'cuda:0' took 0.63 ms  (cached)
+Module mujoco_warp._src.solver 3af1053 load on device 'cuda:0' took 1.33 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_af004ab9 af004ab load on device 'cuda:0' took 0.59 ms  (cached)
+Module mul_m_kernel__locals___mul_m_c4a77319 c4a7731 load on device 'cuda:0' took 0.63 ms  (cached)
+Module _update_constraint_efc__locals__kernel_af245b75 af245b7 load on device 'cuda:0' took 0.60 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_dense__locals__kernel_0492ad42 0492ad4 load on device 'cuda:0' took 0.55 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_9ffb07f9 9ffb07f load on device 'cuda:0' took 0.55 ms  (cached)
+Module _update_gradient_grad__locals__kernel_1f8b9d09 1f8b9d0 load on device 'cuda:0' took 0.81 ms  (cached)
+Module _update_gradient_JTDAJ_dense_tiled__locals__kernel_2245ca57 0e97c63 load on device 'cuda:0' took 1.14 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_f5c37e8a 374e607 load on device 'cuda:0' took 40.83 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_df3d3877 351ab03 load on device 'cuda:0' took 1.08 ms  (cached)
+Module _solve_done__locals__kernel_43327d1c 43327d1 load on device 'cuda:0' took 0.61 ms  (cached)
+Module mujoco_warp._src.sensor 6aa1ca2 load on device 'cuda:0' took 2.42 ms  (cached)
+Module mujoco_warp._src.derivative 1bec8db load on device 'cuda:0' took 1.22 ms  (cached)
+Module _next_time_builder__locals___next_time_99d1b278 99d1b27 load on device 'cuda:0' took 0.64 ms  (cached)
+Module __main__ 6feff6b load on device 'cuda:0' took 662.58 ms  (compiled)
+{"device": 0, "capacity": 50, "model": "unmodified XML", "compute": "MuJoCo Warp for all physics steps; NumPy policy on host", "gpu_closed_loop_elapsed_s": 17.127291202545166, "case": [{"seed": 11300200, "style": 0, "cpu": {"seed": 11300200, "style": 0, "mode": "blind", "finish": true, "peak_deg": 6.6295, "rms_deg": 1.7665, "unloaded_s": 0.725, "body_contact": false, "min_wheel_N": 0.0, "max_offset_m": 0.419, "reward": -0.9571625, "steps": 1369, "exposure_s": 68.45, "rear_contact": false, "other_contact": false}, "gpu": {"finish": true, "rms_deg": 1.8077656030654907, "peak_deg": 6.6689453125, "unloaded_s": 0.0, "exposure_s": 67.94999694824219, "overflow": 32}, "rms_difference_deg": 0.041265603065490764, "unloaded_difference_pp": -1.0591672753834915, "eligible": false}, {"seed": 11300200, "style": 2, "cpu": {"seed": 11300200, "style": 2, "mode": "blind", "finish": true, "peak_deg": 7.7902, "rms_deg": 1.7282, "unloaded_s": 0.0, "body_contact": false, "min_wheel_N": 12847.0, "max_offset_m": 0.683, "reward": -0.7468653, "steps": 1838, "exposure_s": 91.9, "rear_contact": false, "other_contact": false}, "gpu": {"finish": true, "rms_deg": 1.671510934829712, "peak_deg": 7.16806697845459, "unloaded_s": 0.0, "exposure_s": 89.69999694824219, "overflow": 32}, "rms_difference_deg": -0.056689065170288044, "unloaded_difference_pp": 0.0, "eligible": false}]}

@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M545 盲走驾驶台 v2</title><style>
+:root{color-scheme:dark;--bg:#111e26;--panel:#1c2e38;--line:#3c505b;--text:#f2f3ea;--muted:#adbdc5;--green:#78ecce;--gold:#ecc782;--blue:#8ecbff;--pink:#ffa4c0;font:16px system-ui,"Microsoft YaHei",sans-serif}*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0}main{max-width:1480px;padding:18px 24px;margin:auto}header,.tools,.bar,.row,.stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 14px}h1{font-size:clamp(22px,3vw,34px);margin:0}#status{color:var(--green)}.layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(245px,1fr);gap:14px}.screen{position:relative;aspect-ratio:896/540;background:#172731}.screen canvas{width:100%;height:100%;display:block}.panel,.chart{background:var(--panel);padding:14px 16px}.panel h2,.chart h2{margin:0 0 5px;font-size:18px}.panel{display:flex;flex-direction:column;justify-content:space-between}.map{width:100%;height:115px;display:block}.row{justify-content:space-between;font-variant-numeric:tabular-nums}.row strong{font-size:25px}.legend,.small{font-size:13px;color:var(--muted)}.legend{display:flex;gap:10px;flex-wrap:wrap}.tilt{padding:9px 0;border-block:1px solid var(--line)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:3px 0;text-align:right}th{font-size:13px;font-weight:500;color:var(--muted)}td:first-child,th:first-child{text-align:left}.chart{margin-top:12px}.chart canvas{display:block;width:100%;height:102px}.stats{margin-left:auto;gap:18px;font-size:14px}.stats b{font-size:18px}.bar{margin-top:14px;justify-content:space-between}.keys{display:flex;gap:6px;align-items:center}.keys button{touch-action:none;user-select:none;-webkit-user-select:none}button{font:inherit;font-size:14px;border:1px solid #536672;border-radius:6px;background:#243742;color:var(--text);padding:8px 12px;cursor:pointer}button:focus-visible{outline:2px solid var(--gold)}button:hover{border-color:var(--green)}button.pressed{color:#102029;background:var(--green)}#seed{font-variant-numeric:tabular-nums}.info{margin:9px 0 0;color:var(--muted);font-size:13px}.alert{color:#ff997d}.cameraTop{position:absolute;left:10px;top:8px;background:#12222ac7;padding:4px 8px;border-radius:4px;color:var(--text);font-size:13px}.tools{gap:6px}select{font:inherit;font-size:14px;background:#243742;color:var(--text);border:1px solid #536672;border-radius:6px;padding:7px}
+@media(max-width:800px){main{padding:10px}.layout{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tilt{border:0}.map{height:95px}.wheels{grid-row:span 2}.stats{margin-left:0}.bar{gap:8px}.keys button{padding:10px}.screen{min-height:150px}}
+</style><main>
+<header><h1>M545 盲走驾驶台 v2</h1><div><span id="status" role="status">正在连接仿真…</span> <span class="small" id="seed"></span></div></header>
+<div class="bar" style="margin:0 0 12px"><div class="tools"><label>路况 <select id="difficulty"><option value="0">普通土路</option><option value="1" selected>复合工地</option><option value="2">进阶路段</option></select></label><span id="roadinfo" class="small"></span></div><label class="small"><input id="contours" type="checkbox"> 显示地形等高线（每 25 cm）</label></div>
+<div class="layout"><div class="screen"><canvas id="view" width="896" height="540" aria-label="实时驾驶画面和车身参考线"></canvas><span class="cameraTop" id="speed">0.00 m/s</span></div>
+<section class="panel"><div><h2>行驶路线</h2><canvas class="map" id="map" width="360" height="135" aria-label="行驶轨迹"></canvas><div class="legend"><span style="color:#c3a582">━ 土路中心</span><span style="color:var(--green)">━ 已行驶</span></div></div>
+<div class="tilt"><div class="row"><span>车身倾角</span><strong id="tilt">—</strong></div><div class="small">本次最大 <b id="peak">—</b> · 任一轮低于 100 N 累计 <b id="low">—</b></div><div class="legend"><span style="color:var(--blue)">┄ 世界竖直</span><span style="color:var(--pink)">━ 车身轴</span></div></div>
+<div class="wheels"><table><thead><tr><th>支腿</th><th>升降 / cm</th><th>轮载 / kN</th></tr></thead><tbody id="legs"></tbody></table><span class="small">正值表示向下伸，负值表示向上收。</span></div></section></div>
+<section class="chart"><div class="row"><h2>车身高度</h2><div class="legend"><span style="color:var(--green)">━ 底盘基准点</span><span style="color:#d1a47b">━ 正下方路面</span><span>┄ 起步车身高度</span></div><div class="stats"><span>基准点离地 <b id="gap">—</b></span><span>车身高度 <b id="z">—</b></span></div></div><canvas id="height" width="1000" height="104" aria-label="最近二十秒高度曲线"></canvas></section>
+<div class="bar"><div class="keys"><button data-key="KeyW">W 前进</button><button data-key="KeyS">S 倒车</button><button data-key="KeyA">A 左转</button><button data-key="KeyD">D 右转</button><button id="brake">停车</button></div><div class="tools"><label>支腿 <select id="mode"><option value="blind">新版盲走</option><option value="legacy">上一版调平</option><option value="hold">固定腿长</option></select></label><button id="camera">切换视角</button><button id="reset">回到起点</button><button id="new">换一块地</button><details><summary>重开指定地图</summary><form id="mapform"><input id="mapnum" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{7,10}" required aria-label="地图号" placeholder="输入驾驶或测试地图号"><button>载入</button></form></details></div></div>
+<p class="info">按住 W/S 和 A/D 驾驶，也可用方向键或按住屏幕按钮。松开油门减速，空格停车。换地形会同时改变弯道、侧坡与坑洼。切换支腿模式会回到同一张地图的起点。</p>
+</main><script>
+const $=id=>document.getElementById(id), ctx=$('view').getContext('2d'), pressed=new Set(), pointerKeys=new Map(), keyboard=new Set();
+const colors=['#8be2be','#ffa983','#88b8f5','#ddabec'], names=['左前','右前','左后','右后'];
+$('legs').innerHTML=names.map((n,i)=>'<tr><td style="color:'+colors[i]+'">'+n+'</td><td>—</td><td>—</td></tr>').join('');
+let ws,route=[],trail=[],history=[],lastT=-1,firstZ=0,cam='follow',noticeUntil=0,live=false,frameChain=Promise.resolve(),lastSeed=null,braking=false;
+const aliases={ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD'};
+function send(obj){if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify(obj))}
+function control(action='drive'){
+ const throttle=Number(pressed.has('KeyW'))-Number(pressed.has('KeyS')),turn=Number(pressed.has('KeyA'))-Number(pressed.has('KeyD'));
+ send({throttle:braking?0:throttle,turn:braking?0:turn,camera:cam,contours:$('contours').checked,action:document.hidden?'pause':action})
+}
+function sync(){pressed.clear(); for(const k of [...keyboard,...pointerKeys.values()])pressed.add(k);
+ document.querySelectorAll('[data-key]').forEach(b=>b.classList.toggle('pressed',pressed.has(b.dataset.key)));control()}
+function release(){keyboard.clear();pointerKeys.clear();sync()}
+window.addEventListener('keydown',e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;const k=aliases[e.code]||e.code;if(k==='Space'){e.preventDefault();braking=true;release();return}if(!['KeyW','KeyA','KeyS','KeyD'].includes(k))return;e.preventDefault();if(!e.repeat){keyboard.add(k);sync()}});
+window.addEventListener('keyup',e=>{if(e.code==='Space'){braking=false;control()}const k=aliases[e.code]||e.code;if(keyboard.delete(k))sync()});
+window.addEventListener('blur',()=>{braking=false;release()});document.addEventListener('visibilitychange',release);
+document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);pointerKeys.set(e.pointerId,b.dataset.key);sync()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{pointerKeys.delete(e.pointerId);sync()};b.oncontextmenu=e=>e.preventDefault()});
+$('brake').onclick=release;
+$('mapnum').oninput=()=>$('mapnum').setCustomValidity('');
+$('mapform').onsubmit=e=>{e.preventDefault();const v=Number($('mapnum').value);if(!(v>=2000000000&&v<3000000000||v>=1600000&&v<1600096||v>=12600000&&v<12600036)){$('mapnum').setCustomValidity('请输入驾驶地图号或报告中的测试地图号');$('mapnum').reportValidity();return}release();send({map:v});$('mapnum').blur();$('mapnum').closest('details').open=false};
+$('difficulty').onchange=()=>{release();send({level:Number($('difficulty').value)});$('difficulty').blur()};
+$('contours').onchange=()=>control();
+$('mode').onchange=()=>{release();send({mode:$('mode').value});$('mode').blur()};
+$('camera').onclick=()=>{cam={follow:'side',side:'site',site:'follow'}[cam];$('camera').textContent={follow:'视角 · 跟车',side:'视角 · 侧面',site:'视角 · 全场'}[cam];control()};
+['reset','new'].forEach(a=>$(a).onclick=()=>{release();control(a)});
+setInterval(()=>control(),120);
+function stroke(c,pts,color,width=2,dashed=[]){if(pts.length<2)return;c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dashed);c.beginPath();c.moveTo(...pts[0]);for(const pt of pts.slice(1))c.lineTo(...pt);c.stroke();c.setLineDash([])}
+function updateMap(s){
+ if(!trail.length||Math.hypot(trail.at(-1)[0]-s.x,trail.at(-1)[1]-s.y)>.11)trail.push([s.x,s.y]);if(trail.length>2500)trail.shift();
+ const c=$('map').getContext('2d'),w=360,h=135;c.clearRect(0,0,w,h);const all=[...route,...trail],xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);const x0=Math.min(...xs)-2,x1=Math.max(...xs)+2,y0=Math.min(...ys)-2,y1=Math.max(...ys)+2,k=Math.min((w-14)/(x1-x0),(h-12)/(y1-y0));const px=([x,y])=>[w/2+(x-(x0+x1)/2)*k,h/2-(y-(y0+y1)/2)*k];
+ stroke(c,route.map(px),'#6b5c4b',9);stroke(c,route.map(px),'#c3a582',2);stroke(c,trail.map(px),'#78ecce',3);
+ const [u,v]=px([s.x,s.y]);c.save();c.translate(u,v);c.rotate(-s.yaw*Math.PI/180);c.beginPath();c.moveTo(7,0);c.lineTo(-5,-4);c.lineTo(-4,4);c.closePath();c.fillStyle='#fff4d5';c.fill();c.restore()
+}
+function graph(s){
+ history.push(s);history=history.filter(p=>p.t>=s.t-20);const c=$('height').getContext('2d');const w=1000,h=104;c.clearRect(0,0,w,h);
+ const zz=history.flatMap(p=>p.ground===null?[p.z]:[p.z,p.ground]);const low=Math.min(-.25,Math.floor(Math.min(...zz)*2)/2),high=Math.max(1.5,Math.ceil(Math.max(...zz)*2)/2);
+ const x=t=>40+(t-Math.max(0,s.t-20))/20*950,y=v=>83-(v-low)/(high-low)*73;
+ c.font='13px sans-serif';c.fillStyle='#adbdc5';for(let v=Math.ceil(low);v<=high;v++){stroke(c,[[40,y(v)],[990,y(v)]],'#39505b',1);c.fillText(v+' m',4,y(v)+4)}
+ stroke(c,[[40,y(firstZ)],[990,y(firstZ)]],'#adbdc5',1,[5,4]);
+ stroke(c,history.filter(p=>p.ground!==null).map(p=>[x(p.t),y(p.ground)]),'#d1a47b',2);stroke(c,history.map(p=>[x(p.t),y(p.z)]),'#78ecce',3);
+ c.fillText('最近 20 s',915,101)
+}
+async function frame(buf,sock){
+ const v=new DataView(buf),n=v.getUint32(0);const s=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));
+ let bitmap=await createImageBitmap(new Blob([buf.slice(4+n)],{type:'image/jpeg'}));
+ if(sock!==ws){bitmap.close();return}ctx.drawImage(bitmap,0,0);bitmap.close();
+ const [p,vert,up,left,right]=s.lines;stroke(ctx,[left,right],'#78ecce',2);stroke(ctx,[p,vert],'#8ecbff',3,[6,4]);stroke(ctx,[p,up],'#17222a',5);stroke(ctx,[p,up],'#ffa4c0',3);
+ if(s.seed!==lastSeed||s.t<lastT){trail=[];history=[];firstZ=s.z}lastT=s.t;lastSeed=s.seed;
+ $('peak').textContent=s.peak.toFixed(2)+'°';$('low').textContent=s.low.toFixed(3)+' s';
+ $('seed').textContent=(s.seed<2000000000?'留出测试地图 ':'未参与训练的地图 ')+s.seed;$('speed').textContent=s.speed.toFixed(2)+' m/s   ·   '+s.t.toFixed(1)+' s';$('tilt').textContent=s.tilt.toFixed(2)+'°';
+ $('gap').textContent=s.ground===null?'—':(s.z-s.ground).toFixed(2)+' m';$('z').textContent=s.z.toFixed(2)+' m';
+ Array.from($('legs').rows).forEach((tr,i)=>{tr.cells[1].textContent=(s.leg[i]>=0?'+':'')+s.leg[i].toFixed(1);tr.cells[2].textContent=s.load[i].toFixed(1);tr.cells[2].className=s.load[i]<.1?'alert':''});
+ if(s.notice){$('status').textContent=s.notice;noticeUntil=Date.now()+2000}else if(Date.now()>noticeUntil)$('status').textContent='实时驾驶 · '+({blind:'新版盲走',legacy:'上一版调平',hold:'固定腿长'})[s.mode];
+ updateMap(s);graph(s);send({ack:s.seq})
+}
+function connect(){
+ const sock=new WebSocket((location.protocol==='https:'?'wss:':'ws:')+'//'+location.host+'/drive');sock.binaryType='arraybuffer';ws=sock;
+ sock.onopen=()=>{live=true;release()};sock.onmessage=e=>{if(typeof e.data==='string'){const m=JSON.parse(e.data);route=m.route;$('mode').value=m.mode;$('difficulty').value=String(m.level);$('roadinfo').textContent=m.bends+' 个弯 · 侧坡设定最高 '+m.banks+'° · 单坑最深 '+m.pit+' cm';return}frameChain=frameChain.then(()=>frame(e.data,sock)).catch(()=>sock.close())};
+ sock.onclose=()=>{live=false;release();$('status').textContent='未连接，正在重试。请关闭其他驾驶窗口。';setTimeout(connect,2200)}
+}connect();
+</script></html>

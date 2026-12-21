@@ -1,0 +1,103 @@
+{
+  "maps": 320,
+  "selector": {
+    "stable": 185,
+    "parked": 278
+  },
+  "roll": {
+    "stable": 10,
+    "parked": 10
+  },
+  "families": {
+    "bevel": {
+      "n": 40,
+      "selector": {
+        "stable": 26,
+        "parked": 40
+      },
+      "roll": {
+        "stable": 0,
+        "parked": 0
+      }
+    },
+    "curved": {
+      "n": 40,
+      "selector": {
+        "stable": 25,
+        "parked": 37
+      },
+      "roll": {
+        "stable": 0,
+        "parked": 0
+      }
+    },
+    "oblique": {
+      "n": 40,
+      "selector": {
+        "stable": 16,
+        "parked": 30
+      },
+      "roll": {
+        "stable": 0,
+        "parked": 0
+      }
+    },
+    "oblique_round": {
+      "n": 40,
+      "selector": {
+        "stable": 17,
+        "parked": 30
+      },
+      "roll": {
+        "stable": 4,
+        "parked": 4
+      }
+    },
+    "oblique_terrace": {
+      "n": 40,
+      "selector": {
+        "stable": 12,
+        "parked": 27
+      },
+      "roll": {
+        "stable": 3,
+        "parked": 3
+      }
+    },
+    "round": {
+      "n": 40,
+      "selector": {
+        "stable": 30,
+        "parked": 40
+      },
+      "roll": {
+        "stable": 2,
+        "parked": 2
+      }
+    },
+    "terrace": {
+      "n": 40,
+      "selector": {
+        "stable": 20,
+        "parked": 34
+      },
+      "roll": {
+        "stable": 1,
+        "parked": 1
+      }
+    },
+    "vertical": {
+      "n": 40,
+      "selector": {
+        "stable": 39,
+        "parked": 40
+      },
+      "roll": {
+        "stable": 0,
+        "parked": 0
+      }
+    }
+  },
+  "rescued": 176,
+  "lost": 1
+}

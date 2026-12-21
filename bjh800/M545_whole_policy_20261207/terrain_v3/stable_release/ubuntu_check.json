@@ -1,0 +1,9 @@
+{
+  "device": "Ubuntu CPU, one thread",
+  "warm_requests": 200,
+  "rejections_including_cold": 3,
+  "p50_ms": 8.271967468317598,
+  "p95_ms": 8.51705432869494,
+  "cold_ms": 18.09038093779236,
+  "zip_sha256": "e1a7d3e86eeb55d41ed7c1fdf6ae4699ea5038242140b40a5c104cd88493973d"
+}

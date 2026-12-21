@@ -1,0 +1,36 @@
+{
+  "seed": 70541,
+  "action": 45,
+  "gains": [
+    1.0193549394607544,
+    1.0124980211257935,
+    0.9734828472137451,
+    1.0055054426193237
+  ],
+  "travel_m": 47.80653708636382,
+  "duration_s": 72.95,
+  "terminal_error_m": 0.028436707123513493,
+  "max_tracking_error_m": 0.20836246473345668,
+  "min_wheel_touch_N": 16630.17233748651,
+  "min_per_wheel_touch_N": [
+    21341.328786068636,
+    28949.159277788283,
+    16630.17233748651,
+    18412.922193964652
+  ],
+  "unloaded_steps": 0,
+  "lowload_steps": 0,
+  "max_tilt_deg": 1.2627752638087908,
+  "rms_tilt_deg": 0.539759394750417,
+  "physics_steps": 14590,
+  "min_contact_normal_N": [
+    21341.328786068636,
+    28949.159277788283,
+    16630.17233748651,
+    18412.922193964652
+  ],
+  "missing_contact_samples": 0,
+  "nonwheel_contact_samples": 0,
+  "bucket_contact_samples": 0,
+  "contact_samples": 14591
+}

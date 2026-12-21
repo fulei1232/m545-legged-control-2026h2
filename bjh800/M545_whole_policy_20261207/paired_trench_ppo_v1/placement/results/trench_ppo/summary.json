@@ -1,0 +1,58 @@
+{
+  "ppo_episodes": 1536,
+  "ppo_control_decisions": 43249,
+  "ppo_physics_substeps": 25614180,
+  "placement_episodes": 960,
+  "placement_train_substeps": 20671940,
+  "n": 96,
+  "baseline_win": 70,
+  "trained_win": 95,
+  "rescued": 25,
+  "regressed": 0,
+  "both": 70,
+  "failures": [
+    8400039
+  ],
+  "unsupported": 0,
+  "metrics": {
+    "seconds": [
+      114.90285714285716,
+      112.91785714285716
+    ],
+    "tilt": [
+      1.4388586985244731,
+      1.3881008405135424
+    ],
+    "work_kJ": [
+      262.6860457798307,
+      249.64416589372127
+    ]
+  },
+  "elapsed_site_incl_test_s": 191.3788029141724,
+  "ppo_fit_per_seed_s": [
+    240.53772358223796,
+    238.43998014368117,
+    244.4175183866173,
+    238.85461520776153
+  ],
+  "ablation_success": {
+    "ppo_only": 70,
+    "site_only": 95
+  },
+  "site_only_vs_combined_on_shared_success": {
+    "seconds": [
+      114.44000000000001,
+      113.47789473684212
+    ],
+    "work_kJ": [
+      255.76406285933678,
+      252.84269158420398
+    ],
+    "tilt": [
+      1.428722262842429,
+      1.3898401041494908
+    ]
+  },
+  "site_shared_success": 95,
+  "train_select_test_wall_s": 505
+}

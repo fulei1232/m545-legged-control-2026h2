@@ -1,0 +1,2564 @@
+[
+ {
+  "seed": 872100,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 3.676161984913051,
+  "work_kj": 308.25727241736,
+  "time_s": 33.20000000000025,
+  "error_m": 0.08713572468626739,
+  "peak_deg": 2.4526225506561192,
+  "rms_tilt_deg": 1.5217737028414517,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9803233018147482,
+  "reason": "",
+  "score": 2.5145236265628514
+ },
+ {
+  "seed": 872101,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 4.216236993670464,
+  "work_kj": 693.3275245551738,
+  "time_s": 60.64999999999869,
+  "error_m": 0.08619724168399677,
+  "peak_deg": 2.58745406164864,
+  "rms_tilt_deg": 1.2212645207588357,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.7462293661254513,
+  "reason": "",
+  "score": 2.237955212684996
+ },
+ {
+  "seed": 872102,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 36.230580997653306,
+  "work_kj": 597.1072773141125,
+  "time_s": 59.04999999999878,
+  "error_m": 0.0709324748573221,
+  "peak_deg": 0.8840664726715041,
+  "rms_tilt_deg": 0.5399290676284703,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9596241404781477,
+  "reason": "",
+  "score": 2.385246757919499
+ },
+ {
+  "seed": 872103,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872104,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872105,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 35.77459801454097,
+  "work_kj": 495.2032703498438,
+  "time_s": 59.49999999999876,
+  "error_m": 0.059421335129778395,
+  "peak_deg": 1.004427835114606,
+  "rms_tilt_deg": 0.5249184685558185,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.8960076566637343,
+  "reason": "",
+  "score": 2.9932479330551423
+ },
+ {
+  "seed": 872106,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 4.259068984538317,
+  "work_kj": 439.68724316131465,
+  "time_s": 57.89999999999885,
+  "error_m": 0.09488460740587469,
+  "peak_deg": 1.678375691834692,
+  "rms_tilt_deg": 1.0851251503762485,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.7841237993781784,
+  "reason": "",
+  "score": 3.507086549484357
+ },
+ {
+  "seed": 872107,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872108,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 38.23062195442617,
+  "work_kj": 654.3504855294408,
+  "time_s": 89.59999999999705,
+  "error_m": 0.024697338218207448,
+  "peak_deg": 3.1804872655858207,
+  "rms_tilt_deg": 1.17451778571615,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.05,
+  "max_unloaded": 2,
+  "air_ticks": [
+   218,
+   0,
+   195,
+   0
+  ],
+  "clear_cross_ticks": [
+   98,
+   0,
+   78,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.8610430653221,
+  "reason": "",
+  "score": -1.4652519972098448
+ },
+ {
+  "seed": 872109,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 36.99564503040165,
+  "work_kj": 608.9245716008763,
+  "time_s": 56.549999999998924,
+  "error_m": 0.07063836152513518,
+  "peak_deg": 1.956831428412127,
+  "rms_tilt_deg": 0.9284145265296521,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9827082903225098,
+  "reason": "",
+  "score": 1.4526092326353854
+ },
+ {
+  "seed": 872110,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 111.721534980461,
+  "work_kj": 282.73669448620495,
+  "time_s": 70.39999999999814,
+  "error_m": 0.16692062874254385,
+  "peak_deg": 2.5085508147866555,
+  "rms_tilt_deg": 1.2140170280039042,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9690955885140753,
+  "reason": "",
+  "score": 2.9816625014491183
+ },
+ {
+  "seed": 872111,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 38.209771970286965,
+  "work_kj": 728.7217316949207,
+  "time_s": 112.39999999999576,
+  "error_m": 0.03237566145461709,
+  "peak_deg": 3.124104612055291,
+  "rms_tilt_deg": 0.9855407167961053,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.05,
+  "max_unloaded": 2,
+  "air_ticks": [
+   0,
+   220,
+   1,
+   211
+  ],
+  "clear_cross_ticks": [
+   0,
+   77,
+   0,
+   80
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.45213923784456,
+  "reason": "",
+  "score": 0.1544262445072202
+ },
+ {
+  "seed": 872112,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872113,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 10.97007596399635,
+  "work_kj": 387.48314711822735,
+  "time_s": 37.40000000000001,
+  "error_m": 0.09189133252858733,
+  "peak_deg": 1.9632576395638834,
+  "rms_tilt_deg": 1.0185137181689417,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 1.0380393102828886,
+  "reason": "",
+  "score": 1.451761733785757
+ },
+ {
+  "seed": 872114,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 29.452179092913866,
+  "work_kj": 219.9629732423406,
+  "time_s": 37.50000000000001,
+  "error_m": 0.051126407755518716,
+  "peak_deg": 1.1056944496318888,
+  "rms_tilt_deg": 0.5428957868920509,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.6946336572061172,
+  "reason": "",
+  "score": 3.0561502072998175
+ },
+ {
+  "seed": 872115,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872116,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872117,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.047015968710184,
+  "work_kj": 634.422027996153,
+  "time_s": 62.59999999999858,
+  "error_m": 0.060181245560329465,
+  "peak_deg": 1.095992772782163,
+  "rms_tilt_deg": 0.655420936574671,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.8488347409197786,
+  "reason": "",
+  "score": 2.465655459179959
+ },
+ {
+  "seed": 872118,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872119,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872120,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 38.116010022349656,
+  "work_kj": 631.866058736359,
+  "time_s": 105.79999999999613,
+  "error_m": 0.05467340161470677,
+  "peak_deg": 4.685970543962118,
+  "rms_tilt_deg": 1.044640825660554,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   0,
+   257,
+   0,
+   203
+  ],
+  "clear_cross_ticks": [
+   0,
+   75,
+   0,
+   78
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 145.20874989377845,
+  "reason": "",
+  "score": 0.2881543485336593
+ },
+ {
+  "seed": 872121,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 13.081233948469162,
+  "work_kj": 326.59313787681344,
+  "time_s": 43.29999999999968,
+  "error_m": 0.06688699173265605,
+  "peak_deg": 2.9508560256418965,
+  "rms_tilt_deg": 1.8028753563926998,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.8638098596289933,
+  "reason": "",
+  "score": 3.114761943550267
+ },
+ {
+  "seed": 872122,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872123,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 38.010600954294205,
+  "work_kj": 679.0426572369245,
+  "time_s": 108.049999999996,
+  "error_m": 0.06696053661506374,
+  "peak_deg": 2.593709995340328,
+  "rms_tilt_deg": 1.0155782778100402,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.05,
+  "max_unloaded": 2,
+  "air_ticks": [
+   200,
+   0,
+   197,
+   0
+  ],
+  "clear_cross_ticks": [
+   81,
+   0,
+   77,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 145.04672694184762,
+  "reason": "",
+  "score": 0.20852749419793515
+ },
+ {
+  "seed": 872124,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 14.13441402837634,
+  "work_kj": 297.5042008949362,
+  "time_s": 49.59999999999932,
+  "error_m": 0.027785857631312735,
+  "peak_deg": 2.725272667123064,
+  "rms_tilt_deg": 1.3299037401431943,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.8261747297397992,
+  "reason": "",
+  "score": 3.669326825912889
+ },
+ {
+  "seed": 872125,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872126,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 32.20669995062053,
+  "work_kj": 528.2781045454836,
+  "time_s": 64.1999999999985,
+  "error_m": 0.06531640915401131,
+  "peak_deg": 1.091933905613753,
+  "rms_tilt_deg": 0.534212826742915,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.8695346376694634,
+  "reason": "",
+  "score": 3.097315743807621
+ },
+ {
+  "seed": 872127,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 41.58956406172365,
+  "work_kj": 265.55288409570494,
+  "time_s": 82.64999999999745,
+  "error_m": 0.021262355135280128,
+  "peak_deg": 1.760887282575627,
+  "rms_tilt_deg": 0.9843064890062658,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.6898444381017567,
+  "reason": "",
+  "score": 3.4012104545369692
+ },
+ {
+  "seed": 872128,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 2.3827829863876104,
+  "work_kj": 197.17910257520276,
+  "time_s": 27.80000000000026,
+  "error_m": 0.04545670911695322,
+  "peak_deg": 2.4549539455008635,
+  "rms_tilt_deg": 1.0346941340158569,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.5718570363352821,
+  "reason": "",
+  "score": 3.36585087955246
+ },
+ {
+  "seed": 872129,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.837460986338556,
+  "work_kj": 639.0002454219094,
+  "time_s": 95.8999999999967,
+  "error_m": 0.040477963926858845,
+  "peak_deg": 2.713760040169186,
+  "rms_tilt_deg": 1.1613268342834822,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   195,
+   0,
+   191,
+   0
+  ],
+  "clear_cross_ticks": [
+   90,
+   0,
+   71,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 144.1547884098084,
+  "reason": "",
+  "score": -0.41991425130168913
+ },
+ {
+  "seed": 872130,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872131,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 53.28209395520389,
+  "work_kj": 621.0600563378468,
+  "time_s": 106.09999999999611,
+  "error_m": 0.13138730097126283,
+  "peak_deg": 2.977994923208262,
+  "rms_tilt_deg": 1.4210990448794092,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 1.034183916735844,
+  "reason": "",
+  "score": 1.6623289657670643
+ },
+ {
+  "seed": 872132,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.76936500798911,
+  "work_kj": 637.8098908095116,
+  "time_s": 100.84999999999641,
+  "error_m": 0.08718716943858389,
+  "peak_deg": 2.573726361664372,
+  "rms_tilt_deg": 0.9524588818960267,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   199,
+   0,
+   215,
+   1
+  ],
+  "clear_cross_ticks": [
+   84,
+   0,
+   79,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.40262417295762,
+  "reason": "",
+  "score": 0.054299658974210185
+ },
+ {
+  "seed": 872133,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 6.823768024332821,
+  "work_kj": 581.3418707002899,
+  "time_s": 63.59999999999852,
+  "error_m": 0.09584765473185829,
+  "peak_deg": 1.848461641315761,
+  "rms_tilt_deg": 1.0009107257110388,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.7389789064449163,
+  "reason": "",
+  "score": 2.8673278515463636
+ },
+ {
+  "seed": 872134,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 3.203809028491378,
+  "work_kj": 403.51593560752815,
+  "time_s": 39.69999999999988,
+  "error_m": 0.11147079341118844,
+  "peak_deg": 2.4483339192796496,
+  "rms_tilt_deg": 1.2435366269711976,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.8096198377710541,
+  "reason": "",
+  "score": 2.4817353590555764
+ },
+ {
+  "seed": 872135,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 36.84448194690049,
+  "work_kj": 589.6751820077947,
+  "time_s": 60.89999999999868,
+  "error_m": 0.04229008386718092,
+  "peak_deg": 1.0394905594503359,
+  "rms_tilt_deg": 0.5258076080995544,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9634243010987988,
+  "reason": "",
+  "score": 2.55350237354932
+ },
+ {
+  "seed": 872136,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 2.6648700004443526,
+  "work_kj": 184.9418408849471,
+  "time_s": 35.800000000000104,
+  "error_m": 0.02911754002412659,
+  "peak_deg": 1.6462190966350938,
+  "rms_tilt_deg": 0.9487525851485235,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.16942107549351135,
+  "reason": "",
+  "score": 4.193207935813925
+ },
+ {
+  "seed": 872137,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872138,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.919946014881134,
+  "work_kj": 648.8232538359465,
+  "time_s": 95.09999999999674,
+  "error_m": 0.06254076024762013,
+  "peak_deg": 3.004491059533836,
+  "rms_tilt_deg": 1.1099756633516904,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.05,
+  "max_unloaded": 2,
+  "air_ticks": [
+   215,
+   0,
+   202,
+   1
+  ],
+  "clear_cross_ticks": [
+   48,
+   0,
+   76,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 144.72652174226826,
+  "reason": "",
+  "score": -0.7420756709581551
+ },
+ {
+  "seed": 872139,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 4.455928923562169,
+  "work_kj": 438.6993035229611,
+  "time_s": 53.04999999999912,
+  "error_m": 0.07015302199627983,
+  "peak_deg": 3.562914374097827,
+  "rms_tilt_deg": 1.3096341860716678,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.797651352197089,
+  "reason": "",
+  "score": 2.9394641455830923
+ },
+ {
+  "seed": 872140,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 7.1207990404218435,
+  "work_kj": 592.5073921178122,
+  "time_s": 50.549999999999265,
+  "error_m": 0.07740943539831666,
+  "peak_deg": 2.632858145783298,
+  "rms_tilt_deg": 1.5836680696969918,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9749908233347232,
+  "reason": "",
+  "score": 1.5030113023744294
+ },
+ {
+  "seed": 872141,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 38.382004015147686,
+  "work_kj": 695.3772103439088,
+  "time_s": 113.19999999999571,
+  "error_m": 0.02082254346651829,
+  "peak_deg": 7.647760871632105,
+  "rms_tilt_deg": 1.1191414952647165,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.05,
+  "max_unloaded": 2,
+  "air_ticks": [
+   0,
+   242,
+   1,
+   199
+  ],
+  "clear_cross_ticks": [
+   0,
+   72,
+   0,
+   75
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.62389603237415,
+  "reason": "",
+  "score": -0.04075136634400911
+ },
+ {
+  "seed": 872142,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872143,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 11.702541029080749,
+  "work_kj": 333.254031773092,
+  "time_s": 35.00000000000015,
+  "error_m": 0.058030096930676844,
+  "peak_deg": 4.354591490151802,
+  "rms_tilt_deg": 2.0868513239337663,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   0,
+   0,
+   16,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 1.554344751481302,
+  "reason": "",
+  "score": 2.34255351180746
+ },
+ {
+  "seed": 872144,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.843191996216774,
+  "work_kj": 718.6255673197761,
+  "time_s": 115.0999999999956,
+  "error_m": 0.005560613546098926,
+  "peak_deg": 3.057968334779259,
+  "rms_tilt_deg": 1.0169293391251657,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   220,
+   0,
+   203,
+   1
+  ],
+  "clear_cross_ticks": [
+   75,
+   0,
+   81,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.46270547443316,
+  "reason": "",
+  "score": 0.5481736710821861
+ },
+ {
+  "seed": 872145,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 3.0255939345806837,
+  "work_kj": 367.71569094064347,
+  "time_s": 36.70000000000005,
+  "error_m": 0.07368513435587587,
+  "peak_deg": 2.681821889645812,
+  "rms_tilt_deg": 1.3925878703651473,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.8144100733828652,
+  "reason": "",
+  "score": 2.3210382534392098
+ },
+ {
+  "seed": 872146,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 6.499012000858784,
+  "work_kj": 420.55539876770223,
+  "time_s": 53.199999999999115,
+  "error_m": 0.07213204173608859,
+  "peak_deg": 2.4518800957372493,
+  "rms_tilt_deg": 1.2895615510340617,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.7936940118977626,
+  "reason": "",
+  "score": 3.2442826786054084
+ },
+ {
+  "seed": 872147,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 36.580563988536596,
+  "work_kj": 645.1405370853787,
+  "time_s": 61.14999999999866,
+  "error_m": 0.05153020458279546,
+  "peak_deg": 0.8558320228111188,
+  "rms_tilt_deg": 0.5368996232250572,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 1.062615042045314,
+  "reason": "",
+  "score": 2.284790539103475
+ },
+ {
+  "seed": 872148,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872149,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872150,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 36.639487952925265,
+  "work_kj": 562.8005621340428,
+  "time_s": 59.79999999999874,
+  "error_m": 0.05240561270667633,
+  "peak_deg": 1.0045998319303624,
+  "rms_tilt_deg": 0.5290769939365574,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9548161886770682,
+  "reason": "",
+  "score": 2.6183058425199617
+ },
+ {
+  "seed": 872151,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872152,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 6.797493901103735,
+  "work_kj": 311.83446197973973,
+  "time_s": 31.750000000000316,
+  "error_m": 0.10447570946051299,
+  "peak_deg": 2.4673210230762708,
+  "rms_tilt_deg": 1.223195296799574,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9344149526390767,
+  "reason": "",
+  "score": 1.7846482084595578
+ },
+ {
+  "seed": 872153,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 34.17753800749779,
+  "work_kj": 593.4179593828057,
+  "time_s": 65.14999999999844,
+  "error_m": 0.09346811395848857,
+  "peak_deg": 0.9266604821249412,
+  "rms_tilt_deg": 0.5416802130801747,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9183113764092078,
+  "reason": "",
+  "score": 2.8277114632573097
+ },
+ {
+  "seed": 872154,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872155,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872156,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.74882503785193,
+  "work_kj": 684.0282570115364,
+  "time_s": 104.99999999999618,
+  "error_m": 0.05441244786732666,
+  "peak_deg": 2.2223607307541937,
+  "rms_tilt_deg": 0.8929955992704763,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   0,
+   203,
+   1,
+   202
+  ],
+  "clear_cross_ticks": [
+   0,
+   83,
+   0,
+   77
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.33153056552464,
+  "reason": "",
+  "score": 0.11706826928202041
+ },
+ {
+  "seed": 872157,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 2.4104230105876923,
+  "work_kj": 163.06486778967337,
+  "time_s": 29.550000000000285,
+  "error_m": 0.1271489379557173,
+  "peak_deg": 1.4247323095360231,
+  "rms_tilt_deg": 0.7588108559475761,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9194039706452729,
+  "reason": "",
+  "score": 3.871110338203679
+ },
+ {
+  "seed": 872158,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872159,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.86196396686137,
+  "work_kj": 598.3618225370377,
+  "time_s": 103.44999999999627,
+  "error_m": 0.07571884077858983,
+  "peak_deg": 3.298405864920451,
+  "rms_tilt_deg": 1.0640490195605206,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.1,
+  "max_unloaded": 2,
+  "air_ticks": [
+   218,
+   0,
+   194,
+   1
+  ],
+  "clear_cross_ticks": [
+   85,
+   0,
+   76,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.56406053093775,
+  "reason": "",
+  "score": 0.16604956206182608
+ },
+ {
+  "seed": 872160,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 3.312358050607145,
+  "work_kj": 512.681352202788,
+  "time_s": 43.64999999999966,
+  "error_m": 0.09046999697739791,
+  "peak_deg": 2.978184046421257,
+  "rms_tilt_deg": 1.3645778489788052,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.9139439135643004,
+  "reason": "",
+  "score": 1.8007915538640762
+ },
+ {
+  "seed": 872161,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872162,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.70965803414583,
+  "work_kj": 636.9424997925101,
+  "time_s": 103.24999999999628,
+  "error_m": 0.053575143517567564,
+  "peak_deg": 2.4668385445643533,
+  "rms_tilt_deg": 0.9699238982283184,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.1,
+  "max_unloaded": 2,
+  "air_ticks": [
+   192,
+   0,
+   195,
+   0
+  ],
+  "clear_cross_ticks": [
+   76,
+   0,
+   70,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.4659490906245,
+  "reason": "",
+  "score": -0.0206125393089005
+ },
+ {
+  "seed": 872163,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872164,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872165,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 32.76338498108089,
+  "work_kj": 605.6399682096065,
+  "time_s": 64.1999999999985,
+  "error_m": 0.0824158880376616,
+  "peak_deg": 1.0627070086632842,
+  "rms_tilt_deg": 0.5345267848290236,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.875363499550383,
+  "reason": "",
+  "score": 2.6946272836090417
+ },
+ {
+  "seed": 872166,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 5.778614082373679,
+  "work_kj": 421.30857324003836,
+  "time_s": 55.149999999999004,
+  "error_m": 0.060895958833870216,
+  "peak_deg": 2.2694882190204577,
+  "rms_tilt_deg": 1.2783488488244708,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.7300392618566544,
+  "reason": "",
+  "score": 3.338244211175238
+ },
+ {
+  "seed": 872167,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 2.49401293694973,
+  "work_kj": 314.76171391641896,
+  "time_s": 27.550000000000257,
+  "error_m": 0.12315456727327054,
+  "peak_deg": 2.9957456071855226,
+  "rms_tilt_deg": 1.7549315135267518,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.979825843768422,
+  "reason": "",
+  "score": 1.722070815999712
+ },
+ {
+  "seed": 872168,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.62925590854138,
+  "work_kj": 540.931934615685,
+  "time_s": 96.89999999999664,
+  "error_m": 0.029214530582213478,
+  "peak_deg": 2.768870264005641,
+  "rms_tilt_deg": 1.103147938423717,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   230,
+   0,
+   198,
+   0
+  ],
+  "clear_cross_ticks": [
+   80,
+   0,
+   73,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.26243436394853,
+  "reason": "",
+  "score": 0.4278015052261619
+ },
+ {
+  "seed": 872169,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872170,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872171,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.69640007521957,
+  "work_kj": 623.4523135959829,
+  "time_s": 102.64999999999631,
+  "error_m": 0.04958046632880919,
+  "peak_deg": 3.383714850855249,
+  "rms_tilt_deg": 0.9333354329792518,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   0,
+   233,
+   2,
+   209
+  ],
+  "clear_cross_ticks": [
+   0,
+   71,
+   0,
+   80
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.48077300239922,
+  "reason": "",
+  "score": 0.23868490700710066
+ },
+ {
+  "seed": 872172,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872173,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872174,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 38.07206801138818,
+  "work_kj": 629.8037592968517,
+  "time_s": 109.64999999999591,
+  "error_m": 0.011397596500030152,
+  "peak_deg": 3.7863292916716964,
+  "rms_tilt_deg": 0.9745547425665186,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   225,
+   0,
+   239,
+   0
+  ],
+  "clear_cross_ticks": [
+   77,
+   0,
+   80,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.12636988223954,
+  "reason": "",
+  "score": 0.6446534832050848
+ },
+ {
+  "seed": 872175,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 10.878551052883267,
+  "work_kj": 245.60020648100735,
+  "time_s": 30.800000000000303,
+  "error_m": 0.10739742592235207,
+  "peak_deg": 3.717380223622799,
+  "rms_tilt_deg": 1.763032900535856,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.5746591870463673,
+  "reason": "",
+  "score": 2.7778755017234795
+ },
+ {
+  "seed": 872176,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 5.2699020598083735,
+  "work_kj": 334.0003232002863,
+  "time_s": 34.350000000000186,
+  "error_m": 0.07718266997935166,
+  "peak_deg": 2.674382726846865,
+  "rms_tilt_deg": 1.5510500637381333,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.805141629362323,
+  "reason": "",
+  "score": 1.9428484262056391
+ },
+ {
+  "seed": 872177,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 35.04257998429239,
+  "work_kj": 297.23222119709607,
+  "time_s": 38.64999999999994,
+  "error_m": 0.08447905056444309,
+  "peak_deg": 0.9253947236411388,
+  "rms_tilt_deg": 0.5003681971140741,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.6016253935741042,
+  "reason": "",
+  "score": 2.410119079692535
+ },
+ {
+  "seed": 872178,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872179,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872180,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.980862078256905,
+  "work_kj": 745.5734365036494,
+  "time_s": 108.199999999996,
+  "error_m": 0.07482205059008966,
+  "peak_deg": 4.512545839055525,
+  "rms_tilt_deg": 0.9917542468055515,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.05,
+  "max_unloaded": 2,
+  "air_ticks": [
+   0,
+   231,
+   1,
+   222
+  ],
+  "clear_cross_ticks": [
+   0,
+   77,
+   0,
+   76
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 144.08482421246887,
+  "reason": "",
+  "score": -0.39281615187932983
+ },
+ {
+  "seed": 872181,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 3.4145909594371915,
+  "work_kj": 444.55392624818245,
+  "time_s": 54.89999999999902,
+  "error_m": 0.07463054868324816,
+  "peak_deg": 1.63806718386909,
+  "rms_tilt_deg": 0.8657661632660799,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.5507106569336222,
+  "reason": "",
+  "score": 3.3439964699829376
+ },
+ {
+  "seed": 872182,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872183,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.73025400005281,
+  "work_kj": 712.1782681338881,
+  "time_s": 106.2499999999961,
+  "error_m": 0.07390042327448837,
+  "peak_deg": 2.8450476077594336,
+  "rms_tilt_deg": 1.0198093892374023,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.05,
+  "max_unloaded": 2,
+  "air_ticks": [
+   237,
+   0,
+   208,
+   0
+  ],
+  "clear_cross_ticks": [
+   51,
+   0,
+   77,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.6900560806701,
+  "reason": "",
+  "score": -0.1663378939463125
+ },
+ {
+  "seed": 872184,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 36.58623807132244,
+  "work_kj": 536.5670166717541,
+  "time_s": 45.999999999999524,
+  "error_m": 0.09744928294109491,
+  "peak_deg": 2.0240028330122932,
+  "rms_tilt_deg": 1.0551899185274831,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 1.0653399807306654,
+  "reason": "",
+  "score": 0.7883058478881853
+ },
+ {
+  "seed": 872185,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872186,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.577226059511304,
+  "work_kj": 616.5064639748354,
+  "time_s": 90.89999999999698,
+  "error_m": 0.05663121516674451,
+  "peak_deg": 4.026774270035202,
+  "rms_tilt_deg": 1.0163303278708538,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.15000000000000002,
+  "max_unloaded": 2,
+  "air_ticks": [
+   0,
+   203,
+   0,
+   215
+  ],
+  "clear_cross_ticks": [
+   0,
+   91,
+   0,
+   81
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 143.37452906211826,
+  "reason": "",
+  "score": -1.3567447818754719
+ },
+ {
+  "seed": 872187,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872188,
+  "group": "rough",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872189,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.66805701889098,
+  "work_kj": 562.1428363296365,
+  "time_s": 100.79999999999642,
+  "error_m": 0.12589864457303993,
+  "peak_deg": 2.96692143766232,
+  "rms_tilt_deg": 1.0573643199408322,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   239,
+   0,
+   196,
+   65
+  ],
+  "clear_cross_ticks": [
+   85,
+   0,
+   79,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 142.67549413557975,
+  "reason": "",
+  "score": 0.546208002698672
+ },
+ {
+  "seed": 872190,
+  "group": "random",
+  "ok": true,
+  "arrived": true,
+  "ms": 5.169881042093039,
+  "work_kj": 407.04848845217293,
+  "time_s": 36.20000000000008,
+  "error_m": 0.06858693572695669,
+  "peak_deg": 2.4505988320702605,
+  "rms_tilt_deg": 1.3694369480853599,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.8363224053651164,
+  "reason": "",
+  "score": 1.6525028922719012
+ },
+ {
+  "seed": 872191,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 6.777349975891411,
+  "work_kj": 651.7473555666734,
+  "time_s": 64.79999999999846,
+  "error_m": 0.04950103469456965,
+  "peak_deg": 2.352718875963879,
+  "rms_tilt_deg": 1.1600804376155451,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 1.1776847334395706,
+  "reason": "",
+  "score": 2.497534191373407
+ },
+ {
+  "seed": 872192,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 33.637398038990796,
+  "work_kj": 597.7356224281395,
+  "time_s": 58.6999999999988,
+  "error_m": 0.09166087854455067,
+  "peak_deg": 0.9233420954679182,
+  "rms_tilt_deg": 0.5466008408677352,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 1.037543762485164,
+  "reason": "",
+  "score": 2.33968113601471
+ },
+ {
+  "seed": 872193,
+  "group": "random",
+  "ok": false,
+  "reason": "plan: A、B 均有候选停车姿态；实时搜索到达时限，未连通两点",
+  "score": -15.0
+ },
+ {
+  "seed": 872194,
+  "group": "rough",
+  "ok": true,
+  "arrived": true,
+  "ms": 40.00477399677038,
+  "work_kj": 164.34037859046856,
+  "time_s": 44.6999999999996,
+  "error_m": 0.009380408864464798,
+  "peak_deg": 2.419483733140535,
+  "rms_tilt_deg": 1.2896306144662364,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 0,
+  "air_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "clear_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 0.3792368867666819,
+  "reason": "",
+  "score": 2.9826547497828857
+ },
+ {
+  "seed": 872195,
+  "group": "cross",
+  "ok": true,
+  "arrived": true,
+  "ms": 37.7440300071612,
+  "work_kj": 595.6882415852152,
+  "time_s": 98.04999999999657,
+  "error_m": 0.06091713674650961,
+  "peak_deg": 2.3419658809331216,
+  "rms_tilt_deg": 1.0361728444482914,
+  "contact_ticks": 0,
+  "bad_gap_checks": 0,
+  "dual_max_s": 0.0,
+  "max_unloaded": 1,
+  "air_ticks": [
+   1,
+   200,
+   0,
+   240
+  ],
+  "clear_cross_ticks": [
+   0,
+   90,
+   0,
+   78
+  ],
+  "commanded_supported_cross_ticks": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "arm_slew_deg": 144.12992928787764,
+  "reason": "",
+  "score": 0.13893358388810784
+ }
+]

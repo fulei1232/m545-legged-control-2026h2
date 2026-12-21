@@ -1,0 +1,311 @@
+{
+  "selection": {
+    "selection": "Maximum mean reward, 24 validation seeds, two driving styles per seed.",
+    "candidate_validation_rewards": {
+      "candidate_ars.npz": -1.3190023995356301,
+      "candidate_ppo.npz": -1.347196774590806
+    },
+    "selected": "candidate_ars.npz",
+    "sha256": "b4622bcf0c0cf5f190f47acf2dc44d8000933741806af1d300ae27794d380758"
+  },
+  "stages": {
+    "phase1": {
+      "last": {
+        "iteration": 120,
+        "avg": -0.15139171422423806,
+        "sigma": 0.08929999999999999,
+        "validation_reward": -0.1617527440808419,
+        "training_steps": 3334543,
+        "training_episodes": 2880,
+        "training_maps": 1437,
+        "elapsed_s": 253.58
+      },
+      "best": {
+        "iteration": 114,
+        "avg": -0.1296359451621091,
+        "sigma": 0.09273561703803244,
+        "validation_reward": -0.16169424057360876,
+        "selected": true,
+        "training_steps": 3168294,
+        "training_episodes": 2736,
+        "training_maps": 1365,
+        "elapsed_s": 241.32
+      }
+    },
+    "phase2": {
+      "last": {
+        "iteration": 112,
+        "device": "NVIDIA A100 80GB PCIe",
+        "mean_step_reward": -0.16720262169837952,
+        "std": [
+          0.0847887396812439,
+          0.08771280199289322,
+          0.08353390544652939
+        ],
+        "validation_reward": -0.15138126572870136,
+        "training_steps": 3131376,
+        "training_episodes": 2688,
+        "training_maps": 2686,
+        "elapsed_s": 281.53
+      },
+      "best": {
+        "iteration": 104,
+        "device": "NVIDIA A100 80GB PCIe",
+        "mean_step_reward": -0.1579781025648117,
+        "std": [
+          0.08492369949817657,
+          0.08807787299156189,
+          0.08403206616640091
+        ],
+        "validation_reward": -0.15129886453464092,
+        "selected": true,
+        "training_steps": 2905320,
+        "training_episodes": 2496,
+        "training_maps": 2494,
+        "elapsed_s": 261.62
+      }
+    },
+    "site_ars": {
+      "last": {
+        "iteration": 88,
+        "avg": -0.6926551896115353,
+        "sigma": 0.07143999999999999,
+        "validation_reward": -1.3546545460662571,
+        "training_steps": 2998142,
+        "training_episodes": 2112,
+        "training_maps": 1056,
+        "elapsed_s": 186.64
+      },
+      "best": {
+        "iteration": 80,
+        "avg": -0.991208154835166,
+        "sigma": 0.07651573097254188,
+        "validation_reward": -1.3528016214972078,
+        "selected": true,
+        "training_steps": 2728240,
+        "training_episodes": 1920,
+        "training_maps": 960,
+        "elapsed_s": 170.52
+      }
+    },
+    "site_ppo": {
+      "last": {
+        "iteration": 152,
+        "device": "NVIDIA A100 80GB PCIe",
+        "mean_step_reward": -1.1881548166275024,
+        "std": [
+          0.08944687992334366,
+          0.09415928274393082,
+          0.09148621559143066
+        ],
+        "validation_reward": -1.3975525566117024,
+        "training_steps": 5214817,
+        "training_episodes": 3648,
+        "training_maps": 3646,
+        "elapsed_s": 522.81
+      },
+      "best": {
+        "iteration": 144,
+        "device": "NVIDIA A100 80GB PCIe",
+        "mean_step_reward": -1.2544350624084473,
+        "std": [
+          0.08898462355136871,
+          0.09553846716880798,
+          0.09258360415697098
+        ],
+        "validation_reward": -1.3972147897694696,
+        "selected": true,
+        "training_steps": 4941281,
+        "training_episodes": 3456,
+        "training_maps": 3454,
+        "elapsed_s": 495.95
+      }
+    }
+  },
+  "selected_lineage": {
+    "training_steps": 8801854,
+    "training_maps": 4819,
+    "training_episodes": 7152,
+    "elapsed_s": 673.46,
+    "sim_hours": 122.24797222222223
+  },
+  "on_route": {
+    "blind": {
+      "runs": 192,
+      "finished": 192,
+      "body_contacts": 10,
+      "mean_run_rms_deg": 1.3197989583333334,
+      "worst_peak_deg": 19.8481,
+      "worst_seed": 1600031,
+      "unloaded_runs": 93,
+      "unloaded_s": 381.985,
+      "min_wheel_N": 0.0
+    },
+    "legacy": {
+      "runs": 192,
+      "finished": 192,
+      "body_contacts": 10,
+      "mean_run_rms_deg": 1.3382046875,
+      "worst_peak_deg": 23.7427,
+      "worst_seed": 1600031,
+      "unloaded_runs": 106,
+      "unloaded_s": 601.145,
+      "min_wheel_N": 0.0
+    },
+    "hold": {
+      "runs": 192,
+      "finished": 175,
+      "body_contacts": 0,
+      "mean_run_rms_deg": 6.724872395833333,
+      "worst_peak_deg": 32.9658,
+      "worst_seed": 1600031,
+      "unloaded_runs": 192,
+      "unloaded_s": 9657.835,
+      "min_wheel_N": 0.0
+    }
+  },
+  "by_tier": {
+    "0": {
+      "blind": {
+        "runs": 64,
+        "finished": 64,
+        "worst_peak_deg": 3.3613,
+        "mean_rms_deg": 0.13630625,
+        "unloaded_runs": 0,
+        "unloaded_s": 0.0,
+        "body_contacts": 0
+      },
+      "legacy": {
+        "runs": 64,
+        "finished": 64,
+        "worst_peak_deg": 3.0355,
+        "mean_rms_deg": 0.122728125,
+        "unloaded_runs": 0,
+        "unloaded_s": 0.0,
+        "body_contacts": 0
+      },
+      "hold": {
+        "runs": 64,
+        "finished": 64,
+        "worst_peak_deg": 13.9909,
+        "mean_rms_deg": 4.5824468750000005,
+        "unloaded_runs": 64,
+        "unloaded_s": 2125.51,
+        "body_contacts": 0
+      }
+    },
+    "1": {
+      "blind": {
+        "runs": 64,
+        "finished": 64,
+        "worst_peak_deg": 10.3469,
+        "mean_rms_deg": 1.1259484375,
+        "unloaded_runs": 31,
+        "unloaded_s": 99.7,
+        "body_contacts": 1
+      },
+      "legacy": {
+        "runs": 64,
+        "finished": 64,
+        "worst_peak_deg": 10.8471,
+        "mean_rms_deg": 1.1048453125000002,
+        "unloaded_runs": 42,
+        "unloaded_s": 167.215,
+        "body_contacts": 1
+      },
+      "hold": {
+        "runs": 64,
+        "finished": 63,
+        "worst_peak_deg": 20.1824,
+        "mean_rms_deg": 6.316003125,
+        "unloaded_runs": 64,
+        "unloaded_s": 3306.4,
+        "body_contacts": 0
+      }
+    },
+    "2": {
+      "blind": {
+        "runs": 64,
+        "finished": 64,
+        "worst_peak_deg": 19.8481,
+        "mean_rms_deg": 2.6971421875,
+        "unloaded_runs": 62,
+        "unloaded_s": 282.285,
+        "body_contacts": 9
+      },
+      "legacy": {
+        "runs": 64,
+        "finished": 64,
+        "worst_peak_deg": 23.7427,
+        "mean_rms_deg": 2.7870406250000004,
+        "unloaded_runs": 64,
+        "unloaded_s": 433.93,
+        "body_contacts": 9
+      },
+      "hold": {
+        "runs": 64,
+        "finished": 48,
+        "worst_peak_deg": 32.9658,
+        "mean_rms_deg": 9.2761671875,
+        "unloaded_runs": 64,
+        "unloaded_s": 4225.925,
+        "body_contacts": 0
+      }
+    }
+  },
+  "manual": {
+    "blind": {
+      "runs": 36,
+      "completed": 36,
+      "avg_rms_deg": 2.491922222222222,
+      "peak_deg": 19.2178,
+      "low_runs": 23,
+      "unloaded_s": 286.99,
+      "body_contacts": 10
+    },
+    "legacy": {
+      "runs": 36,
+      "completed": 36,
+      "avg_rms_deg": 2.4073111111111114,
+      "peak_deg": 19.1601,
+      "low_runs": 24,
+      "unloaded_s": 324.515,
+      "body_contacts": 9
+    },
+    "hold": {
+      "runs": 36,
+      "completed": 36,
+      "avg_rms_deg": 7.727197222222222,
+      "peak_deg": 29.8022,
+      "low_runs": 36,
+      "unloaded_s": 942.035,
+      "body_contacts": 8
+    }
+  },
+  "examples": {
+    "reference": {
+      "seed": 1600067,
+      "style": 2,
+      "mode": "blind",
+      "finish": true,
+      "peak_deg": 10.5024,
+      "rms_deg": 2.6564,
+      "unloaded_s": 24.38,
+      "body_contact": false,
+      "min_wheel_N": 0.0,
+      "max_offset_m": 1.176,
+      "reward": -2.8045867,
+      "steps": 2051
+    },
+    "free_drive": {
+      "seed": 12600016,
+      "mode": "blind",
+      "finished_commands": true,
+      "rms_deg": 4.1734,
+      "peak_deg": 10.011,
+      "unloaded_s": 36.44,
+      "body_contact": true,
+      "max_offroad_m": 8.41
+    }
+  }
+}

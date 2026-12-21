@@ -1,0 +1,866 @@
+[
+  {
+    "seed": 70542,
+    "action": 45,
+    "gains": [
+      1.0191808938980103,
+      1.0122921466827393,
+      0.9732645153999329,
+      1.005303144454956
+    ],
+    "travel_m": 47.80610983626569,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.02841873387521909,
+    "max_tracking_error_m": 0.18300322538714658,
+    "min_wheel_touch_N": 17670.05179354969,
+    "min_per_wheel_touch_N": [
+      20330.860717151194,
+      30403.110925335226,
+      17719.56633536461,
+      17670.05179354969
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.2990777355170706,
+    "rms_tilt_deg": 0.527393402319469,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      20330.860717151194,
+      30403.110925335226,
+      17719.56633536461,
+      17670.05179354969
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70543,
+    "action": 5,
+    "gains": [
+      1.0235435962677002,
+      1.0220693349838257,
+      1.014129877090454,
+      1.0199811458587646
+    ],
+    "travel_m": 47.8081812976863,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.027023710601103288,
+    "max_tracking_error_m": 0.2073662871992499,
+    "min_wheel_touch_N": 14550.39167013978,
+    "min_per_wheel_touch_N": [
+      24858.674231269073,
+      25464.400603150956,
+      17414.968293253074,
+      14550.39167013978
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.3810505916985656,
+    "rms_tilt_deg": 0.571034164036517,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      24858.674231269073,
+      25464.400603150956,
+      17414.968293253074,
+      14550.39167013978
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70544,
+    "action": 5,
+    "gains": [
+      1.025282382965088,
+      1.0238937139511108,
+      1.0159273147583008,
+      1.0217363834381104
+    ],
+    "travel_m": 47.813851989493934,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.027011964203020492,
+    "max_tracking_error_m": 0.22308166702204857,
+    "min_wheel_touch_N": 8666.175383646209,
+    "min_per_wheel_touch_N": [
+      23716.210379462438,
+      23062.920609961926,
+      17414.968293253074,
+      8666.175383646209
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.8029062745339397,
+    "rms_tilt_deg": 0.5954292969314579,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      23716.210379462438,
+      23062.920609961926,
+      17414.968293253074,
+      8666.175383646209
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70545,
+    "action": 5,
+    "gains": [
+      1.024296522140503,
+      1.0228434801101685,
+      1.0148427486419678,
+      1.0207408666610718
+    ],
+    "travel_m": 47.80958744043642,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.026962550129541622,
+    "max_tracking_error_m": 0.20229266175936084,
+    "min_wheel_touch_N": 15609.526859116471,
+    "min_per_wheel_touch_N": [
+      24181.45411909223,
+      26431.620949930177,
+      17414.968293253074,
+      15609.526859116471
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.3504346666184108,
+    "rms_tilt_deg": 0.5413235909022253,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      24181.45411909223,
+      26431.620949930177,
+      17414.968293253074,
+      15609.526859116471
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70546,
+    "action": 5,
+    "gains": [
+      1.0248494148254395,
+      1.023392677307129,
+      1.0154058933258057,
+      1.021354079246521
+    ],
+    "travel_m": 47.80488599471934,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.027147663911981736,
+    "max_tracking_error_m": 0.19104687740000906,
+    "min_wheel_touch_N": 8912.939532315304,
+    "min_per_wheel_touch_N": [
+      23936.582899253648,
+      27908.98409561178,
+      16581.12622263532,
+      8912.939532315304
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.1830449593232317,
+    "rms_tilt_deg": 0.4402085865550652,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      23936.582899253648,
+      27908.98409561178,
+      16581.12622263532,
+      8912.939532315304
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70547,
+    "action": 45,
+    "gains": [
+      1.0195244550704956,
+      1.0127201080322266,
+      0.9736588001251221,
+      1.0057227611541748
+    ],
+    "travel_m": 47.80778474683884,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.028364407341100115,
+    "max_tracking_error_m": 0.1939842839153011,
+    "min_wheel_touch_N": 16268.896396189648,
+    "min_per_wheel_touch_N": [
+      22405.272581235848,
+      26514.49390610007,
+      16268.896396189648,
+      19400.007472972662
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.1738135883700485,
+    "rms_tilt_deg": 0.5270837494100238,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      22405.272581235848,
+      26514.49390610007,
+      16268.896396189648,
+      19400.007472972662
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70548,
+    "action": 5,
+    "gains": [
+      1.0246007442474365,
+      1.0231847763061523,
+      1.015205979347229,
+      1.0210344791412354
+    ],
+    "travel_m": 47.8099656112148,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.027131832692355327,
+    "max_tracking_error_m": 0.22479141929461094,
+    "min_wheel_touch_N": 10192.506523462529,
+    "min_per_wheel_touch_N": [
+      23680.764514541374,
+      24479.00201568103,
+      17414.968293253074,
+      10192.506523462529
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.6278086342139635,
+    "rms_tilt_deg": 0.5998890650800369,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      23680.764514541374,
+      24479.00201568103,
+      17414.968293253074,
+      10192.506523462529
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70549,
+    "action": 45,
+    "gains": [
+      1.0193140506744385,
+      1.0123928785324097,
+      0.9734641313552856,
+      1.0054152011871338
+    ],
+    "travel_m": 47.808727795067696,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.028380767271739608,
+    "max_tracking_error_m": 0.18717250021120094,
+    "min_wheel_touch_N": 16663.269142238743,
+    "min_per_wheel_touch_N": [
+      22392.38600604071,
+      26570.044643130925,
+      17358.33516408236,
+      16663.269142238743
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.2271681008336714,
+    "rms_tilt_deg": 0.5238912933292192,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      22392.38600604071,
+      26570.044643130925,
+      17358.33516408236,
+      16663.269142238743
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70550,
+    "action": 45,
+    "gains": [
+      1.0195627212524414,
+      1.0127471685409546,
+      0.9737328290939331,
+      1.005756139755249
+    ],
+    "travel_m": 47.80952733908037,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.028426670974938204,
+    "max_tracking_error_m": 0.22623879914934106,
+    "min_wheel_touch_N": 16490.459789580917,
+    "min_per_wheel_touch_N": [
+      23097.251864907135,
+      27228.821221701164,
+      16490.459789580917,
+      18178.403213696885
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.3596969019200131,
+    "rms_tilt_deg": 0.5548436757928608,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      23097.251864907135,
+      27228.821221701164,
+      16490.459789580917,
+      18178.403213696885
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70551,
+    "action": 45,
+    "gains": [
+      1.0193967819213867,
+      1.0125274658203125,
+      0.9735388159751892,
+      1.0055376291275024
+    ],
+    "travel_m": 47.80683709608559,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.028441831445227862,
+    "max_tracking_error_m": 0.22716660379504752,
+    "min_wheel_touch_N": 15769.560060631235,
+    "min_per_wheel_touch_N": [
+      21849.197358582835,
+      29075.61969378741,
+      16150.411988045345,
+      15769.560060631235
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.310878579808137,
+    "rms_tilt_deg": 0.5678304496016193,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      21849.197358582835,
+      29075.61969378741,
+      16150.411988045345,
+      15769.560060631235
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70552,
+    "action": 5,
+    "gains": [
+      1.0240821838378906,
+      1.0226247310638428,
+      1.014627456665039,
+      1.0205155611038208
+    ],
+    "travel_m": 47.808146031668336,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.027060832482408693,
+    "max_tracking_error_m": 0.20844370227013184,
+    "min_wheel_touch_N": 14921.345265477616,
+    "min_per_wheel_touch_N": [
+      23970.873562022603,
+      26698.430695251955,
+      17414.968293253074,
+      14921.345265477616
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.4266029928940014,
+    "rms_tilt_deg": 0.5676014681102294,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      23970.873562022603,
+      26698.430695251955,
+      17414.968293253074,
+      14921.345265477616
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70553,
+    "action": 45,
+    "gains": [
+      1.0194313526153564,
+      1.012575387954712,
+      0.9735850691795349,
+      1.005584955215454
+    ],
+    "travel_m": 47.80700915702109,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.02833383302465047,
+    "max_tracking_error_m": 0.19875518041890447,
+    "min_wheel_touch_N": 16210.695072159255,
+    "min_per_wheel_touch_N": [
+      21746.61768150598,
+      26980.142002805725,
+      16210.695072159255,
+      19132.347962878535
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.2142989334006606,
+    "rms_tilt_deg": 0.547335437763899,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      21746.61768150598,
+      26980.142002805725,
+      16210.695072159255,
+      19132.347962878535
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70554,
+    "action": 45,
+    "gains": [
+      1.0194275379180908,
+      1.0125458240509033,
+      0.973567545413971,
+      1.005556344985962
+    ],
+    "travel_m": 47.80669789370326,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.02854703859129673,
+    "max_tracking_error_m": 0.21518073455455125,
+    "min_wheel_touch_N": 16661.08138666885,
+    "min_per_wheel_touch_N": [
+      20911.865261619823,
+      30462.421743226485,
+      16661.08138666885,
+      18736.666318610154
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.2862305998626973,
+    "rms_tilt_deg": 0.5405471959197463,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      20911.865261619823,
+      30462.421743226485,
+      16661.08138666885,
+      18736.666318610154
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70555,
+    "action": 5,
+    "gains": [
+      1.0246899127960205,
+      1.023213505744934,
+      1.0151656866073608,
+      1.0211782455444336
+    ],
+    "travel_m": 47.807726559735805,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.027018038701724107,
+    "max_tracking_error_m": 0.1897329485911867,
+    "min_wheel_touch_N": 15648.977529749296,
+    "min_per_wheel_touch_N": [
+      23528.575824305295,
+      27569.542532039788,
+      17414.968293253074,
+      15648.977529749296
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.3327727586462987,
+    "rms_tilt_deg": 0.5160517731729004,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      23528.575824305295,
+      27569.542532039788,
+      17414.968293253074,
+      15648.977529749296
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70556,
+    "action": 5,
+    "gains": [
+      1.0244288444519043,
+      1.0229465961456299,
+      1.0149726867675781,
+      1.0209259986877441
+    ],
+    "travel_m": 47.805336124732186,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.027131004518821427,
+    "max_tracking_error_m": 0.21111074482613157,
+    "min_wheel_touch_N": 12359.50880254755,
+    "min_per_wheel_touch_N": [
+      22546.221812017156,
+      28550.320618529782,
+      17414.968293253074,
+      12359.50880254755
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.1477429649784028,
+    "rms_tilt_deg": 0.48150959583951297,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      22546.221812017156,
+      28550.320618529782,
+      17414.968293253074,
+      12359.50880254755
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70557,
+    "action": 45,
+    "gains": [
+      1.0196231603622437,
+      1.0128586292266846,
+      0.9738045930862427,
+      1.0058748722076416
+    ],
+    "travel_m": 47.81160389978353,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.02850792205266785,
+    "max_tracking_error_m": 0.2402102690127195,
+    "min_wheel_touch_N": 13365.187649911186,
+    "min_per_wheel_touch_N": [
+      17940.537668427547,
+      28292.193622257637,
+      13365.187649911186,
+      16378.97063092421
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.7285500465514538,
+    "rms_tilt_deg": 0.6132244334647577,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      17940.537668427547,
+      28292.193622257637,
+      13365.187649911186,
+      16378.97063092421
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70558,
+    "action": 45,
+    "gains": [
+      1.0195592641830444,
+      1.0127191543579102,
+      0.9737073183059692,
+      1.0057258605957031
+    ],
+    "travel_m": 47.80911576688576,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.028521263722597424,
+    "max_tracking_error_m": 0.22183849178597634,
+    "min_wheel_touch_N": 15040.615746689036,
+    "min_per_wheel_touch_N": [
+      20109.04948645601,
+      29833.14128773954,
+      15040.615746689036,
+      16906.416236660807
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.4909129313056282,
+    "rms_tilt_deg": 0.6125402004633249,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      20109.04948645601,
+      29833.14128773954,
+      15040.615746689036,
+      16906.416236660807
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70559,
+    "action": 5,
+    "gains": [
+      1.024540901184082,
+      1.023055911064148,
+      1.0150842666625977,
+      1.0210371017456055
+    ],
+    "travel_m": 47.80691708459049,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.027031588615572255,
+    "max_tracking_error_m": 0.20711234550006014,
+    "min_wheel_touch_N": 16567.290297928354,
+    "min_per_wheel_touch_N": [
+      22773.51902358715,
+      28056.99919458237,
+      17414.968293253074,
+      16567.290297928354
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.2765625803152005,
+    "rms_tilt_deg": 0.5121184732675442,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      22773.51902358715,
+      28056.99919458237,
+      17414.968293253074,
+      16567.290297928354
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70560,
+    "action": 5,
+    "gains": [
+      1.0242165327072144,
+      1.022735595703125,
+      1.0147196054458618,
+      1.0206797122955322
+    ],
+    "travel_m": 47.807842942833005,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.02690947689606715,
+    "max_tracking_error_m": 0.18594405141555434,
+    "min_wheel_touch_N": 15854.25107985684,
+    "min_per_wheel_touch_N": [
+      22701.65109261975,
+      27374.41478561323,
+      17414.968293253074,
+      15854.25107985684
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.3415339543869187,
+    "rms_tilt_deg": 0.5218152413584058,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      22701.65109261975,
+      27374.41478561323,
+      17414.968293253074,
+      15854.25107985684
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70561,
+    "action": 45,
+    "gains": [
+      1.0195406675338745,
+      1.0128252506256104,
+      0.9736974239349365,
+      1.005842685699463
+    ],
+    "travel_m": 47.80958134941032,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.028364043393218536,
+    "max_tracking_error_m": 0.2212223989933025,
+    "min_wheel_touch_N": 13187.325040087502,
+    "min_per_wheel_touch_N": [
+      19762.378364640463,
+      29553.954953880115,
+      13187.325040087502,
+      16687.78904874475
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.7791198385391922,
+    "rms_tilt_deg": 0.6182027371616219,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      19762.378364640463,
+      29553.954953880115,
+      13187.325040087502,
+      16687.78904874475
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70562,
+    "action": 45,
+    "gains": [
+      1.0193352699279785,
+      1.0124989748001099,
+      0.9734649658203125,
+      1.0055092573165894
+    ],
+    "travel_m": 47.80785070456746,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.02840831121746857,
+    "max_tracking_error_m": 0.19019074994678054,
+    "min_wheel_touch_N": 17073.862805319695,
+    "min_per_wheel_touch_N": [
+      21715.315150502916,
+      27856.65268479322,
+      17073.862805319695,
+      18483.54321937886
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.2667800947278534,
+    "rms_tilt_deg": 0.5187700589145469,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      21715.315150502916,
+      27856.65268479322,
+      17073.862805319695,
+      18483.54321937886
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70563,
+    "action": 45,
+    "gains": [
+      1.0193941593170166,
+      1.012565016746521,
+      0.9735706448554993,
+      1.0055761337280273
+    ],
+    "travel_m": 47.807836113715034,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.028359248437975895,
+    "max_tracking_error_m": 0.18046741221801413,
+    "min_wheel_touch_N": 17553.73867246539,
+    "min_per_wheel_touch_N": [
+      22256.24814939039,
+      27167.548016048357,
+      17553.73867246539,
+      17856.170701459836
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.2247104972792242,
+    "rms_tilt_deg": 0.5229870268907783,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      22256.24814939039,
+      27167.548016048357,
+      17553.73867246539,
+      17856.170701459836
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70564,
+    "action": 5,
+    "gains": [
+      1.025039792060852,
+      1.0236048698425293,
+      1.0156011581420898,
+      1.0215378999710083
+    ],
+    "travel_m": 47.809090374816776,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.026936122030520985,
+    "max_tracking_error_m": 0.19597684144844316,
+    "min_wheel_touch_N": 15547.870534228874,
+    "min_per_wheel_touch_N": [
+      21584.37223859849,
+      28000.510293620668,
+      17414.968293253074,
+      15547.870534228874
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.1572133605759858,
+    "rms_tilt_deg": 0.5118428396159468,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      21584.37223859849,
+      28000.510293620668,
+      17414.968293253074,
+      15547.870534228874
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  },
+  {
+    "seed": 70565,
+    "action": 45,
+    "gains": [
+      1.0193849802017212,
+      1.0125452280044556,
+      0.973507285118103,
+      1.0055596828460693
+    ],
+    "travel_m": 47.805897639818944,
+    "duration_s": 72.95,
+    "terminal_error_m": 0.028558090092547526,
+    "max_tracking_error_m": 0.23216700000343313,
+    "min_wheel_touch_N": 16199.30047079755,
+    "min_per_wheel_touch_N": [
+      21021.048179651436,
+      29155.368218639698,
+      16199.30047079755,
+      19035.76603768823
+    ],
+    "unloaded_steps": 0,
+    "lowload_steps": 0,
+    "max_tilt_deg": 1.260007262166398,
+    "rms_tilt_deg": 0.5559786754323381,
+    "physics_steps": 14590,
+    "min_contact_normal_N": [
+      21021.048179651436,
+      29155.368218639698,
+      16199.30047079755,
+      19035.76603768823
+    ],
+    "missing_contact_samples": 0,
+    "nonwheel_contact_samples": 0,
+    "bucket_contact_samples": 0,
+    "contact_samples": 14591
+  }
+]

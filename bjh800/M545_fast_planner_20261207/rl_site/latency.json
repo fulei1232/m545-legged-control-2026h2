@@ -1,0 +1,9 @@
+{
+  "runs": 120,
+  "num_threads": 1,
+  "total_p50_ms": 3.138648,
+  "total_p95_ms": 3.2025729999999997,
+  "network_p50_ms": 0.07366799999999998,
+  "device": "local CPU",
+  "includes": "ready height map to full reference arrays, excludes map building and dynamics"
+}
