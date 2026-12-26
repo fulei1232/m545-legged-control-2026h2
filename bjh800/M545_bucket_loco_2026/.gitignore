@@ -1,4 +1,5 @@
 .bin/
+.pydeps/
 __pycache__/
 *.pyc
 results/media/
