@@ -1,0 +1,157 @@
+{
+  "ok": true,
+  "done": true,
+  "reason": "parked",
+  "course_length_m": 46.5,
+  "final_x_m": 46.65,
+  "max_abs_y_m": 0.111,
+  "events_total": 10,
+  "seconds": 555.3,
+  "work_kJ": 2179.65,
+  "peak_tilt_deg": 0.997,
+  "tilt_rms_deg": 0.402,
+  "peak_az_ms2": 3.875,
+  "min_margin_cm": 46.36,
+  "back_contact_ratio_pct": 100.0,
+  "tip_max_N": 0.0,
+  "wrist_max_N": 0.0,
+  "align_rms_deg": 0.24,
+  "max_y_spread_m": 1.962,
+  "slip_rms": 0.0415,
+  "steer_max_deg": 2.53,
+  "steer_rms_deg": 0.6,
+  "obs_collision_ticks": 0,
+  "other_body_ticks": 0,
+  "tau_util_peak_pct": {
+    "J_LF_HFE": 41.5,
+    "J_LF_WHEEL": 24.3,
+    "J_RF_HFE": 44.5,
+    "J_RF_WHEEL": 26.6,
+    "J_LH_HFE": 69.2,
+    "J_LH_WHEEL": 29.9,
+    "J_RH_HFE": 64.4,
+    "J_RH_WHEEL": 30.0,
+    "J_LF_STEER": 1.8,
+    "J_RF_STEER": 1.8,
+    "J_LH_STEER": 9.7,
+    "J_RH_STEER": 8.6,
+    "J_LF_HAA": 10.3,
+    "J_RF_HAA": 10.2,
+    "J_LH_HAA": 14.3,
+    "J_RH_HAA": 10.3,
+    "J_TURN": 28.0,
+    "J_BOOM": 45.4,
+    "J_DIPPER": 46.3,
+    "J_TELE": 40.0,
+    "J_SHOVEL": 37.9
+  },
+  "iam_audit": [
+    {
+      "label": "Wall (0.65x0.42m)",
+      "kind": "obstacle",
+      "mode": "direct_step",
+      "mask": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "label": "Trench (w=0.78m)",
+      "kind": "gap",
+      "mode": "direct_step",
+      "mask": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "label": "Step-Up (h=0.52m)",
+      "kind": "step_up",
+      "mode": "step_up",
+      "mask": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "label": "Step-Down (h=0.52m)",
+      "kind": "step_down",
+      "mode": "step_down",
+      "mask": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "label": "Log (d=0.46m)",
+      "kind": "obstacle",
+      "mode": "direct_step",
+      "mask": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "features": [
+    {
+      "kind": "obstacle",
+      "shape": "wall",
+      "station": 6.5,
+      "width": 0.65,
+      "height": 0.42,
+      "label": "Wall (0.65x0.42m)"
+    },
+    {
+      "kind": "gap",
+      "shape": "trench",
+      "station": 14.5,
+      "width": 0.78,
+      "height": 0.85,
+      "label": "Trench (w=0.78m)"
+    },
+    {
+      "kind": "step_up",
+      "shape": "ledge",
+      "station": 22.5,
+      "width": 10.0,
+      "height": 0.52,
+      "label": "Step-Up (h=0.52m)"
+    },
+    {
+      "kind": "step_down",
+      "shape": "ledge",
+      "station": 32.5,
+      "width": 10.0,
+      "height": 0.52,
+      "label": "Step-Down (h=0.52m)"
+    },
+    {
+      "kind": "obstacle",
+      "shape": "cylinder",
+      "station": 40.0,
+      "width": 0.46,
+      "height": 0.46,
+      "label": "Log (d=0.46m)"
+    }
+  ]
+}

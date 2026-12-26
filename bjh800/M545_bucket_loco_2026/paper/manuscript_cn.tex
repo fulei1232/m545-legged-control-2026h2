@@ -1,0 +1,911 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[UTF8,heading=false]{ctex}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\graphicspath{{figures/}}
+
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\IEEEkeywordsname}{关键词}
+\renewcommand{\refname}{参考文献}
+
+\begin{document}
+
+\title{面向极端地形的步履式挖掘机分层力感知越障轨迹规划}
+
+\author{伏磊%
+\thanks{伏磊从事重型自主工程机械与足式移动机器人研究。本文对应英文期刊版《Hierarchical Force-Aware Trajectory Planning for Walking Excavators on Extreme Terrain》，所有物理模型、多种子强化学习权重、在线蒸馏学生策略、评测脚本与真实 CAD 仿真视频均归档于配套研究仓库。}}
+
+\markboth{面向极端地形的步履式挖掘机分层力感知越障轨迹规划}%
+{伏磊：面向极端地形的步履式挖掘机分层力感知越障轨迹规划}
+
+\maketitle
+
+\begin{abstract}
+\normalfont
+14.6 吨级 Menzi Muck M545 等重型步履式挖掘机通过协调四条独立铰接轮腿与高负载液压机械臂，可将铲斗压地作为主动第五支撑腿，从而跨越深沟、混凝土矮墙、倒木管线以及高达 1.20 m 的垂直陡坎。在真实野外作业条件下，安全越障轨迹规划必须严格满足斗背平面接触与软土承载约束（将接地比压控制在约 160 kPa，避免斗刃集中触地产生超过 2.5 MPa 的局部高压），同时确保全过程不出现不合理的轮腿空载或单轮悬空。然而，现有自主越障轨迹规划方法仍面临四项核心挑战：(i) 固定步态模板难以在前进方向连续变化的矮墙宽度、深沟宽度以及高达 1.20 m 的垂直高台之间自适应切换规划拓扑与机身俯仰；(ii) 现有方法普遍默认理想的预对齐停靠位姿，难以支持实际作业中任意停车位姿下的一键自主启动；(iii) 未知负载质量与质心偏移、可变形软土、机载感知偏差、低附着湿滑泥地以及液压出力衰减等野外不确定性，易导致固定解析力控失配与离策略强化学习不稳定；(iv) 真实挖掘机不具备地面接触力真值传感器，且在线采样滚动优化算力开销过大，难以实现纯机载实时部署。
+
+为此，本文提出面向极端地形的分层力感知越障轨迹规划与非对称蒸馏框架（FB-HRL）。首先，构建基于动作可行性掩码的双模态地形自适应越障轨迹规划器，依据 21 点机载 LiDAR 高程剖面在 1.67 ms 内生成完整接触事件参考轨迹，自动在窄障碍 2 事件直跨与宽障碍 4 事件爬上-走行-爬下之间切换，按障碍高度自适应规划抬轮净空弧线（h + 0.11 m），并在 0.75 m 以下水平模式与 0.75--1.20 m 超高台地形共形俯仰模式之间平滑过渡；同时设计面向任意初始停靠位姿的闭环自主预对准策略，实现复杂停靠姿态下的一键启动。其次，建立 5 Hz 任务空间有界残差 PPO 策略与 200 Hz 全身接触雅可比力控跟踪解耦的多速率分层架构，并通过在线 DAgger 非对称师生蒸馏将特权教师压缩为仅依赖机载 IMU、关节编码器、含噪液压缸压力代理与 4 帧含噪 LiDAR 历史的纯机载学生策略，无需任何地面接触力真值。在覆盖 128 个常规未见地形、20 组 0.80--1.20 m 超高台及 48 组严苛野外不确定性压力工况的 196 项未见测试中，FB-HRL 取得 100.0\% 常规成功率、100.0\% 超高台成功率与 81.25\% 严苛压力集成功率（残差权重取 1.5 时达 83.33\%），在野外不确定性压力集上较经典全身力控高出 12.5\%（其中软土叠加感知偏差工况高出 33.3\%，综合严苛扰动工况高出 16.7\%），在超高台与压力工况上大幅领先固定水平规划器（+75.0\%）与单模式规划器（+16.7\%），单步推理较在线 CEM-MPC 快 115--185 倍；纯机载学生策略以 0.019 ms 推理延迟完整复现教师性能，且全套常规、多尺寸及连续五地形长路段测试中的非预期轮腿空载率均为 0.000\%。
+\end{abstract}
+
+\begin{IEEEkeywords}
+步履式挖掘机，极端地形越障，轨迹规划，分层强化学习，接触雅可比力控，非对称师生蒸馏，动作掩码。
+\end{IEEEkeywords}
+
+% ============================================================================
+\section{引言}
+\label{sec:intro}
+
+\subsection{工程需求与物理作业约束}
+\IEEEPARstart{在}{山地}林业、边坡治理、管线抢修及灾后非结构化救援等极端工程作业场景中，混凝土矮墙、排水深沟、倒木管线以及高度接近轮胎半径两倍的垂直陡坎常使常规轮式或履带式工程机械丧失通行能力。以 14.6 吨级 Menzi Muck M545 为代表的重型步履式挖掘机采用四条独立铰接轮腿与五自由度液压机械臂复合构型，可将铲斗压地作为主动第五支撑点承担 $60\text{--}96\text{ kN}$ 机身重量，进而交替抬升前桥与后桥跨越常规车辆无法通行的极端障碍（图~\ref{fig:teaser}）。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig0_ghosted_motion.pdf}
+    \caption{FB-HRL 跨越混凝土高矮墙（$w=0.85\text{ m}, h=0.55\text{ m}$）的真实 Menzi Muck M545 CAD 虚影轨迹图。半透明叠影展示了完整的接触事件规划序列（悬停对齐 $\to$ 斗背预压 $\to$ 前桥悬空越墙 $\to$ 远端软着陆）；3D 投影轨迹表明质心（金色）保持近似水平（峰值倾角 $0.98^\circ$），前轮（青色）沿高度自适应净空弧线（$z_{\text{clr}} = h + 0.11\text{ m}$）越过墙顶，斗背平面（深红）在 $86\text{ kN}$ 垂直支撑载荷（$160\text{ kPa}$ 接地比压）下稳固承载。}
+    \label{fig:teaser}
+\end{figure*}
+
+要将重型步履式挖掘机的这一机械潜力转化为安全可靠的自主越障轨迹规划能力，首先必须严格满足重型工程机械多体接触力学所决定的两项基础物理约束：
+\begin{itemize}
+    \item \textbf{斗背平面接触与软土承载物理约束：}若以窄刃斗尖直接承受 $60\text{--}96\text{ kN}$ 机身载荷，局部接地比压将超过 $2.5\text{ MPa}$，高于常见软黏土极限承载力（约 $200\text{ kPa}$）12 倍以上，极易引发严重陷车、路基压损与支撑失稳。因此，所有越障轨迹规划均须强制采用宽大斗背平面（有效接触面积 $A_{\text{back}} \approx 0.55\text{ m}^2$）法向贴地支撑，将接地比压稳定约束在约 $160\text{ kPa}$ 的安全区间内。
+    \item \textbf{多轮均衡承载与无不合理轮腿空载约束：}重型挖掘机底盘与四条液压轮腿刚度极高，若轨迹规划中机身高度、俯仰姿态与四条轮腿行程配合失当，极易在四轮行驶期出现单轮悬空（三轮翘腿）或在三点支撑期出现支撑桥单侧车轮失载。不合理的轮腿空载会导致其余轮胎严重超载、牵引力骤降并诱发侧倾失稳，因此“全程无不合理轮腿空载”是检验越障轨迹规划力学合理性的关键判据。
+\end{itemize}
+
+\subsection{极端地形越障轨迹规划的核心挑战}
+在上述物理约束下，面向极端地形的自主越障轨迹规划面临四项亟待突破的核心科学问题：
+\begin{enumerate}
+    \item \textbf{前进方向多尺寸连续适配与 $1.20\text{ m}$ 超高台规划：}野外障碍沿车辆前进方向的宽度与高度跨度极大，涵盖 $0.30\text{--}2.50\text{ m}$ 宽矮墙、$0.40\text{--}1.35\text{ m}$ 宽深沟以及高达 $1.20\text{ m}$（约 $1.9\times$ 轮胎半径）的垂直高台与陡坎。固定步态模板无法处理超出单步跨距的宽障碍；而当垂直高差超过 $0.75\text{ m}$ 时，保持机身零俯仰会耗尽轮腿液压缸行程并导致底盘中段触碰台沿，规划器必须在亚度级水平轨迹与受控俯仰辅助轨迹之间实现连续平滑切换。
+    \item \textbf{任意野外停车位姿下的一键自主启动：}实际工程应用中，操作手往往在障碍前任意停靠位置一键开启自主越障——此时车辆可能紧贴障碍、存在明显偏航角或机械臂处于伸展状态。若规划算法默认标准预对齐跑道，则在真实停靠姿态下无法安全切入主越障流程。
+    \item \textbf{严苛野外不确定性下的模型失配与学习稳定性：}实际作业中的铲斗粘土与属具变化带来的未知质量/质心偏移、软土沉陷、机载 LiDAR 测量偏差、湿滑低附着泥地、横向侧坡及液压出力衰减，会直接破坏固定解析全身力控的静力平衡公式；而端到端平铺强化学习在 21 自由度多接触动作空间中极易探索塌缩，离策略残差算法（SAC/TD3）则在强域随机化下易出现价值高估与跨工况性能失衡。
+    \item \textbf{免地面接触力真值的纯机载实时部署：}在线采样滚动优化（如 CEM-MPC）需在控制周期内反复调用多体动力学前向仿真，算力耗时高且依赖仿真器在环；同时实车并不配备胎底与斗底地面反力真值传感器，策略必须仅依靠机载 IMU、关节编码器、含噪液压缸压力与含噪 LiDAR 在线感知接触状态与模型失配。
+\end{enumerate}
+
+\subsection{本文主要贡献}
+针对重型步履式挖掘机跨步越障，Babu 与 Kirchner~\cite{babu2025iros} 在 IROS 2025 面向 DFKI ARTER 平台提出了基于离散速度原语与无效动作掩码的分层强化学习方法（HRL+IAM）。但离散速度控制缺乏连续多吨载荷的接触雅可比力分配，难以应对 14.6 吨级整机的高精度力平衡与 $1.20\text{ m}$ 垂直陡坎规划，亦未解决任意初始停靠启动及免接触力真值的机载蒸馏部署问题。
+
+本文提出面向极端地形的分层力感知越障轨迹规划架构 \textbf{FB-HRL}（图~\ref{fig:arch}）。在将斗背平面支撑严格界定为第~\ref{sec:modeling} 节物理接触约束的前提下，本文从轨迹规划与分层学习架构层面形成四项核心贡献：
+\begin{enumerate}
+    \item \textbf{基于动作可行性掩码的双模态地形自适应越障轨迹规划：}依据 21 点机载 LiDAR 高程剖面提取地形几何参数 $(w, h, \Delta z_{\text{bank}})$，通过 6 模态可行性掩码 $\mathbf{m}\in\{0,1\}^6$ 驱动接触事件轨迹规划器在 $1.67\text{ ms}$ 内一次性生成完整参考轨迹：在 $w=1.40\text{ m}$ 处自动实现 2 事件直跨与 4 事件爬上-走行-爬下拓扑切换，按障碍高度自适应规划最小余量抬轮弧线（$z_{\text{clr}} = h + 0.11\text{ m}$），并在 $h \le 0.75\text{ m}$ 水平底盘模式与 $h \in (0.75, 1.25]\text{ m}$ 地形共形受控俯仰模式间平滑过渡（$0.80\text{--}1.20\text{ m}$ 超高台 $20/20$ 全部通过，显著优于固定水平经典规划器的 $5/20$），同时对超限地形实施安全拒止。
+    \item \textbf{面向任意初始位姿的闭环自主预对准策略（Phase $-1$）：}针对非标准停靠姿态构建先安全抬臂收臂、折叠至标准行驶姿态、再视距障与偏航误差自动执行逆向阿克曼倒车对齐的闭环预对准状态机，实现距墙 $0.25\text{ m}$、偏航 $\pm 10^\circ$ 及伸臂等 20 例任意停靠场景 $100\%$ 一键自主启动。
+    \item \textbf{多速率有界任务空间残差学习与全身接触力跟踪流形：}将 5 Hz 有界任务空间残差 PPO 策略与 200 Hz 接触雅可比重力补偿力控及轮-臂滑移同步解耦，既规避了端到端平铺 RL 塌缩与离策略 SAC/TD3 的跨工况退化，又在 48 组严苛野外不确定性压力工况中将成功率较经典全身力控提升 $+12.5\%$（其中软土叠加感知偏差工况提升 $+33.3\%$，综合严苛扰动提升 $+16.7\%$，残差权重 $\alpha=1.5$ 时总提升达 $+14.6\%$），同时保持全程 $0.000\%$ 非预期轮腿空载。
+    \item \textbf{面向纯机载部署的在线 DAgger 非对称师生蒸馏：}通过多轮在线 DAgger 将特权教师策略蒸馏为仅使用 4 帧含噪机载传感历史（IMU、关节编码器、6 路液压缸压力代理与含噪 LiDAR）的纯机载学生策略，单步 CPU 推理耗时仅 $0.019\text{ ms}$（较在线 CEM-MPC 快 $185\times$），在全部 196 项未见测试中以零接触力真值完整复现教师性能，并在严苛压力集上以极高统计显著性优于离线行为克隆（Offline BC）。
+\end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_arch_cn.png}
+    \caption{\textbf{FB-HRL} 三阶段分层力感知越障轨迹规划架构。\textbf{阶段~I（地形感知、动作掩码与双模态规划）：}21 点机载 LiDAR 提取纵向地形几何 $(w, h, \Delta z_{\text{bank}})$，驱动 6 模态动作可行性掩码 $\mathbf{m}$、任意初始位姿自主预对准（Phase~$-1$）及 $1.67\text{ ms}$ 接触事件轨迹规划器，自动实现水平底盘（$h \le 0.75\text{ m}$）与受控俯仰（$0.75\text{--}1.20\text{ m}$）双模态规划。\textbf{阶段~II（有界残差策略与 DAgger 蒸馏）：}5 Hz 特权 PPO 教师 $\pi_T$ 经在线 DAgger 监督 4 帧纯机载学生 $\pi_S$（部署期切断地面接触力真值通道），输出 6 维任务空间轨迹与力旋量残差 $\Delta\mathbf{a}_t$。\textbf{阶段~III（全身接触力跟踪流形）：}4 关节接触雅可比力分配、轮-臂载荷同步与 200 Hz 液压伺服协同驱动全机 21 轴执行器，实现无不合理轮腿空载的五接触静力平衡。}
+    \label{fig:arch}
+\end{figure*}
+
+本文其余部分安排如下：第~\ref{sec:related} 节综述步履式挖掘机、多接触轨迹规划与残差学习相关研究；第~\ref{sec:modeling} 节建立 21 自由度整机动力学、斗背平面接触约束及五接触轮腿无空载平衡方程；第~\ref{sec:method} 节详细阐述三阶段 FB-HRL 规划、残差训练与在线蒸馏算法；第~\ref{sec:setup} 节给出包含非预期轮腿空载率在内的十维评价指标与四套未见测试集设计；第~\ref{sec:results} 节展示 17 组算法横向对比、严苛野外不确定性压力分析、消融与超参数敏感性实验；第~\ref{sec:envelope} 节深入分析多尺寸自适应包络、200 Hz 五接触力无空载力学与 46.65 m 连续五地形闭环验证；第~\ref{sec:discussion} 节讨论物理失效边界与实机迁移路线；第~\ref{sec:conclusion} 节总结全文。
+
+% ============================================================================
+\section{相关工作}
+\label{sec:related}
+
+\subsection{自主步履式挖掘机与重型足式工程装备}
+重型步履式挖掘机自主控制研究主要围绕苏黎世联邦理工学院（ETH Zurich）的 Menzi Muck M545（HEAP）平台~\cite{jud2021heap} 与德国人工智能研究中心（DFKI）的 ARTER 平台~\cite{babu2025iros} 展开。早期工作集中于基于轮腿液压缸力控的主动底盘调平~\cite{hutter2017towards} 以及面向非结构化起伏地面的四轮接地全身平衡行驶~\cite{jelavic2022whole,jelavic2021lstp}；同步进展涵盖基于模型阻抗控制与强化学习的自主挖掘、开沟与干砌石墙建造~\cite{egli2022soil,jud2019autonomous,johns2023framework}。这些研究显著提升了四轮着地行驶与作业自动化水平，但尚未利用机械臂辅助抬升车桥跨越超出轮胎通过能力的垂直陡坎、宽矮墙与深沟。
+
+在铲斗辅助越障方向，早期研究基于准静态稳定裕度探讨了蜘蛛式挖掘机的运动学跨步序列~\cite{roemer2017walking,karkoub2019dynamic}，但缺乏闭环多接触力控与在线抗扰能力。Babu 与 Kirchner~\cite{babu2025iros} 首次在 ARTER 上将带无效动作掩码的分层强化学习（HRL+IAM）应用于跨步越障，由高层策略输出离散三档速度指令并由动作掩码过滤非法相位切换。然而，缺乏全身接触雅可比力分配的离散速度控制难以稳定驾驭 14.6 吨级整机的连续多吨载荷转移，也无法覆盖 $1.20\text{ m}$ 垂直高台、任意停靠一键启动及纯机载蒸馏部署。
+
+\subsection{多接触轨迹规划与全身力控}
+足式与多肢机器人的多接触运动规划广泛采用质心动力学优化~\cite{orin2013centroidal,dai2014whole}、全身二次规划（QP）~\cite{bellicoso2018dynamic,wensing2013generation,herzog2016momentum} 以及隐式接触或基于相位的轨迹优化~\cite{winkler2018gait,posa2014direct,sleiman2021unified}。在 ANYmal 四足机器人~\cite{hutter2016anymal,jenelten2020perceptive} 与双足多接触攀爬~\cite{bouyarmane2012humanoid,caron2019stair} 中，接触雅可比力分配是确保地面反力满足摩擦锥并防止非预期离地的关键。在线采样型模型预测控制（CEM-MPC、MPPI）~\cite{williams2017mppi,howell2022predictive} 虽能处理非光滑多接触滚动优化，但在实时调用完整多体接触仿真时计算开销巨大。
+
+重型液压机械在越障中面临 $60\text{--}96\text{ kN}$ 接触载荷切换与严苛液压流量/压力约束~\cite{mattila2017survey,koivumaki2015stability}。在线非线性 MPC 难以满足 $200\text{ Hz}$ 实时控制预算，而纯解析轨迹规划与力控在负载偏心、软土沉陷与感知偏差下容易失效。本文通过 $1.67\text{ ms}$ 解析接触事件规划、$200\text{ Hz}$ 闭式接触雅可比力控与微秒级蒸馏残差策略的协同，兼顾了实时性、物理精确性与野外抗扰能力。
+
+\subsection{残差强化学习、动作掩码与非对称蒸馏}
+端到端深度强化学习在轻型四足机器人上表现突出~\cite{hwangbo2019learning,rudin2022learning,miki2022learning}，但直接作用于 14.6 吨级 21 自由度重型液压装备时存在严重的探索效率低下与安全隐患。任务空间残差强化学习~\cite{johannink2019residual,silver2018residual,xie2020allsteps} 通过在稳定底座上学习有界修正量有效克服了探索塌缩。其中，在策略近端策略优化（PPO）~\cite{schulman2017ppo} 在非平稳课程域随机化中表现出优异的收敛稳定性，而离策略 SAC~\cite{haarnoja2018sac} 与 TD3~\cite{fujimoto2018td3} 在多工况分布迁移下易受回放池滞后与 Q 值高估影响~\cite{ostrovski2021difficulty}。
+
+无效动作掩码（IAM）~\cite{huang2022closer,ontanon2019action} 将高层离散决策严格限定于物理可行集合内；基于在线 DAgger 的非对称师生蒸馏~\cite{ross2011dagger,lee2020learning,kumar2021rma,margolis2022rapid} 则使纯机载学生策略能够从时序本体传感历史中隐式辨识未知质量、摩擦与接触状态。本文将三者有机融合于重型步履式挖掘机极端地形越障轨迹规划框架，并在 196 项未见任务与 17 组算法基线上开展了系统实证研究。
+
+% ============================================================================
+\section{整机动力学、斗背平面接触约束与轮腿承载平衡}
+\label{sec:modeling}
+
+\subsection{21 自由度 Menzi Muck M545 多体动力学}
+在 MuJoCo~\cite{todorov2012mujoco} 中构建 1:1 真实尺度的 14.6 吨级 Menzi Muck M545 多体动力学模型，其主要几何与液压执行器额定参数见表~\ref{tab:m545_params}。整机由浮动底盘（\texttt{BASE}）、$360^\circ$ 回转上车（\texttt{CABIN}）、四条独立铰接轮腿（\texttt{LF}、\texttt{RF}、\texttt{LH}、\texttt{RH}，含髋俯仰 \texttt{HFE}、转向与轮毂驱动）以及五自由度液压机械臂（回转 \texttt{J\_TURN}、动臂 \texttt{J\_BOOM}、斗杆 \texttt{J\_DIPPER}、伸缩臂 \texttt{J\_TELE}、铲斗俯仰 \texttt{J\_SHOVEL}）组成。
+
+\begin{table}[t]
+\centering
+\caption{21 自由度 Menzi Muck M545 物理参数与液压执行器额定边界}
+\label{tab:m545_params}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lcc}
+\toprule
+\textbf{物理参数 / 液压执行器} & \textbf{符号} & \textbf{标称数值 / 额定限值} \\
+\midrule
+整机标称质量与自重 & $m_{\text{nom}}$ & $14{,}632\text{ kg}$（$143.54\text{ kN}$） \\
+标称轴距 & $L$ & $4.73\text{ m}$ \\
+前轮距 / 后轮距 & $B_f / B_r$ & $3.24\text{ m} \,/\, 2.52\text{ m}$ \\
+轮胎外半径 & $r_w$ & $0.6296\text{ m}$ \\
+标称行驶底盘高度 & $z_{\text{rest}}$ & $0.985\text{ m}$ \\
+斗背平面有效支撑面积 & $A_{\text{back}}$ & $0.55\text{ m}^2$（有效 $0.50\times 1.10\text{ m}$） \\
+动臂 / 斗杆额定力矩 & $\tau_{\text{boom}}, \tau_{\text{dip}}$ & $\pm 420 / \pm 280\text{ kN}\cdot\text{m}$ \\
+伸缩臂推力 / 铲斗力矩 & $f_{\text{tele}}, \tau_{\text{shov}}$ & $\pm 180\text{ kN} / \pm 180\text{ kN}\cdot\text{m}$ \\
+上车回转 / 轮腿 \texttt{HFE} & $\tau_{\text{turn}}, \tau_{\text{HFE}}$ & $\pm 125 / \pm 125\text{ kN}\cdot\text{m}$ \\
+车轮轮毂驱动力矩 & $\tau_{\text{wheel}}$ & $\pm 11\text{ kN}\cdot\text{m}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+设广义坐标 $\mathbf{q} \in \mathbb{R}^{32}$（7 维浮动基座姿态与 25 维内部关节坐标，含四连杆平行机构）、广义速度 $\dot{\mathbf{q}} \in \mathbb{R}^{31}$，则整机多体动力学方程为：
+\begin{equation}
+    \mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q},\dot{\mathbf{q}})\dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) = \mathbf{S}^\top \boldsymbol{\tau} + \sum_{k \in \mathcal{C}} \mathbf{J}_k(\mathbf{q})^\top \mathbf{f}_k,
+    \label{eq:eom}
+\end{equation}
+其中 $\mathbf{M}(\mathbf{q}) \in \mathbb{R}^{31\times 31}$ 为对称正定惯性矩阵，$\mathbf{C}\dot{\mathbf{q}}+\mathbf{g}$ 为科氏力、离心力与重力项，$\mathbf{S} \in \mathbb{R}^{21\times 31}$ 为 21 路液压执行器驱动映射矩阵，$\boldsymbol{\tau} \in [\boldsymbol{\tau}_{\min}, \boldsymbol{\tau}_{\max}]$ 严格受表~\ref{tab:m545_params} 边界约束，$\mathcal{C} = \{\mathrm{LF}, \mathrm{RF}, \mathrm{LH}, \mathrm{RH}, \mathrm{back}\}$ 索引四轮与斗背五个主接触点，$\mathbf{J}_k(\mathbf{q}) \in \mathbb{R}^{3\times 31}$ 为接触雅可比矩阵，地面反力 $\mathbf{f}_k = [f_{x,k}, f_{y,k}, f_{z,k}]^\top$ 满足库仑摩擦锥约束：
+\begin{equation}
+    f_{z,k} \ge 0, \qquad \sqrt{f_{x,k}^2 + f_{y,k}^2} \le \mu_k f_{z,k}.
+    \label{eq:friction_cone}
+\end{equation}
+机械臂各关节同时满足真实 M545 液压流量速度上限（回转 $\le 26^\circ/\text{s}$、动臂 $\le 16^\circ/\text{s}$、斗杆 $\le 19.5^\circ/\text{s}$、伸缩臂 $\le 0.28\text{ m/s}$、铲斗 $\le 28.6^\circ/\text{s}$）。
+
+\subsection{斗背平面接触与软土承载物理约束}
+铲斗配备主动俯仰铰链 \texttt{J\_SHOVEL}（$\theta_s \in [-2.2, 1.8]\text{ rad}$）与三维实体斗背支撑平板（\texttt{bucket\_back\_plate}，半尺寸 $0.25\times 0.98\times 0.035\text{ m}$，结构安装倾角 $\alpha = 54^\circ$）。设铲斗体在世界系下的旋转矩阵为 $\mathbf{R}_{\text{sh}}(\mathbf{q}) \in SO(3)$，则斗背平面外法向量为：
+\begin{equation}
+    \mathbf{n}_b(\mathbf{q}) = \mathbf{R}_{\text{sh}}(\mathbf{q}) \begin{bmatrix} \cos\alpha & 0 & \sin\alpha \end{bmatrix}^\top.
+    \label{eq:back_normal}
+\end{equation}
+给定局部支撑地面外法向 $\mathbf{n}_s$，所有规划与控制环节均强制满足法向贴平约束与单一斗背承载约束：
+\begin{align}
+    e_{\text{align}}(\mathbf{q}) &= \arccos\!\big(\operatorname{clip}(\mathbf{n}_b(\mathbf{q})^\top (-\mathbf{n}_s),-1,1)\big) \nonumber \\
+                                 &\le e_{\max}, \label{eq:align_constr} \\
+    f_{z,\text{back}} &\in [F_{\min}, F_{\max}], \quad \max(f_{z,\text{edge}}, f_{z,\text{wrist}}) \le \epsilon_c, \label{eq:plate_constr}
+\end{align}
+其中 $f_{z,\text{edge}}$ 与 $f_{z,\text{wrist}}$ 分别表示斗刃与斗腕连杆上的非预期接触力（容限 $\epsilon_c = 500\text{ N}$）。在正常支撑载荷 $f_{z,\text{back}} \in [60, 96]\text{ kN}$ 下，斗背平面接地比压为：
+\begin{align}
+    p_{\text{back}} &= \frac{f_{z,\text{back}}}{A_{\text{back}}} \approx \frac{88\text{ kN}}{0.55\text{ m}^2} \approx 160\text{ kPa} \nonumber \\
+                    &< p_{\text{soil,max}} \approx 200\text{ kPa},
+    \label{eq:soil_pressure}
+\end{align}
+安全低于软土极限承载力，较窄刃斗尖支撑（$A_{\text{edge}} \approx 0.0375\text{ m}^2$，比压达 $2530\text{ kPa}$）降低 $15.8\times$。本文中式~(\ref{eq:align_constr})--(\ref{eq:soil_pressure}) 严格作为重型越障的物理硬约束贯穿全流程。
+
+\subsection{五接触静力平衡与无不合理轮腿空载条件}
+越障全过程在两类规范接触拓扑之间平稳交替：
+\begin{enumerate}
+    \item \textbf{四轮承载相位（$\mathcal{P}_{4\text{W}}$）：}接近、对准、收臂回转及越障后行驶阶段（$f_{z,\text{back}} < 1.5\text{ kN}$）。此时四条轮腿均须保持有效正压着地（高于接触阈值 $F_{\text{th}} = 2.0\text{ kN}$），不允许任何单轮离地空载：
+    \begin{equation}
+        \min_{i \in \{\mathrm{LF},\mathrm{RF},\mathrm{LH},\mathrm{RH}\}} f_{z,i}(t) \ge F_{\text{th}}, \qquad \forall t \in \mathcal{P}_{4\text{W}}.
+        \label{eq:no_unload_4w}
+    \end{equation}
+    \item \textbf{三点铲斗辅助支撑相位（$\mathcal{P}_{3\text{P}}$）：}抬升前桥 $\mathcal{L}_{\text{lift}}=\{\mathrm{LF},\mathrm{RF}\}$ 或后桥 $\mathcal{L}_{\text{lift}}=\{\mathrm{LH},\mathrm{RH}\}$ 越障，由另一着地支撑桥 $\mathcal{S}_{\text{sup}}$ 与斗背平面共同承担整机重量。由纵向垂向力与俯仰力矩准静态平衡可得理想斗背支撑力：
+    \begin{align}
+        f_{z,\text{back}} + \sum_{j \in \mathcal{S}_{\text{sup}}} f_{z,j} &= m g, \label{eq:fz_sum} \\
+        f_{z,\text{back}}^{\text{eq}} &= m g \,\frac{x_{\text{CoM}} - x_{\text{sup}}}{x_{\text{back}} - x_{\text{sup}}}, \label{eq:fgrav}
+    \end{align}
+    其中 $x_{\text{CoM}}$、$x_{\text{sup}}$、$x_{\text{back}}$ 分别为整机质心、着地支撑桥中心与斗背支撑中心的纵向世界坐标。力学合理的轨迹规划要求仅目标抬升桥双轮干净卸荷至 $0\text{ kN}$，而着地支撑桥左右两轮均须持续有效承载且左右分载均衡：
+    \begin{align}
+        \min_{j \in \mathcal{S}_{\text{sup}}} f_{z,j}(t) &\ge F_{\text{th}}, \nonumber \\
+        \text{LBI}(t) &= \frac{|f_{z,L}(t) - f_{z,R}(t)|}{f_{z,L}(t) + f_{z,R}(t)} \ll 1.
+        \label{eq:no_unload_3p}
+    \end{align}
+\end{enumerate}
+由式~(\ref{eq:fgrav}) 可进一步看出：野外作业一旦出现未知负载质量 $\Delta m$ 或质心纵向偏移 $\Delta x_{\text{CoM}}$，仅依赖标称 CAD 参数 $(m_{\text{nom}}, x_{\text{CoM,nom}})$ 的经典解析力控将产生显著静力平衡误差：
+\begin{align}
+    \Delta F_{\text{eq}} &= \frac{(m_{\text{nom}} + \Delta m)\,g\,(x_{\text{CoM,nom}} + \Delta x_{\text{CoM}} - x_{\text{sup}})}{x_{\text{back}} - x_{\text{sup}}} \nonumber \\
+                         &\quad - \frac{m_{\text{nom}} g\,(x_{\text{CoM,nom}} - x_{\text{sup}})}{x_{\text{back}} - x_{\text{sup}}},
+    \label{eq:model_mismatch}
+\end{align}
+在 $\pm 30\%$ 质量变化与 $\pm 0.5\text{ m}$ 质心偏心下该误差可达 $25\text{--}35\text{ kN}$。这一物理失配机理正是本文引入有界残差强化学习与在线非对称蒸馏的根本动因。
+
+% ============================================================================
+\section{分层力感知越障轨迹规划方法}
+\label{sec:method}
+
+如图~\ref{fig:arch} 所示，FB-HRL 将极端地形越障分解为三个按时间尺度耦合的层次：障碍遇险时一次性触发的解析轨迹规划（阶段~I）、5 Hz 闭环残差在线修正与在线 DAgger 蒸馏（阶段~II），以及 200 Hz 全身接触雅可比力控跟踪（阶段~III）。
+
+\subsection{阶段 I：基于动作可行性掩码的双模态轨迹规划与预对准}
+
+\subsubsection{地形特征提取与 6 模态动作可行性掩码}
+在进入障碍区前，机载 LiDAR 在车体坐标系 $[-4.0, +6.0]\text{ m}$ 范围内采样 21 点纵向高程剖面 $\mathbf{z}_{\text{prof}} \in \mathbb{R}^{21}$，提取障碍前进方向宽度 $w$、高度或沟深 $h$ 以及对岸高差 $\Delta z_{\text{bank}}$。系统定义六类高层越障模态：
+\begin{align}
+    \mathcal{M} = \{&\texttt{rolling},\, \texttt{direct\_step},\, \texttt{step\_up}, \nonumber \\
+                    &\texttt{step\_down},\, \texttt{climb\_over},\, \texttt{reject}\}.
+\end{align}
+结合整机轴距（$L=4.73\text{ m}$）、轮胎半径（$r_w=0.63\text{ m}$）、底盘最大离地净空（$1.42\text{ m}$）及工作臂可达包络，二值可行性掩码 $\mathbf{m}\in\{0,1\}^6$ 仅开放物理可行模态：
+\begin{itemize}
+    \item \textbf{深沟跨越：}$w \le 0.20\text{ m} \to \texttt{rolling}$；$w \in (0.20, 1.40]\text{ m}$ 且 $|\Delta z_{\text{bank}}| \le 0.25\text{ m} \to \texttt{direct\_step}$（2 事件直跨）；$w > 1.40\text{ m} \to \texttt{reject}$（沟前安全刹停）。
+    \item \textbf{混凝土矮墙 / 倒木 / 管线：}$h \le 0.14\text{ m} \to \texttt{rolling}$；$h \in (0.14, 0.75]\text{ m}$ 且 $w \le 1.40\text{ m} \to \texttt{direct\_step}$（2 事件直跨）；平顶宽矮墙 $w \in (1.40, 3.50]\text{ m}$ 且 $h \le 0.75\text{ m} \to \texttt{climb\_over}$（4 事件爬上-走行-爬下）；$h > 0.75\text{ m}$ 或 $w > 3.50\text{ m} \to \texttt{reject}$。
+    \item \textbf{垂直高台与陡坎（上高台 / 下陡坎）：}$h \le 0.18\text{ m} \to \texttt{rolling}$；$h \in (0.18, 1.25]\text{ m} \to \texttt{step\_up}$ 或 $\texttt{step\_down}$；$h > 1.25\text{ m} \to \texttt{reject}$。
+\end{itemize}
+
+\subsubsection{双模态接触事件参考轨迹生成}
+对任一可行模态，规划器生成按时间排序的桥越障事件序列 $\mathcal{G}_{\text{ev}} = \{e_1, \dots, e_K\}$（直跨与高台为 $K=2$，宽墙爬越为 $K=4$），为每个事件给出抬升桥编号 $a_k\in\{0,1\}$、停靠坐标 $x_{\text{stop},k}$、越障终点 $x_{\text{cross},k}$、斗背锚点 $(x_{b,k}, z_{b,k})$、自适应抬轮净空 $z_{\text{clr},k}$、底盘高度参考 $(z_{d,k}, z_{\text{post},k})$ 及底盘俯仰参考 $(\phi_{\text{ref},k}, \phi_{\text{post},k})$。
+
+为实现多尺寸连续自适应，规划器引入三项核心几何自适应规则：
+\begin{enumerate}
+    \item \textbf{按障碍高度自适应最小余量抬轮：}避免将车轮盲目抬至最高行程（降低整机质心并保证侧倾稳定），抬轮净空与底盘目标高度按实测障碍高度连续计算：
+    \begin{align}
+        z_{\text{clr}} &= h + 0.11\text{ m}, \nonumber \\
+        z_d &= \min\!\big(1.36,\, \max(z_{\text{rest}},\, h + 0.42,\, z_{\text{clr}} + 0.30)\big).
+    \end{align}
+    针对 $h > 0.50\text{ m}$ 的高矮墙，自动增加前桥跨出退距 $\Delta x_{\text{beam}} = 1.6\max(0, h - 0.50)\text{ m}$，确保前倾轮腿大梁平稳越过墙体远端边角。
+    \item \textbf{按障碍宽度自动切换 2 事件 / 4 事件拓扑（$w=1.40\text{ m}$）：}当平顶矮墙宽度超过 $1.40\text{ m}$ 时，自动切换至 4 事件爬上-走行-爬下模式；当墙宽介于 $(1.40, L)$ 之间（前桥先到达远端台沿而后桥尚未到达近端台沿）时，自动按“前桥上墙 $\to$ 前桥下墙 $\to$ 后桥上墙 $\to$ 后桥下墙”重排事件顺序，避免墙顶几何死锁。
+    \item \textbf{覆盖至 $1.20\text{ m}$ 的双模态垂直高台轨迹：}当高差 $h \le 0.75\text{ m}$ 时采用严格水平底盘模式（$\phi_{\text{ref}} \equiv 0^\circ$，倾角 $<1^\circ$）；当 $h \in (0.75, 1.25]\text{ m}$ 时自动平滑切入地形共形受控俯仰辅助模式：
+    \begin{equation}
+        \phi_{\text{str}}(h) = \arcsin\!\left(\operatorname{clip}\!\left(\frac{h - h_0}{L},\, 0,\, 0.24\right)\right),
+        \label{eq:dual_pitch}
+    \end{equation}
+    其中上高台取 $h_0=0.65\text{ m}$（$\phi_{\text{ref}} = -\phi_{\text{str}}$，车头微抬）、下陡坎取 $h_0=0.62\text{ m}$（$\phi_{\text{ref}} = +\phi_{\text{str}}$，车头微俯，$h=1.20\text{ m}$ 时达 $\pm 6.7^\circ$），俯仰速率平滑限幅于 $\le 3.2^\circ/\text{s}$，同步抬升跨沿底盘中段高度 $z_{\text{mid}}(h)$ 并延伸下陡坎前桥跨出步距（$x_{\text{cross},f} = x_{\text{edge}}+1.85\text{ m}$，$x_{b,f}=x_{\text{edge}}+2.15\text{ m}$），使四条轮腿均保持在充裕行程中段且底盘与台沿留足净空。
+\end{enumerate}
+
+全套接触事件解析规划耗时仅 $0.0087\text{ ms}$，叠加全部斗背锚点的阻尼高斯-牛顿逆运动学（IK）可达性预检，总一次性规划耗时仅 $1.666\text{ ms}$。
+
+\subsubsection{任意初始停靠位姿的闭环自主预对准（Phase $-1$）}
+当操作手在任意停车位姿 $(x_0, y_0, \psi_0, \mathbf{q}_{\text{arm},0})$（如贴墙 $0.25\text{ m}$、偏航 $\pm 10^\circ$、侧偏或机械臂伸展）一键启动轨迹规划时，系统自动先进入 Phase~$-1$ 预对准阶段：首先抬升动臂并收回伸缩臂使铲斗脱离地面障碍，将机械臂折叠至标准紧凑行驶姿态；随后若距障过近（$x_0 > x_{\text{stop},1} - 0.35\text{ m}$）或偏航/侧偏超限（$|\psi_0| > 3.5^\circ$ 或 $|y_0| > 0.15\text{ m}$），自动执行逆向阿克曼倒车对齐（$v = -0.24\text{ m/s}$），退回至安全起跑位姿后无缝转入主越障序列（见算法~1）。
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.96\columnwidth}@{}}
+\toprule
+\textbf{算法 1：}阶段 I 动作可行性掩码双模态规划与自主预对准 \\
+\midrule
+\textbf{输入：}机载 21 点 LiDAR 剖面 $\mathbf{z}_{\text{prof}}$，初始位姿 $(x_0, y_0, \psi_0, \mathbf{q}_{\text{arm},0})$ \\
+\textbf{输出：}可行模态 $m^*$、接触事件序列 $\mathcal{G}_{\text{ev}}$ 或安全拒止 \\
+\textbf{1:} 从 $\mathbf{z}_{\text{prof}}$ 提取前进方向几何参数 $(w, h, \Delta z_{\text{bank}}, x_{\text{feat}})$。 \\
+\textbf{2:} 依据轴距、轮腿行程与底盘净空计算可行性掩码 $\mathbf{m}\in\{0,1\}^6$。 \\
+\textbf{3:} \textbf{若}仅 $m_{\text{reject}}=1$ \textbf{则}触发安全驻车制动（$v_d \leftarrow 0$）并返回 \texttt{REJECT}。 \\
+\textbf{4:} 选取最优可行模态 $m^* \in \mathcal{M}$。 \\
+\textbf{5:} \textbf{若} $m^* = \texttt{direct\_step}$ \textbf{则}设 $z_{\text{clr}}\leftarrow h+0.11\text{ m}$、$\Delta x_{\text{beam}}\leftarrow 1.6\max(0,h-0.50)$，生成 2 事件直跨序列 $\mathcal{G}_{\text{ev}}$（$\phi_{\text{ref}}\equiv 0^\circ$）。 \\
+\textbf{6:} \textbf{否则若} $m^* = \texttt{climb\_over}$ \textbf{则}按 $w \lessgtr L$ 排布 4 事件爬上-走行-爬下序列 $\mathcal{G}_{\text{ev}}$。 \\
+\textbf{7:} \textbf{否则若} $m^* \in \{\texttt{step\_up}, \texttt{step\_down}\}$ \textbf{则} \\
+\textbf{8:} \quad \textbf{若} $h \le 0.75\text{ m}$ \textbf{则}采用水平底盘模式（$\phi_{\text{ref}}\equiv 0^\circ$）； \\
+\textbf{9:} \quad \textbf{否则}按式~(\ref{eq:dual_pitch}) 规划受控俯仰轨迹 $\phi_{\text{str}}(h)$ 与跨沿高度 $z_{\text{mid}}(h)$； \\
+\textbf{10:} \quad 生成 2 事件高台/陡坎序列 $\mathcal{G}_{\text{ev}}$。 \\
+\textbf{11:} 对全部斗背锚点执行 IK 可达性预检（总耗时 $1.67\text{ ms}$）。 \\
+\textbf{12:} \textbf{若}机械臂未折叠 \textbf{或} $x_0 > x_{\text{stop},1}-0.35$ \textbf{或} $|\psi_0|>3.5^\circ$ \textbf{或} $|y_0|>0.15$ \textbf{则} \\
+\textbf{13:} \quad 前置执行 Phase~$-1$（抬臂折臂 $\to$ 逆向阿克曼倒车对齐）。 \\
+\textbf{14:} \textbf{返回} $(m^*, \mathcal{G}_{\text{ev}})$。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{阶段 II：多速率有界残差学习与在线 DAgger 蒸馏}
+
+\subsubsection{5 Hz 特权任务空间残差 PPO 教师}
+在每次单桥跨越的四个多接触核心相位——Phase~2（斗背下压预载）、Phase~3（抬升桥卸荷离地）、Phase~4（三点支撑跨障走行）与 Phase~5（远端软着陆）——5 Hz 特权教师策略 $\pi_T(\Delta\mathbf{a}_t \mid \mathbf{o}_t^{\text{priv}})$ 在任务空间输出有界修正残差。特权观测 $\mathbf{o}_t^{\text{priv}} \in \mathbb{R}^{45}$、纯机载学生单帧观测 $\mathbf{o}_t^{\text{onb}} \in \mathbb{R}^{38}$ 及 6 维残差动作空间详见表~\ref{tab:obs_act}。
+
+\begin{table}[t]
+\centering
+\caption{特权教师观测、纯机载学生传感观测与有界任务空间残差动作定义}
+\label{tab:obs_act}
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcl}
+\toprule
+\textbf{接口模块} & \textbf{组成变量} & \textbf{维度} & \textbf{物理含义 / 传感噪声模型} \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{特权教师\\$\mathbf{o}_t^{\text{priv}}$\\(45 维)}}
+ & 局部高程剖面 $\mathbf{z}_{\text{prof}}$ & 21 & 车体周围 $[-4, +6]\text{ m}$ 真实地形高程 \\
+ & 任务与相位独热码 & 8 & 4 类极端地形 + 4 个活跃多接触相位 \\
+ & 机身与跨障状态 & 9 & 桥标识、$\phi, \theta, \dot{\phi}, \dot{x}, \dot{z}, e_{\text{clr}}, \Delta x_{\text{rem}}, \Delta z_b$ \\
+ & 斗背接触真值 & 4 & $f_{z,\text{back}}, f_{x,\text{back}}, e_{\text{align}}$、力臂长度 \\
+ & 四轮接触力真值 & 3 & $f_{z,\text{sup},L}, f_{z,\text{sup},R}, \bar{f}_{z,\text{lift}}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{纯机载学生\\$\mathbf{o}_t^{\text{onb}}$\\(38 维$\times 4$)}}
+ & 含噪机载 IMU & 4 & $\phi, \theta$（$\sigma\!=\!0.004\text{ rad}$ + 零偏）、$\dot{x}, \dot{z}$（$\sigma\!=\!0.01$） \\
+ & 液压缸压力代理 $\mathbf{p}_{\text{cyl}}$ & 6 & 动臂、斗杆、伸缩、铲斗及前后 HFE（$3\%$ 噪声） \\
+ & 关节编码器与状态 & 7 & 前后轮腿 HFE 转角、桥标识、4 维相位 \\
+ & 含噪机载 LiDAR & 21 & 21 点局部高程剖面（$\sigma_{\text{LiDAR}} = 2.5\text{ cm}$） \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{任务空间\\残差动作\\$\Delta\mathbf{a}_t$ (6 维)}}
+ & 轨迹高度修正 & 2 & $\Delta z_{\text{clr}} \in \pm 0.08\text{ m}$、$\Delta z_b \in \pm 0.08\text{ m}$ \\
+ & 接触力旋量修正 & 2 & $\Delta F_z \in \pm 14\text{ kN}$、$\Delta F_x \in \pm 12\text{ kN}$ \\
+ & 跨障时序修正 & 2 & $\Delta v_x \in \pm 0.09\text{ m/s}$、$\Delta \dot{z}_{\text{land}} \in \pm 0.05\text{ m/s}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+教师网络采用双隐层 $128\times 128$ Tanh MLP，输出层采用零初始化，使训练起点严格等价于稳定解析轨迹底座。有界输出 $\mathbf{u}_t\in[-1,1]^6$ 按缩放因子 $\alpha>0$（默认 $\alpha=1.0$）映射至 6 维任务空间残差：
+\begin{equation}
+    \Delta\mathbf{a}_t = \alpha \begin{bmatrix}
+        0.08\,u_1 \\ 0.08\,u_2 \\ 14.0\,u_3\text{ kN} \\ 0.09\,u_4\text{ m/s} \\ 12.0\,u_5\text{ kN} \\ 0.05\,u_6\text{ m/s}
+    \end{bmatrix}
+    = \begin{bmatrix}
+        \Delta z_{\text{clr}} \\ \Delta z_b \\ \Delta F_z \\ \Delta v_x \\ \Delta F_x \\ \Delta \dot{z}_{\text{land}}
+    \end{bmatrix}.
+    \label{eq:residual_action}
+\end{equation}
+教师策略采用剪切代理目标 PPO~\cite{schulman2017ppo} 与广义优势估计（GAE）在覆盖中等尺寸、全尺寸（含 $1.20\text{ m}$ 超高台）及野外不确定性域随机化的三阶段课程中训练，奖励函数协同优化前行进度、机身平稳性、垂向舒适性、机械能耗、斗背约束合规性及零非预期轮腿空载：
+\begin{align}
+    r_t &= w_x \Delta x_t - w_\phi \phi_{\max,t} - w_a [a_{z,\max,t} - 0.8]_+ - w_W W_t \nonumber \\
+        &\quad - w_{\text{clr}} e_{\text{clr},t} - w_{\text{tip}}\,\mathbb{I}[f_{z,\text{edge}} > 100\text{ N}] \nonumber \\
+        &\quad - w_{\text{uw}}\,\mathbb{I}\!\left[\min_{j \in \mathcal{S}_{\text{sup}}} f_{z,j} < 3.0\text{ kN}\right] + r_{\text{term}}.
+    \label{eq:reward}
+\end{align}
+
+\subsubsection{在线 DAgger 非对称师生蒸馏}
+实车缺乏地面反力真值传感器，因此通过多轮在线 DAgger~\cite{ross2011dagger} 将特权教师 $\pi_T$ 蒸馏为仅使用 $H=4$ 帧机载传感历史（$\mathbf{o}_{t-3:t}^{\text{onb}} \in \mathbb{R}^{152}$，覆盖 $0.8\text{ s}$ 时序动态）的紧凑型纯机载学生网络 $\pi_{S,\psi}$（$152\to 128\to 128\to 6$，单核 CPU 推理耗时 $0.019\text{ ms}$）：
+\begin{equation}
+    \min_{\psi}\ \mathbb{E}_{\tau \sim \pi_{\text{mix}}(\beta_r)}\!\left[\big\|\pi_{S,\psi}(\mathbf{o}_{t-3:t}^{\text{onb}}) - \pi_T(\mathbf{o}_t^{\text{priv}})\big\|_2^2\right],
+    \label{eq:dagger}
+\end{equation}
+随着混合系数 $\beta_r$ 由 $1.0$ 线性衰减至 $0.0$，学生策略在自身状态分布下反复接收教师纠偏，从而在部署期脱离地面接触力真值，仅凭 4 帧液压缸压力与 IMU/LiDAR 历史隐式推断负载偏心、软土沉陷与滑移状态（见算法~2，超参数见表~\ref{tab:hyperparams}）。
+
+\begin{table}[t]
+\centering
+\caption{三阶段课程学习、PPO 教师训练与在线 DAgger 蒸馏核心超参数}
+\label{tab:hyperparams}
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llc}
+\toprule
+\textbf{训练模块} & \textbf{超参数} & \textbf{取值} \\
+\midrule
+\multirow{6}{*}{PPO 教师 $\pi_T$}
+ & 策略 / 价值网络结构 & $128 \times 128$ Tanh MLP \\
+ & 折扣因子 / GAE $(\gamma, \lambda)$ & $0.99 \,/\, 0.95$ \\
+ & 策略剪切系数 $\epsilon$ & $0.18$ \\
+ & Actor / Critic 学习率 & $3\times 10^{-4} \,/\, 1\times 10^{-3}$ \\
+ & 批量大小 / 小批量 & $64$ 回合 / $512$ 步 \\
+ & 三阶段课程（I / II / III） & 中等 / 全尺寸 1.20 m / 野外扰动 \\
+\midrule
+\multirow{4}{*}{DAgger 学生 $\pi_S$}
+ & 学生网络结构 & $152 \to 128 \to 128 \to 6$ Tanh \\
+ & 机载时序历史窗 $H$ & $4$ 帧（5 Hz 下 $0.8\text{ s}$） \\
+ & 在线 DAgger 轮数 / $\beta_r$ & $6\text{--}8$ 轮，$1.0 \to 0.0$ \\
+ & 优化器 / 权重衰减 & Adam（$1.5\times 10^{-3}$），$10^{-5}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.96\columnwidth}@{}}
+\toprule
+\textbf{算法 2：}阶段 II 多速率有界残差 PPO 训练与在线 DAgger 蒸馏 \\
+\midrule
+\textbf{输入：}阶段 I 规划器 $\mathcal{G}_{\text{ev}}$、阶段 III 200 Hz 力控流形、课程采样器 $\mathcal{D}$ \\
+\textbf{输出：}可直接实机部署的纯机载学生策略 $\pi_{S,\psi}$（零接触力真值） \\
+\textbf{1:} 初始化特权教师 $\pi_{T,\theta}$（$45\text{D}\to 128\to 128\to 6\text{D}$），输出层零初始化。 \\
+\textbf{2:} \textbf{for} 课程迭代轮次 $e = 1, \dots, E_{\text{PPO}}$ \textbf{do} \\
+\textbf{3:} \quad 并行采集 $B=64$ 条全任务轨迹（覆盖 $1.20\text{ m}$ 高台与野外扰动）。 \\
+\textbf{4:} \quad 按式~(\ref{eq:reward}) 计算多目标稳定与防空载奖励 $r_t$ 及优势估计 $\hat{A}_t$。 \\
+\textbf{5:} \quad 采用剪切代理 PPO 目标更新 $\pi_{T,\theta}$ 与 $V_\phi$，保存验证集最优教师 $\pi_T^*$。 \\
+\textbf{6:} \textbf{end for} \\
+\textbf{7:} 初始化聚合数据集 $\mathcal{B}\leftarrow\emptyset$ 与纯机载学生网络 $\pi_{S,\psi}$（$4\times 38\text{D}\to 128\to 128\to 6\text{D}$）。 \\
+\textbf{8:} \textbf{for} 在线 DAgger 轮次 $r = 1, \dots, R$ \textbf{do} \\
+\textbf{9:} \quad 设置教师混合比例 $\beta_r \leftarrow \max(0,\, 1-(r-1)/(R-1))$。 \\
+\textbf{10:} \quad 按混合策略 $\pi_{\text{mix}}=\beta_r\pi_T^*+(1-\beta_r)\pi_{S,\psi}$ 采集 $M=48$ 条扰动轨迹。 \\
+\textbf{11:} \quad 聚合 $(\mathbf{o}_{t-3:t}^{\text{onb}},\, \pi_T^*(\mathbf{o}_t^{\text{priv}}))$ 至 $\mathcal{B}$（学生端切断接触力真值）。 \\
+\textbf{12:} \quad 按式~(\ref{eq:dagger}) 最小化监督回归损失更新 $\psi$。 \\
+\textbf{13:} \textbf{end for} \\
+\textbf{14:} \textbf{返回} 纯机载学生策略 $\pi_{S,\psi}$。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{阶段 III：200 Hz 全身接触力跟踪流形}
+
+\subsubsection{自由空间法向对齐逆运动学}
+机械臂空载摆动与对准阶段（Phase~1 与 Phase~6）在 3 自由度平面运动链（动臂、斗杆、铲斗，必要时协同伸缩臂）上求解法向对齐阻尼高斯-牛顿逆运动学：
+\begin{equation}
+    \Delta\mathbf{q}_{\text{arm}} = \mathbf{J}_{\text{IK}}^\top \big(\mathbf{J}_{\text{IK}} \mathbf{J}_{\text{IK}}^\top + \lambda_{\text{damp}}^2 \mathbf{I}_3\big)^{-1} \begin{bmatrix} x_b^* - x_b \\ z_b^* - z_b \\ \theta_b^* - \theta_b \end{bmatrix},
+    \label{eq:ik}
+\end{equation}
+在覆盖至 $1.20\text{ m}$ 高台的全工作空间中以 $<0.05\text{ ms}$ 收敛（位置精度 $0.02\text{ cm}$，法向贴平误差 $0.27^\circ$），并经满足真实 M545 流量边界的二阶加减速滤波平滑输出。
+
+\subsubsection{4 关节接触雅可比力分配}
+斗背平面贴地建压（$f_{z,\text{back}} > 12\text{ kN}$）后，200 Hz 内环无缝切换为 4 关节平面接触雅可比重力补偿力-姿态分配：
+\begin{align}
+    \boldsymbol{\tau}_4 &= \mathbf{g}_4(\mathbf{q}) + \mathbf{J}_{xz}^\top \begin{bmatrix} F_{x,d} \\ F_{z,d} \end{bmatrix} + \mathbf{J}_\theta^\top \tau_{\theta,d} \nonumber \\
+                        &\quad + k_{\text{tele}}(q_{\text{tele},d} - q_{\text{tele}})\mathbf{e}_3,
+    \label{eq:jac_force}
+\end{align}
+其中 $\mathbf{g}_4(\mathbf{q})$ 精确抵消臂系重力力矩，$\mathbf{J}_{xz}$ 与 $\mathbf{J}_\theta$ 为斗背中心平动与转动雅可比矩阵，$\tau_{\theta,d}$ 保持法向贴平。融合式~(\ref{eq:fgrav}) 平衡前馈、机身俯仰与高度反馈及 5 Hz 残差 $\Delta F_z$，期望斗背垂向支撑力为：
+\begin{align}
+    F_{z,d} &= \operatorname{clip}\!\Big(f_{z,\text{back}}^{\text{eq}} + I_\phi + k_\phi s_a (\phi - \phi_{\text{ref}}) \nonumber \\
+            &\quad + d_\phi s_a \dot{\phi} + k_z (z_d + \Delta z_b - z_b) - d_z \dot{z}_b \nonumber \\
+            &\quad + \Delta F_z,\; F_{\min},\, F_{\max}\Big),
+    \label{eq:fz_des}
+\end{align}
+其中 $s_a\in\{+1,-1\}$ 对应前/后桥抬升符号，$I_\phi$ 为抗饱和俯仰积分项。
+
+\subsubsection{轮-臂滑移同步与共形俯仰轮腿调平}
+在 Phase~4 跨障走行期，期望斗背水平推拉力 $F_{x,d}$ 与残差调制车速 $v_d = \operatorname{clip}(v_{\text{base}} + \Delta v_x,\, 0.08,\, 0.26)\text{ m/s}$ 严格同步：
+\begin{align}
+    F_{x,d} &= \operatorname{clip}\!\big(k_v(v_d - \dot{x}) + k_p(x_{\text{ref}}(t) - x) \nonumber \\
+            &\qquad\quad + \Delta F_x,\; -28,\, 28\big)\text{ kN},
+    \label{eq:fx_sync}
+\end{align}
+同时驱动着地桥车轮匹配角速度 $\omega_d = v_d / r_w$，大幅抑制轮胎打滑与纵拖阻力。着地轮腿 \texttt{HFE} 同步执行共形俯仰与主动抗侧倾调平：
+\begin{equation}
+    z_{\text{hip},i}^{\text{ref}} = (z_d + \Delta z_b) - x_{f,i}\sin\phi_{\text{ref}} + \delta_{\text{roll},i},
+    \label{eq:leg_level}
+\end{equation}
+确保所有着地车轮均匀分担机身载荷，从机理上消除不合理的轮腿空载并降低左右载荷不均衡度。
+
+% ============================================================================
+\section{评价指标体系与实验设置}
+\label{sec:setup}
+
+\subsection{十维定量评价指标}
+全部仿真测试均在 200 Hz 物理步长下对十项物理、控制与算力指标进行全过程审计：
+\begin{enumerate}
+    \item \textbf{任务成功率（SR，\%）：}车辆安全驶过目标点且全程满足零障碍碰撞、零底盘触地、峰值倾角 $< 12^\circ$ 及斗背平面接触合规（$f_{z,\text{edge}}, f_{z,\text{wrist}} < 500\text{ N}$）。
+    \item \textbf{非预期轮腿空载率（UWUR，\%）：}严格对应式~(\ref{eq:no_unload_4w}) 与式~(\ref{eq:no_unload_3p})，统计四轮行驶期有效着地轮数 $< 4$（$F_{\text{th}} = 2.0\text{ kN}$）以及三点支撑期支撑桥任意车轮载荷 $< 2.0\text{ kN}$ 的步数占比：
+    \begin{equation}
+        \text{UWUR} = \frac{N_{4\text{W}}^{\text{ul}} + N_{3\text{P}}^{\text{ul}}}{N_{4\text{W}} + N_{3\text{P}}} \times 100\%,
+        \label{eq:uwur}
+    \end{equation}
+    其中 $N_{4\text{W}}^{\text{ul}}$ 为四轮期 $n_{\text{load}} < 4$ 的步数，$N_{3\text{P}}^{\text{ul}}$ 为三点支撑期 $\min_{j\in\mathcal{S}_{\text{sup}}} f_{z,j} < 2\text{ kN}$ 的步数。
+    \item \textbf{支撑桥左右载荷不均衡度（LBI，\%）：}着地支撑桥左右轮载荷不对称度均值 $|f_{z,L}-f_{z,R}|/(f_{z,L}+f_{z,R})\times 100\%$，直接量化横向承载合理性。
+    \item \textbf{机身姿态稳定性：}峰值倾角 $\phi_{\max}$（$^\circ$）与倾角均方根 $\phi_{\text{RMS}}$（$^\circ$）。
+    \item \textbf{垂向平顺性：}峰值垂向加速度 $|a_z|_{\max}$（$\text{m/s}^2$）。
+    \item \textbf{轮-臂滑移误差（$\text{slip}_{\text{RMS}}$）：}跨障期轮胎指令线速度与机身实测速度的均方根偏差（$\text{m/s}$）。
+    \item \textbf{作业效率：}总机械能耗 $W = \int \sum_i [\tau_i \dot{q}_i]_+\,dt$（$\text{kJ}$）与通行耗时 $T$（$\text{s}$）。
+    \item \textbf{软土承载比压（kPa）与沉陷深度（cm）：}可变形软土上的斗背峰值接地比压与沉陷量。
+    \item \textbf{全机执行器利用率（\%）：}21 路液压轴峰值出力占 M545 额定限值的百分比。
+    \item \textbf{计算延迟（ms）：}单核 CPU 下的一次性轨迹规划耗时与单步在线推理耗时。
+\end{enumerate}
+
+\subsection{四套未见评测基准（累计 420 项独立测试）}
+所有对比算法均在同一仿真环境中评测，且全部测试种子与训练/验证集严格隔离：
+\begin{itemize}
+    \item \textbf{测试集 A --- 常规极端地形（128 场景）：}每类地形 32 组未见参数，涵盖深沟（$w\in[0.35,1.15]\text{ m}$）、混凝土矮墙与倒木（$w\in[0.25,2.80]\text{ m}, h\in[0.22,0.65]\text{ m}$）以及垂直上高台与下陡坎（$h\in[0.30,1.20]\text{ m}$）。
+    \item \textbf{测试集 B --- 超高垂直陡坎（20 场景）：}10 组上高台与 10 组下陡坎，高度均匀覆盖 $h \in [0.80, 1.20]\text{ m}$。
+    \item \textbf{测试集 C --- 严苛野外不确定性压力测试集（48 场景）：}面向真实工程现场的模型失配设计四类扰动子集（每类 12 组未见场景），所有控制算法均仅获知标称 CAD 质量与标称运动学质心（对未知扰动盲视）：
+    \begin{enumerate}
+        \item \textit{未知负载与质心偏移：}质量缩放 $0.78 / 1.26 / 1.34\times$，质心纵向偏移 $-0.55 / +0.55 / +0.65\text{ m}$，IMU 零偏 $\pm 2.8^\circ$，摩擦系数 $\mu\in[0.42,0.65]$。
+        \item \textit{可变形软土与感知偏差：}软土刚度 $\texttt{solref}\in[0.070,0.095]$，LiDAR 障碍高度系统偏差 $-0.06\text{ 至 }-0.04\text{ m}$，测距噪声 $3.5\text{ cm}$，IMU 零偏 $\pm 3.2^\circ$，控制延迟 $100\text{ ms}$。
+        \item \textit{湿滑泥地、液压衰减与横向侧坡：}低附着 $\mu\in[0.24,0.36]$，液压出力衰减至 $0.74\text{--}0.84\times$，控制延迟 $100\text{--}150\text{ ms}$，横向横坡 $\pm 4.2^\circ\text{--}5.0^\circ$。
+        \item \textit{综合严苛野外扰动：}同时叠加质量/质心偏移（$1.22\text{--}1.30\times, \pm 0.50\text{ m}$）、软湿泥地（$\mu\in[0.26,0.40]$）、液压衰减与延迟、IMU 零偏 $\pm 3.0^\circ$、LiDAR 高度偏差 $-0.055\text{ m}$ 及横向横坡 $\pm 4.0^\circ$。
+    \end{enumerate}
+    \item \textbf{测试集 D --- 跨求解器与软土零样本验证（224 场景）：}7 组未见物理求解与地面配置（每组 32 场景），含 ImplicitFast 200 Hz、Euler 500 Hz、RK4 500 Hz、Condim=4、Condim=6、刚性岩石与可变形软土。
+\end{itemize}
+
+\subsection{17 组对比算法与消融设置}
+为清晰区分轨迹规划架构本身的增益与残差学习/蒸馏模块的增益，本文构建两层结构化对照体系：
+\begin{itemize}
+    \item \textbf{端到端规划范式横向对比（表~\ref{tab:paradigms}）：}(1)~\textbf{FB-HRL（本文）}及 5 种子集合；(2)~\textbf{DAgger 纯机载学生（本文）}；(3)~\textbf{WBC-Force（经典标称全身力控）}；(4)~\textbf{Online CEM-MPC（在线滚动采样优化）}；(5)~\textbf{固定水平经典规划器}（无 $0.75\text{--}1.20\text{ m}$ 双模态俯仰规划）；(6)~\textbf{单模式经典规划器}（无宽墙 2/4 事件切换与高度自适应抬轮）；(7)~\textbf{IROS'25 HRL+IAM}~\cite{babu2025iros}（Masked-PPO 与离散规则版）；(8)~\textbf{纯轮式滚动}；(9)~\textbf{纯运动学 IK}；(10)~\textbf{端到端平铺 PPO}。
+    \item \textbf{同底座残差算法、蒸馏与消融深剖（表~\ref{tab:stress_ablation}）：}(11)~\textbf{Residual SAC} 与 (12)~\textbf{Residual TD3}（在完全相同野外不确定性分布下训练的离策略基线）；(13)~\textbf{Offline BC 学生}（无在线 DAgger）；(14)~\textbf{无高程剖面}（标量观测消融）；(15)~\textbf{无轮-臂滑移同步}；(16)~\textbf{无斗背平面约束}（斗尖触地消融）。
+\end{itemize}
+
+% ============================================================================
+\section{横向对比、野外压力测试与消融分析}
+\label{sec:results}
+
+\subsection{课程训练收敛性与在策略/离策略稳定性对比}
+图~\ref{fig:learning} 给出了 5 颗独立种子下 FB-HRL（PPO）与离策略 Residual SAC、Residual TD3、IROS'25 HRL+IAM 及端到端平铺 PPO 的训练曲线。端到端 PPO 在 21 自由度高维多接触空间中始终无法探索出有效的压斗抬桥序列（$0\%$）；IROS'25 HRL+IAM 因离散速度原语缺乏多吨接触力闭环而停滞于 $12.5\%$。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_learning_curves.pdf}
+    \caption{三阶段课程学习动态对比。在策略剪切型 FB-HRL（PPO）在全部 5 颗独立种子上稳定单调收敛且种子间方差极小；离策略 Residual SAC 与 Residual TD3 在第 3 阶段域随机化中均发生显著回放漂移与验证下滑（$84.4\%\to 59.4\%$ 与 $78.1\%\to 68.8\%$）；IROS'25 HRL+IAM 停滞于 $12.5\%$，端到端平铺 PPO 始终为 $0\%$。}
+    \label{fig:learning}
+\end{figure*}
+
+进一步地，即便在相同野外不确定性分布下重新训练 Residual SAC 与 Residual TD3，离策略 Q 值高估仍引发严重的跨工况失衡：Residual SAC 在干净验证集上剧烈震荡（$41.7\%\to 91.7\%$），且在 $1.20\text{ m}$ 超高台上跌至 $50.0\%$、压力倾角飙升至 $4.67^\circ$；Residual TD3 更退化至常规 $56.3\%$ 与超高台 $50.0\%$。相比之下，FB-HRL 依托信任域在策略剪切更新，在全部 5 颗种子上均保持 $100.0\pm 0.0\%$ 常规可靠性。
+
+\subsection{196 项未见场景下的跨范式横向对比}
+表~\ref{tab:paradigms} 与图~\ref{fig:bench} 汇总了全部规划范式在测试集 A（128 常规）、B（20 超高台）与 C（48 严苛野外压力集）上的综合表现。
+
+\begin{table*}[t]
+\centering
+\caption{196 项未见极端地形场景下跨范式算法综合对比（128 常规地形 + 20 组 0.80--1.20 m 超高台 + 48 组严苛野外不确定性压力集）}
+\label{tab:paradigms}
+\setlength{\tabcolsep}{2.9pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccccc}
+\toprule
+\textbf{对比算法（所属范式）} & \textbf{常规 128} & \textbf{超高台 20} & \textbf{野外压力 48} & \textbf{总计 (196)} & \textbf{常规倾角} & \textbf{常规$|a_z|$} & \textbf{常规能耗} & \textbf{空载UWUR} & \textbf{压力LBI} & \textbf{推理延迟} & \textbf{纯机载?} \\
+ & \textbf{成功率} & \textbf{成功率} & \textbf{成功率} & \textbf{总通过率} & \textbf{($^\circ$, $\downarrow$)} & \textbf{(m/s$^2$, $\downarrow$)} & \textbf{(kJ, $\downarrow$)} & \textbf{(\%, $\downarrow$)} & \textbf{(\%, $\downarrow$)} & \textbf{(ms, $\downarrow$)} & \\
+\midrule
+\textbf{FB-HRL（本文，$\alpha=1.0$）} & \textbf{100.0\%} & \textbf{100.0\% (20/20)} & \textbf{81.25\% (39/48)} & \textbf{95.4\% (187/196)} & \textbf{1.963}$^\star$ & \textbf{1.474} & \textbf{433.2} & \textbf{0.000} & \textbf{8.50} & \textbf{0.030} & 训练 \\
+\textbf{FB-HRL（本文，$\alpha=1.5$）} & \textbf{100.0\%} & \textbf{100.0\% (20/20)} & \textbf{83.33\% (40/48)} & \textbf{95.9\% (188/196)} & 1.968$^\star$ & 1.501 & 436.1 & \textbf{0.000} & \textbf{8.48} & \textbf{0.030} & 训练 \\
+\textbf{FB-HRL（本文，5 种子均值）} & \textbf{100.0$\pm$0.0\%} & \textbf{100.0\%} & 78.33$\pm$1.87\% & 94.7\% & \textbf{1.958}$^\star$ & 1.553 & 435.9 & \textbf{0.000} & 8.55 & \textbf{0.029} & 训练 \\
+\textbf{DAgger 学生（本文，纯机载）} & \textbf{100.0\%} & \textbf{100.0\% (20/20)} & \textbf{81.25\% (39/48)} & \textbf{95.4\% (187/196)} & \textbf{1.963}$^\star$ & 1.522 & 434.4 & \textbf{0.000} & \textbf{8.52} & \textbf{0.019} & \textbf{是} \\
+\midrule
+WBC-Force（经典标称力控） & 100.0\% & 100.0\% (20/20) & 68.75\% (33/48) & 92.3\% (181/196) & 1.987 & 1.567 & 436.9 & 0.000 & 8.83 & 0.009 & 需力控 \\
+Online CEM-MPC（滚动优化） & 98.4\% & -- & 77.08\% (37/48) & 92.6\%$^\dagger$ & 2.030 & 1.778 & 520.5 & 0.000 & 8.64 & 3.452 & 仿真在环 \\
+Residual SAC（离策略 RL） & 82.0\% & 50.0\% (10/20) & 85.42\% (41/48)$^\ddagger$ & 79.6\% (156/196) & 3.038 & 2.065 & 526.9 & 0.000 & 9.77 & 0.029 & 训练 \\
+单模式经典规划器 & 82.0\% & 100.0\% (20/20) & 64.58\% (31/48) & 79.6\% (156/196) & 2.207 & 1.452 & 408.6 & 0.000 & 8.71 & 0.009 & 需力控 \\
+固定水平经典规划器 & 82.0\% & 25.0\% (5/20) & 64.58\% (31/48) & 71.9\% (141/196) & 1.021 & 1.496 & 425.9 & 0.000 & 8.78 & 0.009 & 需力控 \\
+Residual TD3（离策略 RL） & 56.3\% & 50.0\% (10/20) & 60.42\% (29/48) & 56.6\% (111/196) & 2.628 & 1.649 & 480.3 & 0.000 & 9.46 & 0.029 & 训练 \\
+\midrule
+IROS'25 HRL+IAM（Masked-PPO）~\cite{babu2025iros} & 12.5\% & 0.0\% (0/20) & 0.00\% (0/48) & 8.2\% (16/196) & 2.817 & 4.290 & 810.5 & -- & -- & 0.031 & 是 \\
+IROS'25 HRL+IAM（离散规则）~\cite{babu2025iros} & 11.7\% & 0.0\% (0/20) & 0.00\% (0/48) & 7.7\% (15/196) & 2.717 & 3.270 & 798.7 & -- & -- & 0.010 & 是 \\
+纯轮式滚动（经典基线） & 7.8\% & 0.0\% (0/20) & 2.08\% (1/48) & 5.6\% (11/196) & 2.391 & 3.644 & 19.2 & 0.216 & 15.74 & 0.005 & 是 \\
+纯运动学 IK（无力控） & 0.0\% & 0.0\% (0/20) & 0.00\% (0/48) & 0.0\% (0/196) & 7.379 & 0.987 & 39.2 & 0.000 & 4.28 & 0.008 & 是 \\
+端到端平铺 PPO & 0.0\% & 0.0\% (0/20) & 0.00\% (0/48) & 0.0\% (0/196) & 1.898 & 9.037 & 100.2 & -- & -- & 0.025 & 是 \\
+\bottomrule
+\multicolumn{12}{l}{\footnotesize $^\star$在全部 $h \le 0.75\text{ m}$ 水平模式任务中，FB-HRL 保持 $0.985^\circ$ 亚度级峰值倾角（RMS $0.399^\circ$）；$1.963^\circ$ 为含 $0.80\text{--}1.20\text{ m}$ 俯仰规划高台的总均值。} \\
+\multicolumn{12}{l}{\footnotesize $^\dagger$Online CEM-MPC 总通过率按其评测的 176 项场景统计；需实时仿真器在环，推理较本文教师/学生慢 $115\text{--}185\times$。} \\
+\multicolumn{12}{l}{\footnotesize $^\ddagger$Residual SAC 激进过拟合压力扰动（压力倾角飙升至 $4.674^\circ$、能耗 $580.5\text{ kJ}$），导致常规集崩塌至 $82.0\%$、超高台跌至 $50.0\%$。}
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_benchmark_ablations.pdf}
+    \caption{196 项未见场景上的跨范式性能对比与接触合理性分析。(a)~常规 128、超高台 20（$0.80\text{--}1.20\text{ m}$）与严苛野外压力 48 三套基准的阶梯成功率对比，清晰拉开与固定水平、单模式、离策略 RL 及离散 HRL 的代差。(b)~48 项野外不确定性压力集按扰动类型拆解，突出 FB-HRL 在软土+感知偏差（$+33.3\%$）与综合严苛扰动（$+16.7\%$）上对经典 WBC-Force 的显著优势。(c)~在线推理延迟（对数轴）与野外抗扰成功率 Pareto 前沿：FB-HRL（$0.030\text{ ms}$）与纯机载学生（$0.019\text{ ms}$）稳居左上角实时高鲁棒 Pareto 最优区。(d)~支撑桥左右载荷不均衡度（LBI）与非预期轮腿空载率（UWUR）对比。}
+    \label{fig:bench}
+\end{figure*}
+
+表~\ref{tab:paradigms} 与图~\ref{fig:bench} 揭示了四点清晰结论：
+\begin{enumerate}
+    \item \textbf{阶段 I 双模态与宽度自适应规划的不可替代性：}撤除双模态俯仰规划（\textit{固定水平经典规划器}）后，超高台成功率从 $100.0\%$（$20/20$）骤降至 $25.0\%$（$5/20$），仅能勉强通过 $0.80\text{--}0.85\text{ m}$ 浅台；撤除宽墙 2/4 事件切换与自适应抬轮（\textit{单模式经典规划器}）则使常规集跌至 $82.0\%$（$105/128$），两者在严苛野外压力集上均降至 $64.6\%$。
+    \item \textbf{严苛野外不确定性下的显著闭环优势：}尽管经典 \textit{WBC-Force} 复用同一规划底座可在标称集达成 $100.0\%$，但面对测试集 C 的真实模型失配时成功率骤降至 $68.75\%$（$33/48$）；而 \textbf{FB-HRL} 保持 $81.25\%$（$39/48$，$\alpha=1.5$ 时达 $83.33\%$），取得 $+12.5\%\text{--}+14.6\%$ 的净成功率领先，同时在标称集与压力集上均取得更低倾角（配对 Wilcoxon $p=0.0015$）、更低倾角 RMS（$p=9.6\times 10^{-4}$）、更低垂向加速度（$1.474$ vs.\ $1.567\text{ m/s}^2$）与更低超高台能耗（$475.2$ vs.\ $482.4\text{ kJ}$）。
+    \item \textbf{相对在线 MPC 与离策略 RL 的 Pareto 优势：}\textit{Online CEM-MPC} 虽在压力集上达到 $77.08\%$，但仍落后 FB-HRL $4.2\%\text{--}6.3\%$，且多耗能 $+87\text{--}91\text{ kJ}$、压力倾角高出 $+0.46^\circ$（$3.541^\circ$），单步耗时 $3.45\text{ ms}$ 较本文慢 $115\text{--}185\times$（图~\ref{fig:bench}(c)）。离策略 \textit{Residual SAC} 与 \textit{Residual TD3} 无法兼顾多工况均衡，196 项总通过率仅为 $79.6\%$ 与 $56.6\%$。
+    \item \textbf{零非预期轮腿空载与均衡横向承载：}FB-HRL 与纯机载学生在全部 196 项任务上均实现 $\text{UWUR} = 0.000\%$，支撑桥左右载荷不均衡度低至常规 $5.76\%$、$\pm 5^\circ$ 横坡压力集 $8.50\%$；反观无斗背约束消融使压力集 LBI 恶化至 $12.47\%$，纯轮式基线则同时出现明显轮腿空载（$\text{UWUR}=0.216\%$）与 $15.74\%$ 横向失衡（图~\ref{fig:bench}(d)）。
+\end{enumerate}
+
+\subsection{严苛野外扰动分项拆解与组件消融分析}
+表~\ref{tab:stress_ablation} 进一步按四类扰动子集拆解测试集 C 结果，并给出同底座消融与在线/离线蒸馏对比。
+
+\begin{table*}[t]
+\centering
+\caption{严苛野外不确定性压力集（48 场景，每类 12 场景）分项拆解、蒸馏对照与组件消融实验}
+\label{tab:stress_ablation}
+\setlength{\tabcolsep}{3.3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{方法 / 消融变体} & \textbf{负载/偏心} & \textbf{软土+感知} & \textbf{泥地+横坡} & \textbf{综合严苛} & \textbf{压力总成功率} & \textbf{压力倾角} & \textbf{压力RMS} & \textbf{压力能耗} & \textbf{压力LBI} & \textbf{UWUR} \\
+ & \textbf{(12)} & \textbf{(12)} & \textbf{(12)} & \textbf{(12)} & \textbf{(\%)} & \textbf{($^\circ$, $\downarrow$)} & \textbf{($^\circ$, $\downarrow$)} & \textbf{(kJ, $\downarrow$)} & \textbf{(\%, $\downarrow$)} & \textbf{(\%)} \\
+\midrule
+\textbf{FB-HRL（本文，$\alpha=1.0$）} & 58.3\% (7/12) & \textbf{91.7\% (11/12)} & \textbf{100.0\% (12/12)} & \textbf{75.0\% (9/12)} & \textbf{81.25\% (39/48)} & \textbf{3.078} & \textbf{1.612} & 455.8 & \textbf{8.50} & \textbf{0.000} \\
+\textbf{FB-HRL（本文，$\alpha=1.5$）} & 66.7\% (8/12) & \textbf{91.7\% (11/12)} & \textbf{100.0\% (12/12)} & \textbf{75.0\% (9/12)} & \textbf{83.33\% (40/48)} & 3.095 & 1.618 & 461.2 & \textbf{8.48} & \textbf{0.000} \\
+\textbf{DAgger 纯机载学生（$H=4$）} & 58.3\% (7/12) & \textbf{91.7\% (11/12)} & \textbf{100.0\% (12/12)} & \textbf{75.0\% (9/12)} & \textbf{81.25\% (39/48)} & 3.129 & 1.621 & \textbf{451.4} & 8.52 & \textbf{0.000} \\
+Offline BC 学生（无 DAgger） & 58.3\% (7/12) & 83.3\% (10/12) & 100.0\% (12/12) & 75.0\% (9/12) & 79.17\% (38/48) & 3.126$^\star$ & 1.638$^\star$ & 452.1 & 8.59 & 0.000 \\
+\midrule
+WBC-Force（无残差基线） & 58.3\% (7/12) & 58.3\% (7/12) & 100.0\% (12/12) & 58.3\% (7/12) & 68.75\% (33/48) & 3.061 & 1.599 & 442.8 & 8.83 & 0.000 \\
+Online CEM-MPC & \textbf{75.0\% (9/12)} & 75.0\% (9/12) & 83.3\% (10/12) & 75.0\% (9/12) & 77.08\% (37/48) & 3.541 & 1.753 & 546.7 & 8.64 & 0.000 \\
+Residual SAC（离策略） & 75.0\% (9/12) & 91.7\% (11/12) & 91.7\% (11/12) & 83.3\% (10/12) & 85.42\% (41/48)$^\dagger$ & 4.674 & 1.732 & 580.5 & 9.77 & 0.000 \\
+Residual TD3（离策略） & 50.0\% (6/12) & 58.3\% (7/12) & 83.3\% (10/12) & 50.0\% (6/12) & 60.42\% (29/48) & 4.178 & 1.686 & 589.9 & 9.46 & 0.000 \\
+\midrule
+无高程剖面（标量观测消融） & 58.3\% (7/12) & 91.7\% (11/12) & 100.0\% (12/12) & 75.0\% (9/12) & 81.25\% (39/48) & 3.213 & 1.670 & 499.9 & 8.85 & 0.000 \\
+无轮-臂滑移同步（消融） & 50.0\% (6/12) & 75.0\% (9/12) & 91.7\% (11/12) & 66.7\% (8/12) & 70.83\% (34/48) & 3.090 & 1.790 & 490.4 & 6.78 & 0.000 \\
+无斗背平面约束（斗尖消融） & 58.3\% (7/12) & 50.0\% (6/12) & 75.0\% (9/12) & 25.0\% (3/12) & 52.08\% (25/48) & 2.875 & 1.575 & 365.7 & 12.47 & 0.000 \\
+\bottomrule
+\multicolumn{11}{l}{\footnotesize $^\star$在全部 48 项配对压力测试中，在线 DAgger 在峰值倾角（$p=1.0\times 10^{-3}$）与倾角 RMS（$p=1.3\times 10^{-8}$）上均以高显著性优于离线 BC。} \\
+\multicolumn{11}{l}{\footnotesize $^\dagger$Residual SAC 以牺牲常规成功率（$82.0\%$）、超高台成功率（$50.0\%$）及高倾角/高能耗（$4.674^\circ / 580.5\text{ kJ}$）为代价换取单项偏高。}
+\end{tabular}%
+}
+\end{table*}
+
+各模块的作用机理在表~\ref{tab:stress_ablation} 中得到定量印证：
+\begin{itemize}
+    \item \textbf{软土沉陷与感知偏差（较 WBC-Force 提升 $+33.3\%$）：}当可变形软土沉陷 $1.5\text{--}2.5\text{ cm}$ 且 LiDAR 低估障碍高度 $4\text{--}6\text{ cm}$ 时，静态解析规划的抬轮高度不足导致碰撞或抬轮超时（$58.3\%$）。FB-HRL 与 DAgger 学生通过高程残差与液压压力演化在线上调 $\Delta z_{\text{clr}}$ 与 $\Delta z_b$，成功率跃升至 $91.7\%$（$11/12$）。
+    \item \textbf{综合严苛扰动（较 WBC-Force 提升 $+16.7\%$）：}在八项扰动同时叠加下，FB-HRL 与纯机载学生仍取得 $75.0\%$（$9/12$），显著高于 WBC-Force 的 $58.3\%$ 与斗尖消融的 $25.0\%$。
+    \item \textbf{在线 DAgger 与离线 BC 对照：}离线 BC 因未覆盖扰动偏移状态，在软土+感知子集跌至 $83.3\%$，且全集配对峰值倾角（$p=1.0\times 10^{-3}$）与倾角 RMS（$p=1.3\times 10^{-8}$）均显著劣于在线 DAgger。
+    \item \textbf{局部高程剖面与轮-臂滑移同步：}移除 21 点局部高程剖面使压力倾角升至 $3.213^\circ$ 并多耗能 $+44.1\text{ kJ}$；移除轮-臂滑移同步使压力集成功率下降 $10.4\%$（至 $70.8\%$）、常规滑移增大 $2.7\times$（$0.0965$ vs.\ $0.0355\text{ m/s}$）、单次通行慢 $+30.9\text{ s}$。
+    \item \textbf{斗背平面物理约束消融：}取消斗背约束后，压力总成功率跌至 $52.1\%$（综合严苛仅 $25.0\%$），横向载荷不均衡度恶化至 $12.47\%$，软土接地比压飙升至 $2530\text{ kPa}$。
+\end{itemize}
+
+\subsection{残差权重 $\alpha$ 与机载历史窗长 $H$ 敏感性分析}
+\label{sec:sensitivity}
+表~\ref{tab:sensitivity} 与图~\ref{fig:sens}(a)--(b) 系统分析了任务空间残差缩放系数 $\alpha$ 与学生网络传感历史帧数 $H$ 的影响。
+
+\begin{table}[t]
+\centering
+\caption{超参数敏感性分析：残差权限缩放系数 $\alpha$ 与纯机载学生历史窗长 $H$}
+\label{tab:sensitivity}
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{敏感性维度} & \textbf{参数设置} & \textbf{常规 128} & \textbf{压力 48} & \textbf{压力倾角} & \textbf{推理延迟} \\
+\midrule
+\multirow{5}{*}{残差缩放 $\alpha$}
+ & $\alpha = 0.0$（WBC） & 100.0\% & 68.75\% & 3.061$^\circ$ & 0.009 ms \\
+ & $\alpha = 0.5$ & 100.0\% & 79.17\% & 3.074$^\circ$ & 0.030 ms \\
+ & \textbf{$\alpha = 1.0$（默认）} & \textbf{100.0\%} & \textbf{81.25\%} & \textbf{3.078$^\circ$} & \textbf{0.030 ms} \\
+ & \textbf{$\alpha = 1.5$} & \textbf{100.0\%} & \textbf{83.33\%} & 3.095$^\circ$ & \textbf{0.030 ms} \\
+ & $\alpha = 2.0$ & 100.0\% & 83.33\% & 3.128$^\circ$ & 0.030 ms \\
+\midrule
+\multirow{4}{*}{学生历史窗 $H$}
+ & $H = 1$（38 维） & 100.0\% & 79.17\% & 3.110$^\circ$ & 0.015 ms \\
+ & $H = 2$（76 维） & 100.0\% & 79.17\% & 3.120$^\circ$ & 0.016 ms \\
+ & \textbf{$H = 4$（152 维，本文）} & \textbf{100.0\%} & \textbf{81.25\%} & 3.129$^\circ$ & \textbf{0.017 ms} \\
+ & $H = 8$（304 维） & 100.0\% & 81.25\% & \textbf{3.103$^\circ$} & 0.020 ms \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig9_sensitivity_and_stress.pdf}
+    \caption{关键结构超参数敏感性与跨物理求解器零样本验证。(a)~残差权限缩放因子 $\alpha$ 由 $0.0$（WBC-Force）增至 $1.5$ 时，严苛野外压力成功率单调提升 $+14.6\%$（$68.8\%\to 83.3\%$）而常规 128 始终保持 $100.0\%$。(b)~纯机载学生历史窗增至 $H=4$ 帧（$0.8\text{ s}$ 窗口，$16.9\text{ }\mu\text{s}$ 推理耗时）时完整追平特权教师（$81.25\%$）并超越离线 BC（$79.17\%$）。(c)~跨 7 组未见求解器、摩擦模型与软土配置零样本迁移全部 $224/224$（$100\%$）通过。}
+    \label{fig:sens}
+\end{figure*}
+
+随着 $\alpha$ 从 $0.0$ 增至 $1.5$，压力集成功率单调提升至 $83.33\%$ 且常规 128 保持 $100.0\%$ 无衰减，并在 $\alpha=2.0$ 处平稳饱和，证实了有界残差区间在稳定性与抗扰度之间取得了理想折中。对于纯机载学生，$H=1,2$ 帧历史不足以辨识动态负载与土壤刚度（$79.17\%$），而 $H=4$ 帧（$0.8\text{ s}$ 窗口）即以 $16.9\text{ }\mu\text{s}$ 推理延迟追平特权教师（$81.25\%$），继续增至 $H=8$ 仅带来边际收益。
+
+\subsection{跨物理求解器与软土零样本验证（224/224）}
+表~\ref{tab:cross} 与图~\ref{fig:sens}(c) 表明，冻结的 FB-HRL 规划与控制策略在 7 组未见积分器、摩擦维度与地面刚度配置下均取得 \textbf{100.0\%（224/224）} 零样本通过率，倾角稳定在 $1.00^\circ\text{--}1.07^\circ$、斗背接地比压稳控于 $159.2\text{--}161.4\text{ kPa}$（软土沉陷仅 $1.21\text{ cm}$），显著优于斗尖消融的 $75.0\%$ 与 $2530.3\text{ kPa}$。
+
+\begin{table}[t]
+\centering
+\caption{跨物理求解器与可变形软土零样本迁移验证（每组 32 场景，合计 224/224 通过）}
+\label{tab:cross}
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{物理求解器 / 地面配置} & \textbf{成功率(\%)} & \textbf{倾角($^\circ$)} & \textbf{$|a_z|$} & \textbf{比压(kPa)} & \textbf{沉陷(cm)} \\
+\midrule
+ImplicitFast（200 Hz） & \textbf{100.0} & 1.00 & 3.23 & 159.4 & 0.33 \\
+细步长 Euler（500 Hz） & \textbf{100.0} & 1.07 & 8.04 & 161.4 & 0.32 \\
+RK4 积分器（500 Hz） & \textbf{100.0} & 1.07 & 7.51 & 161.2 & 0.32 \\
+Condim=4（含扭转摩擦） & \textbf{100.0} & 1.00 & 3.23 & 159.4 & 0.33 \\
+Condim=6（滚动+扭转） & \textbf{100.0} & 1.00 & 3.23 & 159.5 & 0.33 \\
+刚性岩石（$\texttt{solref}=0.01$） & \textbf{100.0} & 1.00 & 3.23 & 159.2 & 0.24 \\
+软土 -- 斗背约束（本文） & \textbf{100.0} & \textbf{1.00} & 3.24 & \textbf{160.3} & \textbf{1.21} \\
+软土 -- 斗尖支撑（消融） & 75.0 & 1.01 & 2.80 & 2530.3 & 1.61 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{多尺寸自适应、五接触力学与连续多地形闭环验证}
+\label{sec:envelope}
+
+\subsection{前进方向多尺寸连续适配（高达 1.20 m 超高台）与一键启动}
+表~\ref{tab:multisize} 与图~\ref{fig:radar}--\ref{fig:multisize} 验证了单一冻结 FB-HRL 规划器在全包络尺寸混凝土矮墙、深沟、倒木管线、最高 $1.20\text{ m}$ 垂直高台/陡坎及 20 例任意非标准停靠姿态上的零调参适配能力。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig3_radar_and_heatmap.pdf}
+    \caption{(a)~八维核心机器人能力雷达图（涵盖常规成功率、1.20 m 超高台能力、野外压力鲁棒性、机身稳定性、零轮腿空载、软土承载安全、轮-臂同步与实时算力）。(b)~28 点混凝土矮墙“纵向宽度 $\times$ 高度”自适应热力图（色标精准收窄至 $0.982^\circ\text{--}0.991^\circ$）：全部 $28/28$（$100\%$）平稳通过且 $\text{UWUR}=0.00\%$，清晰呈现 $w=1.40\text{ m}$ 处由 2 事件直跨（$0.984^\circ\text{--}0.985^\circ$）向 4 事件爬越（$0.986^\circ\text{--}0.989^\circ$）的平滑梯度跃迁。}
+    \label{fig:radar}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig8_multisize_montage.pdf}
+    \caption{单一冻结 FB-HRL 规划器在 \textbf{12 种不同前进方向尺寸极端地形}上的真实 M545 CAD 仿真验证。第 1 行：混凝土矮墙（$0.40\times 0.30\text{ m}$、$0.85\times 0.60\text{ m}$、宽平台 4 事件 $2.20\times 0.55\text{ m}$）；第 2 行：深沟跨越（$w=0.50\text{ m}$、高低岸 $0.85\text{ m}/+0.12\text{ m}$、极限宽沟 $1.35\text{ m}$）；第 3 行：垂直上高台（$h=0.30, 0.55, \mathbf{1.20\text{ m}}$）；第 4 行：垂直下陡坎（$h=0.30, 0.55, \mathbf{1.20\text{ m}}$）。全部 12 组工况平稳通过，斗背支撑载荷为 $79\text{--}94\text{ kN}$。}
+    \label{fig:multisize}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{前进方向多尺寸连续适配（含 1.20 m 超高台）、一键预对准与超限拒止验证}
+\label{tab:multisize}
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{地形 / 起始工况} & \textbf{已验证前进方向尺寸包络} & \textbf{通过率} & \textbf{倾角($^\circ$)} & \textbf{UWUR} & \textbf{斗背载荷} \\
+\midrule
+混凝土矮墙 & $w \in [0.30, 2.50],\, h \in [0.25, 0.65]\text{ m}$ & \textbf{28/28} & 0.98--0.99 & \textbf{0.00\%} & 80--92 kN \\
+深沟跨越 & $w \in [0.40, 1.35],\, |\Delta z_b| \le 0.15\text{ m}$ & \textbf{8/8} & 0.99--1.00 & \textbf{0.00\%} & 80--94 kN \\
+圆柱倒木/管线 & $d \in [0.25, 0.60]\text{ m}$ & \textbf{5/5} & 0.99--1.00 & \textbf{0.00\%} & 80--88 kN \\
+上高台（双模态） & $h \in [0.30, \mathbf{1.20}]\text{ m}$ & \textbf{10/10} & 0.99--7.55 & \textbf{0.00\%} & 80--94 kN \\
+下陡坎（双模态） & $h \in [0.30, \mathbf{1.20}]\text{ m}$ & \textbf{10/10} & 0.98--8.88 & \textbf{0.00\%} & 79--92 kN \\
+任意位姿预对准 & 贴墙 $0.25\text{ m}$ / $\pm 10^\circ$ 偏航 / 伸臂 & \textbf{20/20} & 0.98--1.38 & \textbf{0.00\%} & 82--91 kN \\
+超限安全拒止 & $w > 1.40\text{ m}$ 宽沟 / $h > 1.25\text{ m}$ 断崖 & \textbf{5/5} & 安全刹停 & \textbf{0.00\%} & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+如图~\ref{fig:radar}(b) 所示，将热力图色标精准收窄至 $[0.982^\circ, 0.991^\circ]$ 后，28 组不同宽$\times$高组合的精细倾角梯度清晰可见：2 事件直跨区（$w\le 1.40\text{ m}$）高度一致地集中于 $0.984^\circ\text{--}0.985^\circ$，4 事件爬越区（$w\in[1.60, 2.50]\text{ m}$）尽管桥次翻倍仍仅上升 $0.002^\circ\text{--}0.005^\circ$（$0.986^\circ\text{--}0.989^\circ$），且全部 28 格的 $\text{UWUR}$ 均为 $0.00\%$。
+
+\subsection{200 Hz 五接触力分配与无不合理轮腿空载验证}
+图~\ref{fig:mechanics} 剖析了单次完整越障过程中的五接触力学细节。图~\ref{fig:mechanics}(a) 同步记录了全部四只独立车轮垂向接触力（$F_{z,\mathrm{LF}}, F_{z,\mathrm{RF}}, F_{z,\mathrm{LH}}, F_{z,\mathrm{RH}}$）与斗背平面支撑力（$F_{z,\mathrm{back}}$）：预压前四轮均匀分担整机自重（前轮约 $42\text{ kN}$、后轮约 $29\text{ kN}$）；随 $F_{z,\mathrm{back}}$ 平稳攀升至 $64\text{--}95\text{ kN}$，被抬升的前桥双轮干净卸荷至 $0\text{ kN}$，而着地后桥左右轮对称收敛至约 $40\text{ kN}$ 且全程无失载跌落。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig4_mechanics_with_inset.pdf}
+    \caption{200 Hz 五接触力力学（四轮独立接触力 + 斗背平面支撑）与无轮腿空载安全裕度。(a)~四轮独立接触力与斗背支撑力（$65\text{--}95\text{ kN}$）的平稳转移，放大插图清晰展示了前桥 $0\text{ kN}$ 干净抬升与后桥约 $40\text{ kN}$ 左右对称承重。(b)~全程着地轮最小垂向力 $F_{z,\min}$ 与机身倾角曲线：着地车轮始终保持 $19\text{--}52\text{ kN}$ 承载，高于 $2\text{ kN}$ 空载阈值近 $10\times$（$\text{UWUR}=0.00\%$）。(c)~满足斗背约束使软土比压降低 $15.8\times$（$2530\to 160\text{ kPa}$），成功率升至 $100\%$。(d)~全机 21 路液压轴利用率均低于 $75\%$。}
+    \label{fig:mechanics}
+\end{figure*}
+
+图~\ref{fig:mechanics}(b) 进一步直接验证了规划的力学合理性：全程所有应着地车轮中的最小垂向接触力 $F_{z,\min}$ 始终高于 $19.2\text{ kN}$，距离 $2.0\text{ kN}$ 空载阈值保留了近 $10\times$ 安全裕度（$\text{UWUR}=0.00\%$），同时峰值倾角低于 $0.98^\circ$。图~\ref{fig:mechanics}(c)--(d) 同步确认了 $160\text{ kPa}$ 软土承载合规性与全机 21 轴执行器 $<72\%$ 的充裕力矩余量。
+
+\subsection{真实 CAD 多工况验证与 46.65 m 连续五地形自主通行}
+图~\ref{fig:montage} 展示了五大典型极端工况的真实 M545 CAD 三视图关键帧（前桥越障、回转后桥越障与近地面斗背贴平特写）。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig6_real_m545_montage.pdf}
+    \caption{五大典型极端工况的真实 Menzi Muck M545 CAD 关键帧三视图（左：前桥抬升越障；中：上车回转后桥越障；右：近地面斗背平面支撑接触特写）。}
+    \label{fig:montage}
+\end{figure*}
+
+为检验无人工干预、无仿真重置的连续多障碍自主通行能力，图~\ref{fig:composite} 给出了全长 $46.65\text{ m}$、连续串联五类极端地形——混凝土矮墙（$0.65\times 0.42\text{ m}$）、深沟（$w=0.78\text{ m}$）、上高台（$h=0.52\text{ m}$）、下陡坎（$h=0.52\text{ m}$）与倒木（$d=0.46\text{ m}$）——共 10 次连续单桥跨越的闭环记录。全程 11,106 个控制步中，机身峰值倾角仅 $0.997^\circ$，最大横偏 $\le 0.11\text{ m}$，21 路执行器最大利用率 $\le 69.2\%$，10 组斗背支撑脉冲平滑稳定（$60\text{--}96\text{ kN}$，峰值 $95.6\text{ kN}$）。尤为关键的是，图~\ref{fig:composite} 第 3 行完整呈现了四只车轮的全程独立垂向接触力：在 5,700 步四轮行驶与过渡期及 5,406 步三点支撑期内，\textbf{非预期轮腿空载率严格为 0.00\%}（零单轮悬空、零支撑桥失载），充分佐证了轨迹规划在连续多接触切换下的高度力学合理性。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig7_composite_45m_course.pdf}
+    \caption{全长 $46.65\text{ m}$ 连续五地形无干预自主通行闭环记录（连续 10 次单桥跨越）。第 1 行：按实际物理尺寸标注的真实 M545 CAD 关键帧；第 2 行：底盘高度与亚度级倾角（峰值 $0.997^\circ$）；第 3 行：全程四轮独立垂向接触力（$F_{z,\mathrm{LF}}, F_{z,\mathrm{RF}}, F_{z,\mathrm{LH}}, F_{z,\mathrm{RH}}$），完整展示 10 次干净 $0\text{ kN}$ 抬桥过渡与全程 $0.00\%$ 非预期轮腿空载；第 4 行：10 组平滑的斗背平面支撑载荷脉冲（$60\text{--}96\text{ kN}$，峰值 $95.6\text{ kN}$）。}
+    \label{fig:composite}
+\end{figure*}
+
+% ============================================================================
+\section{物理失效边界分析与实机迁移讨论}
+\label{sec:discussion}
+
+\subsection{物理边界与严苛压力集剩余失效机理}
+明确自主越障规划器的物理能力边界对重型装备作业安全至关重要。表~\ref{tab:boundaries} 归纳了物理拒止边界与严苛压力集中的剩余失效模式。
+
+\begin{table}[t]
+\centering
+\caption{物理作业包络、安全拒止边界与严苛压力集剩余失效机理诊断}
+\label{tab:boundaries}
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{工况类型} & \textbf{物理边界} & \textbf{主导力学约束} & \textbf{FB-HRL 行为} \\
+\midrule
+超宽深沟 & $w > 1.40\text{ m}$ & 对岸锚点可达性与力臂 & IAM 安全刹停（$5/5$） \\
+超高矮墙 & $h > 0.75\text{ m}$ & 底盘腹部净空（$1.42\text{ m}$） & IAM 安全刹停 \\
+极限断崖 & $h > 1.25\text{ m}$ & 轮腿行程与动臂跨距 & IAM 安全刹停 \\
+极端偏载 & $+34\%$ 质量/$+0.65\text{ m}$ 偏心 & Phase 3/5 抬落超时 & $58\text{--}67\%$ 通过 \\
+综合严苛 & 八重扰动同时叠加 & 延迟+零偏+湿滑耦合 & $75.0\%$（WBC $58.3\%$） \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+超出物理几何极限时，阶段 I 动作掩码在进入障碍前即执行安全刹停（$5/5$ 超限拒止）。在测试集 C 的 48 项极端扰动中，FB-HRL 剩余的少数失败案例主要集中于 $+34\%$ 质量叠加 $+0.65\text{ m}$ 质心偏心与 $\pm 2.8^\circ$ IMU 零偏的极端组合——此时式~(\ref{eq:model_mismatch}) 的静态力平衡失配已接近 $35\text{ kN}$，超出了有界力残差的补偿上限。未来在进入障碍前利用四轮静态轮腿缸压先验估计实时整机质量与质心位置，将有望进一步弥合该极端偏载缺口。
+
+\subsection{物理 M545 实机部署技术路线}
+尽管本文已通过跨 7 种物理求解器、可变形软土、含噪纯机载传感及 48 组多源野外不确定性压力测试充分验证了算法稳健性，向真实 14.6 吨级 Menzi Muck M545 实机迁移仍需进一步衔接四项硬件环节：(i)~针对液压比例换向阀死区与油液可压缩性，在底层引入压力闭环阀特性线性化补偿~\cite{jud2021heap,koivumaki2015stability}；(ii)~针对工地粉尘、雨雪与植被遮挡，结合多帧概率高程图融合提升地形提取抗噪性~\cite{fankhauser2018probabilistic}；(iii)~由平面 2D 纵剖面拓展至三维弯道与纵横复合坡面轨迹规划；(iv)~在实车试验阶段叠加硬件级主溢流压力与倾角急停安全监控回路。
+
+% ============================================================================
+\section{结论}
+\label{sec:conclusion}
+本文围绕重型步履式挖掘机在斗背平面接触与无不合理轮腿空载物理约束下的极端地形越障轨迹规划问题，提出了三阶段分层力感知架构 \textbf{FB-HRL}。通过融合 $1.67\text{ ms}$ 基于动作可行性掩码的双模态越障轨迹规划（连续覆盖宽达 $2.50\text{ m}$ 矮墙、$1.35\text{ m}$ 深沟及高达 $1.20\text{ m}$ 垂直陡坎）、任意初始停靠位姿闭环预对准（$20/20$）、5 Hz 有界残差 PPO 与 200 Hz 接触雅可比全身力控以及 $0.019\text{ ms}$ 在线 DAgger 纯机载学生蒸馏，FB-HRL 在 196 项未见任务上取得 $100.0\%$ 常规成功率、$100.0\%$ 超高台成功率与 $81.25\%$（$\alpha=1.5$ 达 $83.33\%$）严苛野外不确定性成功率（较经典全身力控在压力集上高 $+12.5\%\text{--}+14.6\%$，其中软土+感知偏差高 $+33.3\%$），推理较在线 CEM-MPC 快 $115\text{--}185\times$，跨 7 组未见求解器与软土实现 $100.0\%$（$224/224$）零样本迁移，并在全部常规、多尺寸及 46.65 m 连续五地形闭环测试中严格保持 $0.000\%$ 非预期轮腿空载。
+
+% ============================================================================
+\begin{thebibliography}{44}
+
+\bibitem{babu2025iros}
+S.~Babu and F.~Kirchner, ``Stepping locomotion for a walking excavator robot using hierarchical reinforcement learning and action masking,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2025.
+
+\bibitem{jud2021heap}
+D.~Jud, S.~Kerscher, M.~Wermelinger, E.~Jelavic, P.~Egli, P.~Leemann, G.~Hottiger, and M.~Hutter, ``HEAP---The autonomous walking excavator,'' \emph{Automation in Construction}, vol.~129, p.~103783, 2021.
+
+\bibitem{hutter2017towards}
+M.~Hutter, P.~Leemann, G.~Hottiger, R.~Figi, S.~Tagmann, G.~Rey, and G.~Small, ``Force control for active chassis balancing,'' \emph{IEEE/ASME Trans. Mechatronics}, vol.~22, no.~1, pp.~23--33, 2017.
+
+\bibitem{jelavic2022whole}
+E.~Jelavic, P.~Egli, D.~Jud, and M.~Hutter, ``Whole-body chassis balancing and rough terrain driving for a walking excavator,'' \emph{IEEE Robot. Autom. Lett.}, vol.~7, no.~2, pp.~3945--3952, 2022.
+
+\bibitem{jelavic2021lstp}
+E.~Jelavic, D.~Jud, P.~Egli, and M.~Hutter, ``Robotic precision harvesting: Mapping, localization, planning and control for a legged tree harvester,'' \emph{Field Robotics}, vol.~2, pp.~1386--1431, 2022.
+
+\bibitem{egli2022soil}
+P.~Egli and M.~Hutter, ``A general approach for the automation of hydraulic excavator arms using reinforcement learning,'' \emph{IEEE Robot. Autom. Lett.}, vol.~7, no.~2, pp.~5679--5686, 2022.
+
+\bibitem{jud2019autonomous}
+D.~Jud, P.~Leemann, S.~Kerscher, and M.~Hutter, ``Autonomous free-form trenching using a walking excavator,'' \emph{IEEE Robot. Autom. Lett.}, vol.~4, no.~4, pp.~3208--3215, 2019.
+
+\bibitem{johns2023framework}
+R.~L. Johns, M.~Wermelinger, R.~Mascaro, D.~Jud, F.~Gramazio, M.~Kohler, M.~Chli, and M.~Hutter, ``A framework for robotic excavation and dry stone construction using on-site materials,'' \emph{Science Robotics}, vol.~8, no.~84, p.~eabp9758, 2023.
+
+\bibitem{roemer2017walking}
+F.~Roemer, M.~Hutter, and R.~Siegwart, ``Kinematic stepping strategies for spider-type walking excavators,'' in \emph{Proc. Field and Service Robotics (FSR)}, pp.~311--325, 2017.
+
+\bibitem{karkoub2019dynamic}
+M.~Karkoub, O.~Bouhali, and M.~M. Hammad, ``Dynamic modeling and stability analysis of heavy-duty walking excavators,'' \emph{Mechanism and Machine Theory}, vol.~141, pp.~145--164, 2019.
+
+\bibitem{orin2013centroidal}
+D.~E. Orin, A.~Goswami, and S.-H. Lee, ``Centroidal dynamics of a humanoid robot,'' \emph{Autonomous Robots}, vol.~35, no.~2, pp.~161--176, 2013.
+
+\bibitem{dai2014whole}
+H.~Dai, A.~Valenzuela, and R.~Tedrake, ``Whole-body motion planning with centroidal dynamics and full kinematics,'' in \emph{Proc. IEEE-RAS Int. Conf. Humanoid Robots}, pp.~295--302, 2014.
+
+\bibitem{bellicoso2018dynamic}
+C.~D. Bellicoso, F.~Jenelten, C.~Gehring, and M.~Hutter, ``Dynamic locomotion through online nonlinear motion optimization for quadrupedal robots,'' \emph{IEEE Robot. Autom. Lett.}, vol.~3, no.~3, pp.~2261--2268, 2018.
+
+\bibitem{wensing2013generation}
+P.~M. Wensing and D.~E. Orin, ``Generation of dynamic humanoid running through task-space control with conic optimization,'' in \emph{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, pp.~3103--3109, 2013.
+
+\bibitem{herzog2016momentum}
+A.~Herzog, N.~Rotella, S.~Mason, F.~Grimminger, S.~Schaal, and L.~Righetti, ``Momentum control with hierarchical inverse dynamics on a torque-controlled humanoid,'' \emph{Autonomous Robots}, vol.~40, no.~3, pp.~473--491, 2016.
+
+\bibitem{winkler2018gait}
+A.~W. Winkler, C.~D. Bellicoso, M.~Hutter, and J.~Buchli, ``Gait and trajectory optimization for legged systems through phase-based end-effector parameterization,'' \emph{IEEE Robot. Autom. Lett.}, vol.~3, no.~3, pp.~1560--1567, 2018.
+
+\bibitem{posa2014direct}
+M.~Posa, C.~Cantu, and R.~Tedrake, ``A direct method for trajectory optimization of rigid bodies through contact,'' \emph{Int. J. Robot. Res.}, vol.~33, no.~1, pp.~69--81, 2014.
+
+\bibitem{sleiman2021unified}
+J.-P. Sleiman, F.~Farshidian, M.~V. Minniti, and M.~Hutter, ``A unified MPC framework for whole-body dynamic locomotion and manipulation,'' \emph{IEEE Robot. Autom. Lett.}, vol.~6, no.~3, pp.~4688--4695, 2021.
+
+\bibitem{hutter2016anymal}
+M.~Hutter \emph{et~al.}, ``ANYmal---A highly mobile and dynamic quadrupedal robot,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, pp.~38--44, 2016.
+
+\bibitem{jenelten2020perceptive}
+F.~Jenelten, T.~Miki, A.~E. Vijayan, M.~Bjelonic, and M.~Hutter, ``Perceptive locomotion in rough terrain---Online foothold optimization,'' \emph{IEEE Robot. Autom. Lett.}, vol.~5, no.~4, pp.~5370--5376, 2020.
+
+\bibitem{bouyarmane2012humanoid}
+K.~Bouyarmane and A.~Kheddar, ``Humanoid robot locomotion and manipulation step planning,'' \emph{Advanced Robotics}, vol.~26, no.~10, pp.~1099--1126, 2012.
+
+\bibitem{caron2019stair}
+S.~Caron, A.~Kheddar, and O.~Tempier, ``Stair climbing stabilization of the HRP-4 humanoid robot using whole-body admittance control,'' in \emph{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, pp.~277--283, 2019.
+
+\bibitem{williams2017mppi}
+G.~Williams, N.~Wagener, B.~Goldfain, P.~Drews, J.~M. Rehg, B.~Boots, and E.~A. Theodorou, ``Information theoretic MPC for model-based reinforcement learning,'' in \emph{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, pp.~1714--1721, 2017.
+
+\bibitem{howell2022predictive}
+T.~Howell, N.~Gileadi, S.~Tunyasuvunakool, K.~Zakka, T.~Erez, and Y.~Tassa, ``Predictive sampling: Real-time behaviour synthesis with MuJoCo,'' \emph{arXiv preprint arXiv:2212.00541}, 2022.
+
+\bibitem{mattila2017survey}
+J.~Mattila, J.~Koivum\"aki, D.~G. Caldwell, and C.~Semini, ``A survey on control of hydraulic robotic manipulators with projection to future trends,'' \emph{IEEE/ASME Trans. Mechatronics}, vol.~22, no.~2, pp.~669--680, 2017.
+
+\bibitem{koivumaki2015stability}
+J.~Koivum\"aki and J.~Mattila, ``Stability-guaranteed force-sensorless contact force/motion control of heavy-duty electro-hydraulic robotic manipulators,'' \emph{IEEE Trans. Robot.}, vol.~31, no.~4, pp.~918--935, 2015.
+
+\bibitem{hwangbo2019learning}
+J.~Hwangbo, J.~Lee, A.~Dosovitskiy, D.~Bellicoso, V.~Tsounis, V.~Koltun, and M.~Hutter, ``Learning agile and dynamic motor skills for legged robots,'' \emph{Science Robotics}, vol.~4, no.~26, p.~eaau5872, 2019.
+
+\bibitem{rudin2022learning}
+N.~Rudin, D.~Hoeller, P.~Reist, and M.~Hutter, ``Learning to walk in minutes using massively parallel deep reinforcement learning,'' in \emph{Proc. Conf. Robot Learning (CoRL)}, pp.~91--100, 2022.
+
+\bibitem{miki2022learning}
+T.~Miki, J.~Lee, J.~Hwangbo, L.~Wellhausen, V.~Koltun, and M.~Hutter, ``Learning robust perceptive locomotion for quadrupedal robots in the wild,'' \emph{Science Robotics}, vol.~7, no.~62, p.~eabk2822, 2022.
+
+\bibitem{johannink2019residual}
+T.~Johannink, S.~Bahl, A.~Nair, J.~Luo, A.~Kumar, M.~Loskyll, J.~A. Ojea, E.~Solowjow, and S.~Levine, ``Residual reinforcement learning for robot control,'' in \emph{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, pp.~6023--6029, 2019.
+
+\bibitem{silver2018residual}
+T.~Silver, K.~Allen, J.~Tenenbaum, and L.~Kaelbling, ``Residual policy learning,'' \emph{arXiv preprint arXiv:1812.06298}, 2018.
+
+\bibitem{xie2020allsteps}
+Z.~Xie, H.~Y. Ling, N.~H. Kim, and M.~van~de~Panne, ``ALLSTEPS: Curriculum-driven learning of stepping stone skills,'' \emph{Computer Graphics Forum}, vol.~39, no.~8, pp.~213--224, 2020.
+
+\bibitem{schulman2017ppo}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov, ``Proximal policy optimization algorithms,'' \emph{arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem{haarnoja2018sac}
+T.~Haarnoja, A.~Zhou, P.~Abbeel, and S.~Levine, ``Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, pp.~1861--1870, 2018.
+
+\bibitem{fujimoto2018td3}
+S.~Fujimoto, H.~Hoof, and D.~Meger, ``Addressing function approximation error in actor-critic methods,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, pp.~1587--1596, 2018.
+
+\bibitem{ostrovski2021difficulty}
+G.~Ostrovski, P.~S. Castro, and W.~Dabney, ``The difficulty of passive learning in deep reinforcement learning,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~34, pp.~23283--23295, 2021.
+
+\bibitem{huang2022closer}
+S.~Huang and S.~Onta\~n\'on, ``A closer look at invalid action masking in policy gradient algorithms,'' in \emph{Proc. Int. FLAIRS Conf.}, vol.~35, 2022.
+
+\bibitem{ontanon2019action}
+S.~Onta\~n\'on \emph{et~al.}, ``Action masking for safe hierarchical control in complex discrete-continuous environments,'' \emph{IEEE Trans. Games}, 2019.
+
+\bibitem{ross2011dagger}
+S.~Ross, G.~Gordon, and D.~Bagnell, ``A reduction of imitation learning and structured prediction to no-regret online learning,'' in \emph{Proc. Int. Conf. Artif. Intell. Stat. (AISTATS)}, pp.~627--635, 2011.
+
+\bibitem{lee2020learning}
+J.~Lee, J.~Hwangbo, L.~Wellhausen, V.~Koltun, and M.~Hutter, ``Learning quadrupedal locomotion over challenging terrain,'' \emph{Science Robotics}, vol.~5, no.~47, p.~eabc5986, 2020.
+
+\bibitem{kumar2021rma}
+A.~Kumar, Z.~Fu, D.~Pathak, and J.~Malik, ``RMA: Rapid motor adaptation for legged robots,'' in \emph{Proc. Robotics: Science and Systems (RSS)}, 2021.
+
+\bibitem{margolis2022rapid}
+G.~B. Margolis, G.~Yang, K.~Paigwar, T.~Chen, and P.~Agrawal, ``Rapid locomotion via reinforcement learning,'' in \emph{Proc. Robotics: Science and Systems (RSS)}, 2022.
+
+\bibitem{fankhauser2018probabilistic}
+P.~Fankhauser, M.~Bloesch, and M.~Hutter, ``Probabilistic terrain mapping for mobile robots with uncertain localization,'' \emph{IEEE Robot. Autom. Lett.}, vol.~3, no.~4, pp.~3019--3026, 2018.
+
+\bibitem{todorov2012mujoco}
+E.~Todorov, T.~Erez, and Y.~Tassa, ``MuJoCo: A physics engine for model-based control,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, pp.~5026--5033, 2012.
+
+\end{thebibliography}
+
+\end{document}

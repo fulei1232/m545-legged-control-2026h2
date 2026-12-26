@@ -1,0 +1,918 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Hierarchical Force-Aware Trajectory Planning for Walking Excavators on Extreme Terrain}
+
+\author{Lei~Fu%
+\thanks{L.~Fu is with the research group on autonomous heavy mobile machinery and legged robotics. All physics models, multi-seed reinforcement learning checkpoints, online distillation policies, benchmark scripts, and photorealistic simulation media are archived in the companion repository.}}
+
+\markboth{IEEE Transactions on Robotics / IEEE/ASME Transactions on Mechatronics}%
+{Fu: Hierarchical Force-Aware Trajectory Planning for Walking Excavators on Extreme Terrain}
+
+\maketitle
+
+\begin{abstract}
+\normalfont
+Heavy 14.6-ton walking excavators such as the Menzi Muck M545 can traverse deep trenches, concrete barriers, fallen logs, and vertical cliffs up to 1.20 m high by coordinating four articulated wheeled legs with a high-payload hydraulic manipulator that serves as an active fifth support limb. Under realistic field operations, safe traversal must satisfy strict physical flat-back bucket contact and soft-soil bearing limits (maintaining ground contact pressure near 160 kPa rather than concentrated cutting-edge loading exceeding 2.5 MPa) while avoiding unintended wheel-leg unloading. Despite significant progress in rough-terrain driving, autonomous extreme-terrain trajectory planning for heavy walking excavators remains constrained by four fundamental challenges: (i) fixed stepping templates cannot continuously adapt traversal topology and chassis pitch across wide longitudinal obstacle dimensions and vertical cliffs up to 1.20 m; (ii) existing planners assume pre-aligned initial poses and fail when initiated from arbitrary field parking configurations; (iii) severe field uncertainties---including unknown payload mass and center-of-mass shifts, soft deformable soil, systematic perception bias, low-friction mud, and hydraulic derating---induce model mismatch in analytical force controllers and policy instability in off-policy reinforcement learning; and (iv) onboard deployment prohibits reliance on ground-truth ground-reaction force sensors or high-latency online trajectory optimization.
+
+To address these challenges, this paper presents FB-HRL, a three-stage hierarchical force-aware trajectory planning and asymmetric distillation framework. First, a feasibility-masked dual-mode trajectory planner extracts longitudinal terrain geometry from a 21-point LiDAR elevation profile and generates contact-sequence reference trajectories in 1.67 ms, automatically switching between two-event direct stepping and four-event climb-over regimes for wide obstacles, adapting wheel-lift clearance to obstacle height, and transitioning smoothly from sub-degree level-chassis trajectories (for steps up to 0.75 m) to terrain-conforming pitch-assisted trajectories (for cliffs up to 1.20 m). A closed-loop pre-traversal self-alignment strategy further enables reliable one-click initiation from arbitrary off-nominal starting poses. Second, a multi-rate hierarchical residual policy pairs a 5 Hz task-space Proximal Policy Optimization (PPO) residual module with a 200 Hz whole-body contact-Jacobian force-tracking manifold, and is distilled via online DAgger into a four-frame onboard student policy that requires only IMU, joint encoder, noisy hydraulic cylinder pressure, and noisy LiDAR measurements without any contact-force oracle. Across 196 unseen evaluation scenarios spanning 128 nominal multi-terrain tasks, 20 vertical cliffs (0.80--1.20 m), and 48 hard field-uncertainty stress cases, FB-HRL achieves 100.0\% nominal success, 100.0\% ultra-high cliff success, and 81.25\% hard field-uncertainty success (rising to 83.33\% under bounded residual scaling), outperforming classical whole-body force control by +12.5\% overall on field stress (+33.3\% under soft-soil and sensor bias, +16.7\% under severe combined uncertainty), surpassing fixed-level and single-regime classical planners by +75.0\% on cliffs and +16.7\% on field stress, and reducing per-step online latency by more than 115--185 times compared with online sampling-based MPC while maintaining 0.000\% unintended wheel-leg unloading across all nominal, multi-size, and continuous multi-terrain courses.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Walking excavator, extreme-terrain locomotion, trajectory planning, hierarchical reinforcement learning, contact-Jacobian force control, asymmetric teacher--student distillation, action masking.
+\end{IEEEkeywords}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Engineering Motivation and Physical Operating Constraints}
+\IEEEPARstart{A}{utonomous} heavy construction and forestry machines operating in mountainous steep slopes, flood-damaged embankments, pipeline corridors, and disaster-relief zones routinely encounter terrain discontinuities that immobilize conventional wheeled and tracked vehicles. Concrete barriers, drainage trenches, fallen timber logs, and vertical terraced embankments approaching twice the tire radius exceed standard wheel-climb and approach-angle envelopes. Heavy spider-type walking excavators such as the 14.6-ton Menzi Muck M545 overcome these barriers through a distinctive hybrid morphology: four independently articulated wheeled legs combined with a 5-DoF hydraulic excavator arm capable of planting its bucket against the terrain as an active fifth support contact carrying 60--96 kN of vehicle weight (Fig.~\ref{fig:teaser}). By alternating front-axle and rear-axle unloading while maintaining continuous three-point or five-point static equilibrium, the machine steps cleanly over impassable terrain features without losing chassis stability.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig0_ghosted_motion.pdf}
+    \caption{Multi-phase ghosted trajectory overlay of FB-HRL traversing a concrete barrier ($w=0.85\text{ m}, h=0.55\text{ m}$) rendered with the full-scale Menzi Muck M545 CAD model in MuJoCo. Translucent snapshots illustrate the planned contact sequence (hover alignment $\to$ flat-back preload $\to$ front-axle swing $\to$ far-side touchdown). Camera-projected 3D trajectories confirm that the chassis center of mass (gold) remains nearly horizontal (peak tilt $0.98^\circ$), the lifted front axle (cyan) tracks an obstacle-adaptive clearance arc ($z_{\text{clr}} = h + 0.11\text{ m}$), and the bucket flat back (crimson) anchors stably under an $86\text{ kN}$ vertical support load ($160\text{ kPa}$ bearing pressure).}
+    \label{fig:teaser}
+\end{figure*}
+
+Translating this physical capability into fully autonomous extreme-terrain traversal requires first respecting two foundational physical constraints dictated by heavy-machine contact mechanics:
+\begin{itemize}
+    \item \textbf{Flat-Back Bucket Contact and Soil-Bearing Constraint:} Supporting 60--96 kN on the narrow cutting edge of an excavator bucket produces localized contact pressures exceeding $2.5\text{ MPa}$---more than twelve times the typical bearing capacity of soft cohesive soil ($\approx 200\text{ kPa}$)---causing severe ground sinkage, asphalt cracking, and loss of support equilibrium. Consequently, any field-viable traversal trajectory must strictly enforce planar flat-back bucket contact ($A_{\text{back}} \approx 0.55\text{ m}^2$), which distributes the identical vertical load to roughly $160\text{ kPa}$.
+    \item \textbf{Balanced Multi-Wheel Support Without Unintended Wheel-Leg Unloading:} Because a 14.6-ton chassis rests on high-stiffness hydraulic leg cylinders, poorly coordinated chassis elevation, pitch, or leg-extension trajectories easily cause one or more grounded wheels to lose terrain contact (unintended wheel-leg unloading or three-legged teetering). Such unintended unloading overloads the remaining tires, induces lateral roll spikes, and degrades tractive authority during axle transitions.
+\end{itemize}
+
+\subsection{Core Challenges in Extreme-Terrain Trajectory Planning}
+Within these physical contact constraints, autonomous trajectory planning for bucket-assisted extreme-terrain traversal faces four open algorithmic challenges:
+\begin{enumerate}
+    \item \textbf{Continuous Longitudinal Size Adaptation and 1.20 m Vertical Cliff Planning:} Real terrain features span continuous longitudinal widths (from narrow $0.30\text{ m}$ barriers to $2.50\text{ m}$ wide platforms and $1.35\text{ m}$ deep trenches) and vertical drop/climb heights up to $1.20\text{ m}$ ($\approx 1.9\times$ wheel radius). Fixed stepping templates fail when obstacle width exceeds single-step reach, while zero-pitch level trajectories exhaust hydraulic leg stroke and underbelly clearance on vertical cliffs above $0.75\text{ m}$. A unified planner must adapt event topology, lift clearance, and chassis pitch continuously across this entire geometric envelope.
+    \item \textbf{One-Click Initiation from Arbitrary Field Parking Poses:} In real field deployments, an operator activates autonomous obstacle traversal from wherever the machine stopped---often too close to a wall, misaligned in yaw, or with an extended manipulator arm. Planners that assume an idealized pre-aligned runway fail immediately at launch unless coupled with closed-loop pre-traversal self-alignment.
+    \item \textbf{Model Mismatch and Learning Instability Under Severe Field Uncertainties:} Heavy excavators rarely operate under nominal CAD parameters. Wet clay adhesion, payload shifts, unknown center-of-mass offsets, deformable soft soils, low-friction wet mud, systematic LiDAR height biases, and hydraulic actuator lag/derating invalidate fixed analytical gravity-compensation formulas. Conversely, flat end-to-end reinforcement learning collapses in the 21-DoF multi-contact action space, while off-policy residual learners (SAC/TD3) suffer value overestimation and nominal-performance degradation under heterogeneous domain shifts.
+    \item \textbf{Real-Time Onboard Execution Without Contact-Force Oracles:} Online sampling-based Model Predictive Control (MPC) requires repeated physics rollouts per decision step, incurring millisecond-to-tens-of-millisecond compute costs and requiring an exact simulator in the loop. Meanwhile, production excavators lack direct ground-reaction force sensors beneath the tires and bucket back, requiring onboard policies to infer contact balance and terrain mismatch solely from IMU, joint encoders, hydraulic cylinder pressures, and noisy LiDAR.
+\end{enumerate}
+
+\subsection{Overview of Contributions}
+Prior work on bucket-assisted stepping by Babu and Kirchner~\cite{babu2025iros} pioneered hierarchical reinforcement learning with invalid action masking (HRL+IAM) on the DFKI ARTER excavator using discrete three-level velocity commands. However, discrete velocity policies without whole-body contact-force allocation struggle under 14.6-ton continuous load transfer, cannot scale to 1.20 m vertical cliffs or arbitrary starting poses, and do not address onboard contact-free distillation.
+
+This paper introduces \textbf{FB-HRL} (Fig.~\ref{fig:arch}), a three-stage hierarchical force-aware trajectory planning architecture that unifies analytical contact-sequence planning, bounded multi-rate residual reinforcement learning, and asymmetric onboard distillation. Treating flat-back planar contact strictly as a hard physical constraint (Section~\ref{sec:modeling}), our principal algorithmic contributions are:
+\begin{enumerate}
+    \item \textbf{Feasibility-Masked Dual-Mode Trajectory Planning:} Using 21-point onboard LiDAR elevation profiles, an analytical feasibility mask $\mathbf{m}\in\{0,1\}^6$ selects safe traversal regimes and plans complete contact-sequence trajectories in $1.67\text{ ms}$. The planner continuously adapts between 2-event direct stepping and 4-event climb-over strategies across wall widths up to $2.50\text{ m}$, modulates lift clearance to obstacle height ($z_{\text{clr}} = h + 0.11\text{ m}$), and smoothly transitions from sub-degree level-chassis trajectories ($h \le 0.75\text{ m}$) to terrain-conforming pitch-assisted trajectories for vertical cliffs up to $1.20\text{ m}$ ($20/20$ success vs.\ $5/20$ for fixed-level planning), while safely rejecting physically infeasible terrain.
+    \item \textbf{Closed-Loop Pre-Traversal Self-Alignment for Arbitrary Initial Poses:} A dedicated pre-traversal alignment state machine automatically retracts extended manipulators, folds the boom safely above ground, and executes reverse Ackermann alignment whenever the machine starts too close, laterally offset, or yaw-misaligned, achieving $20/20$ one-click initiation success.
+    \item \textbf{Multi-Rate Bounded Residual Learning over a Whole-Body Force-Tracking Manifold:} Decoupling a 5 Hz task-space PPO residual policy from a 200 Hz contact-Jacobian force allocation and wheel-arm synchronization manifold prevents flat-RL exploration collapse and off-policy drift. Under 48 severe field-uncertainty stress scenarios (unknown mass/CoM shift, soft deformable soil, LiDAR height bias, wet mud, hydraulic derating, and lateral cross-slope), bounded residual adaptation raises success rate by $+12.5\%$ over classical whole-body force control ($+33.3\%$ under soft-soil and sensor bias, $+16.7\%$ under severe combined perturbations) while maintaining $0.000\%$ unintended wheel-leg unloading.
+    \item \textbf{Asymmetric Teacher--Student Distillation for Pure Onboard Deployment:} Online DAgger distills the privileged 5 Hz teacher into a four-frame onboard student MLP operating strictly on noisy IMU, joint encoders, hydraulic cylinder pressure proxies, and noisy LiDAR in $0.019\text{ ms}$ per step ($>180\times$ faster than online CEM-MPC), matching teacher performance across all 196 unseen evaluation scenarios ($100.0\%$ nominal, $100.0\%$ 1.20 m cliffs, $81.25\%$ hard field stress) and significantly outperforming offline behavioral cloning under covariate shift.
+\end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_arch_en.png}
+    \caption{Three-stage hierarchical architecture of \textbf{FB-HRL}. \textbf{Stage~I (Terrain Perception, Action Masking \& Dual-Mode Planning):} A 21-point onboard LiDAR profile extracts longitudinal terrain features $(w, h, \Delta z_{\text{bank}})$ to drive a 6-mode feasibility mask $\mathbf{m}$, closed-loop pre-traversal self-alignment (Phase~$-1$), and a $1.67\text{ ms}$ contact-sequence trajectory planner that automatically bifurcates between level-chassis ($h \le 0.75\text{ m}$) and pitch-assisted ($0.75\text{--}1.20\text{ m}$) cliff modes. \textbf{Stage~II (Residual Policy \& DAgger Distillation):} A privileged PPO teacher $\pi_T$ supervises a 4-frame onboard student $\pi_S$ via online DAgger; privileged contact forces are cut off at deployment, leaving a pure onboard sensor stream producing 6D task-space residuals $\Delta\mathbf{a}_t$ at 5 Hz. \textbf{Stage~III (Whole-Body Contact-Force Tracking Manifold):} 4-joint contact-Jacobian force allocation, wheel-arm longitudinal synchronization, and 200 Hz servo allocation coordinate all 21 actuators to maintain balanced 5-contact equilibrium with zero unintended wheel-leg unloading.}
+    \label{fig:arch}
+\end{figure*}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related} reviews related literature on walking excavators, multi-contact trajectory planning, residual reinforcement learning, and asymmetric distillation. Section~\ref{sec:modeling} formulates the 21-DoF excavator dynamics, flat-back planar contact constraint, and five-contact wheel-leg load equilibrium conditions. Section~\ref{sec:method} details the three-stage FB-HRL planning and learning framework with complete algorithms. Section~\ref{sec:setup} defines the evaluation metrics (including unintended wheel-leg unloading) and multi-suite experimental protocol. Section~\ref{sec:results} presents the 17-method comparative benchmark, hard field-uncertainty stress analysis, ablation studies, and hyperparameter sensitivity sweeps. Section~\ref{sec:envelope} examines multi-size geometric adaptation, 200 Hz five-contact mechanics, and continuous multi-terrain traversal. Section~\ref{sec:discussion} analyzes physical failure boundaries and real-machine transfer considerations, and Section~\ref{sec:conclusion} concludes the paper.
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Autonomous Walking Excavators and Heavy Legged Machinery}
+Research on autonomous walking excavators has advanced substantially around full-scale platforms such as ETH Zurich's Menzi Muck M545 (HEAP)~\cite{jud2021heap} and DFKI's ARTER~\cite{babu2025iros}. Early control architectures focused on active chassis balancing via leg cylinder force control~\cite{hutter2017towards} and whole-body optimization for rough-terrain four-wheel driving~\cite{jelavic2022whole,jelavic2021lstp}. Parallel efforts addressed autonomous earthmoving, trenching, and dry-stone wall assembly using model-based impedance control and reinforcement learning~\cite{egli2022soil,jud2019autonomous,johns2023framework}. While these systems demonstrated impressive four-wheel rough-terrain mobility and manipulation, they did not use the excavator arm to actively lift wheel axles over impassable vertical cliffs, wide walls, or deep trenches.
+
+Closer to extreme obstacle crossing, classical kinematic gait sequences for spider excavators were investigated using quasi-static stability margins~\cite{roemer2017walking,karkoub2019dynamic}, yet they lacked closed-loop contact-force regulation and online adaptation. Recently, Babu and Kirchner~\cite{babu2025iros} introduced hierarchical reinforcement learning with invalid action masking (HRL+IAM) to execute stepping locomotion on the ARTER platform. Their policy outputs discrete velocity primitives while an action mask prunes invalid phase transitions. However, discrete high-level velocity selection without explicit whole-body contact-Jacobian force allocation struggles under multi-ton dynamic load transfer, cannot continuously adapt to 1.20 m vertical ledges or arbitrary obstacle widths, and does not provide onboard contact-free distillation. Our work bridges this gap by combining continuous geometry-parametric dual-mode trajectory planning, 200 Hz contact-Jacobian force control, bounded residual reinforcement learning, and online DAgger distillation.
+
+\subsection{Multi-Contact Trajectory Planning and Whole-Body Force Control}
+Multi-contact locomotion planning for legged and limbed robots has been extensively studied through centroidal dynamics optimization~\cite{orin2013centroidal,dai2014whole}, whole-body quadratic programming (QP)~\cite{bellicoso2018dynamic,wensing2013generation,herzog2016momentum}, and contact-implicit or phase-based trajectory optimization~\cite{winkler2018gait,posa2014direct,sleiman2021unified}. On quadrupeds such as ANYmal~\cite{hutter2016anymal,jenelten2020perceptive} and humanoid multi-contact climbers~\cite{bouyarmane2012humanoid,caron2019stair}, contact-Jacobian force distribution ensures that ground reaction forces stay strictly within friction cones while preventing unintended limb liftoff. Similarly, sampling-based model predictive control (such as CEM-MPC and MPPI)~\cite{williams2017mppi,howell2022predictive} can optimize non-smooth multi-contact trajectories online, but incurs substantial per-step computational burden when evaluating full rigid-body contact dynamics at control rate.
+
+For heavy hydraulic machinery, contact transitions involve 60--96 kN load transfers coupled with strict hydraulic flow and pressure limits~\cite{mattila2017survey,koivumaki2015stability}. Purely numerical online nonlinear MPC is prohibitively slow for real-time 200 Hz actuation, whereas purely open-loop analytical planners degrade rapidly under payload shift, soft-soil sinkage, and perception errors. FB-HRL resolves this dilemma by executing analytical contact-sequence planning in $1.67\text{ ms}$ once per obstacle, delegating 200 Hz force equilibrium to a closed-form contact-Jacobian manifold, and learning a sub-millisecond residual policy to compensate real-world model mismatch online.
+
+\subsection{Residual Reinforcement Learning, Action Masking, and Asymmetric Distillation}
+End-to-end deep reinforcement learning has achieved remarkable locomotion agility on lightweight quadrupeds~\cite{hwangbo2019learning,rudin2022learning,miki2022learning}, yet flat end-to-end policies face severe sample inefficiency and safety risks when applied directly to 14.6-ton articulated machinery with 21 coupled hydraulic actuators and strict ground-contact constraints. Residual reinforcement learning~\cite{johannink2019residual,silver2018residual,xie2020allsteps} mitigates exploration collapse by learning bounded corrections atop a stabilizing model-based controller. On-policy trust-region algorithms such as PPO~\cite{schulman2017ppo} exhibit strong stability under non-stationary domain randomization, whereas off-policy actor--critic methods such as SAC~\cite{haarnoja2018sac} and TD3~\cite{fujimoto2018td3} can suffer replay-buffer staleness and Q-value overestimation when terrain dynamics shift across curriculum stages~\cite{ostrovski2021difficulty}.
+
+Invalid Action Masking (IAM)~\cite{huang2022closer,ontanon2019action} restricts high-level discrete decisions to physically admissible subsets, preventing catastrophic actions without relying solely on soft reward shaping. Finally, privileged teacher--student distillation via online DAgger~\cite{ross2011dagger,lee2020learning,kumar2021rma,margolis2022rapid} enables deployable onboard policies to infer unobservable physical properties---such as mass, friction, and ground compliance---from temporal proprioceptive histories without requiring ground-truth contact force sensors. Our work integrates these paradigms into a cohesive heavy-machinery planning stack and evaluates them systematically against classical planners, online MPC, off-policy RL, offline behavioral cloning, and external HRL baselines.
+
+% ============================================================================
+\section{System Dynamics, Flat-Back Contact Constraints, and Wheel-Leg Load Equilibrium}
+\label{sec:modeling}
+
+\subsection{21-DoF Menzi Muck M545 Multibody Dynamics}
+We model the full-scale 14.6-ton Menzi Muck M545 walking excavator in MuJoCo~\cite{todorov2012mujoco} using authentic mass, inertia, geometry, and actuator limits derived from the machine CAD specifications (Table~\ref{tab:m545_params}). The excavator consists of a floating undercarriage chassis (\texttt{BASE}), a 360$^\circ$ rotating upper cabin (\texttt{CABIN}), four independently articulated wheel-leg assemblies (\texttt{LF}, \texttt{RF}, \texttt{LH}, \texttt{RH}) with hip-flexion/extension (\texttt{HFE}), steering, and wheel-drive joints, and a 5-DoF hydraulic manipulator comprising turret slew (\texttt{J\_TURN}), boom (\texttt{J\_BOOM}), dipper (\texttt{J\_DIPPER}), telescopic boom extension (\texttt{J\_TELE}), and bucket pitch (\texttt{J\_SHOVEL}).
+
+\begin{table}[t]
+\centering
+\caption{Physical Parameters and Hydraulic Limits of the 21-DoF M545 Model}
+\label{tab:m545_params}
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Physical Parameter / Actuator} & \textbf{Symbol} & \textbf{Value / Limit} \\
+\midrule
+Total nominal vehicle mass & $m_{\text{nom}}$ & $14{,}632\text{ kg}$ ($143.54\text{ kN}$) \\
+Nominal wheelbase & $L$ & $4.73\text{ m}$ \\
+Front / rear track width & $B_f / B_r$ & $3.24\text{ m} \,/\, 2.52\text{ m}$ \\
+Tire outer radius & $r_w$ & $0.6296\text{ m}$ \\
+Nominal resting chassis height & $z_{\text{rest}}$ & $0.985\text{ m}$ \\
+Flat-back bucket plate area & $A_{\text{back}}$ & $0.55\text{ m}^2$ ($0.50\times 1.10\text{ m}$ eff.) \\
+Boom / dipper torque limits & $\tau_{\text{boom}}, \tau_{\text{dip}}$ & $\pm 420 / \pm 280\text{ kN}\cdot\text{m}$ \\
+Telescopic force / shovel torque & $f_{\text{tele}}, \tau_{\text{shov}}$ & $\pm 180\text{ kN} / \pm 180\text{ kN}\cdot\text{m}$ \\
+Turret slew / leg \texttt{HFE} torque & $\tau_{\text{turn}}, \tau_{\text{HFE}}$ & $\pm 125 / \pm 125\text{ kN}\cdot\text{m}$ \\
+Wheel traction drive torque & $\tau_{\text{wheel}}$ & $\pm 11\text{ kN}\cdot\text{m}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Let $\mathbf{q} \in \mathbb{R}^{32}$ denote the generalized coordinates (7D floating-base pose plus 25 internal joint coordinates including four-bar leg parallelism linkages) and $\dot{\mathbf{q}} \in \mathbb{R}^{31}$ the generalized velocities. The rigid-body equations of motion are governed by:
+\begin{equation}
+    \mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q},\dot{\mathbf{q}})\dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) = \mathbf{S}^\top \boldsymbol{\tau} + \sum_{k \in \mathcal{C}} \mathbf{J}_k(\mathbf{q})^\top \mathbf{f}_k,
+    \label{eq:eom}
+\end{equation}
+where $\mathbf{M}(\mathbf{q}) \in \mathbb{R}^{31\times 31}$ is the symmetric positive-definite mass matrix, $\mathbf{C}\dot{\mathbf{q}} + \mathbf{g}$ aggregates Coriolis, centrifugal, and gravitational forces, $\mathbf{S} \in \mathbb{R}^{21\times 31}$ maps the 21 actuated hydraulic channels $\boldsymbol{\tau} \in [\boldsymbol{\tau}_{\min}, \boldsymbol{\tau}_{\max}]$ to generalized forces, $\mathcal{C} = \{\mathrm{LF}, \mathrm{RF}, \mathrm{LH}, \mathrm{RH}, \mathrm{back}\}$ indexes the five primary terrain contacts, $\mathbf{J}_k(\mathbf{q}) \in \mathbb{R}^{3\times 31}$ is the world-frame contact Jacobian of contact $k$, and $\mathbf{f}_k = [f_{x,k}, f_{y,k}, f_{z,k}]^\top$ is the corresponding 3D ground-reaction force constrained to the Coulomb friction cone:
+\begin{equation}
+    f_{z,k} \ge 0, \qquad \sqrt{f_{x,k}^2 + f_{y,k}^2} \le \mu_k f_{z,k}.
+    \label{eq:friction_cone}
+\end{equation}
+All hydraulic channels respect realistic M545 actuator torque limits (Table~\ref{tab:m545_params}) as well as proportional-valve flow velocity bounds ($\dot{q}_{\text{turn}} \le 26^\circ/\text{s}$, $\dot{q}_{\text{boom}} \le 16^\circ/\text{s}$, $\dot{q}_{\text{dip}} \le 19.5^\circ/\text{s}$, $\dot{q}_{\text{tele}} \le 0.28\text{ m/s}$, $\dot{q}_{\text{shov}} \le 28.6^\circ/\text{s}$).
+
+\subsection{Flat-Back Bucket Planar Contact and Soil-Bearing Constraint}
+To prevent ground destruction and sinkage on deformable terrain, the excavator bucket is equipped with an actuated pitch joint \texttt{J\_SHOVEL} ($\theta_s \in [-2.2, 1.8]\text{ rad}$) and an explicit planar back-plate contact geometry (\texttt{bucket\_back\_plate}, half-extents $0.25 \times 0.98 \times 0.035\text{ m}$, mounted at structural plate angle $\alpha = 54^\circ$ in the bucket frame). Let $\mathbf{R}_{\text{sh}}(\mathbf{q}) \in SO(3)$ denote the world orientation of the bucket body. The outward unit normal of the flat back plate is:
+\begin{equation}
+    \mathbf{n}_b(\mathbf{q}) = \mathbf{R}_{\text{sh}}(\mathbf{q}) \begin{bmatrix} \cos\alpha & 0 & \sin\alpha \end{bmatrix}^\top.
+    \label{eq:back_normal}
+\end{equation}
+Given local terrain surface outward normal $\mathbf{n}_s$ (typically $[0, 0, 1]^\top$ on horizontal decks), planar flat-back contact requires both angular normal alignment and exclusive planar load bearing:
+\begin{align}
+    e_{\text{align}}(\mathbf{q}) &= \arccos\!\big(\operatorname{clip}(\mathbf{n}_b(\mathbf{q})^\top (-\mathbf{n}_s),-1,1)\big) \nonumber \\
+                                 &\le e_{\max}, \label{eq:align_constr} \\
+    f_{z,\text{back}} &\in [F_{\min}, F_{\max}], \quad \max(f_{z,\text{edge}}, f_{z,\text{wrist}}) \le \epsilon_c, \label{eq:plate_constr}
+\end{align}
+where $f_{z,\text{edge}}$ and $f_{z,\text{wrist}}$ denote parasitic contact forces on the cutting edge or wrist linkage ($\epsilon_c = 500\text{ N}$). Under nominal vertical support loads $f_{z,\text{back}} \in [60, 96]\text{ kN}$, the effective bearing pressure on the flat back plate is:
+\begin{equation}
+    p_{\text{back}} = \frac{f_{z,\text{back}}}{A_{\text{back}}} \approx \frac{88\text{ kN}}{0.55\text{ m}^2} \approx 160\text{ kPa} < p_{\text{soil,max}} \approx 200\text{ kPa},
+    \label{eq:soil_pressure}
+\end{equation}
+which remains safely below typical soft cohesive soil bearing limits, whereas concentrated cutting-edge loading ($A_{\text{edge}} \approx 0.0375\text{ m}^2$) drives ground stress to $\approx 2530\text{ kPa}$ ($15.8\times$ higher). Throughout this paper, Eqs.~(\ref{eq:align_constr})--(\ref{eq:soil_pressure}) are enforced as hard physical operating constraints across all planning and control stages.
+
+\subsection{Five-Contact Static Equilibrium and Non-Unloading Conditions}
+During extreme-terrain traversal, the machine alternates between two nominal contact topologies:
+\begin{enumerate}
+    \item \textbf{Four-Wheel Support Phases ($\mathcal{P}_{4\text{W}}$):} Approach, alignment, bucket stowage, and post-crossing transit ($f_{z,\text{back}} < 1.5\text{ kN}$). All four wheel-legs must remain firmly loaded above a positive contact threshold $F_{\text{th}} = 2.0\text{ kN}$:
+    \begin{equation}
+        \min_{i \in \{\mathrm{LF},\mathrm{RF},\mathrm{LH},\mathrm{RH}\}} f_{z,i}(t) \ge F_{\text{th}}, \qquad \forall t \in \mathcal{P}_{4\text{W}}.
+        \label{eq:no_unload_4w}
+    \end{equation}
+    \item \textbf{Three-Point Bucket-Assisted Support Phases ($\mathcal{P}_{3\text{P}}$):} Lifting and driving either the front axle $\mathcal{L}_{\text{lift}} = \{\mathrm{LF}, \mathrm{RF}\}$ or rear axle $\mathcal{L}_{\text{lift}} = \{\mathrm{LH}, \mathrm{RH}\}$ across a terrain feature while the complementary axle $\mathcal{S}_{\text{sup}}$ and the bucket back plate bear the full vehicle weight. Quasi-static longitudinal force and pitch-moment equilibrium yield the required vertical bucket support force:
+    \begin{align}
+        f_{z,\text{back}} + \sum_{j \in \mathcal{S}_{\text{sup}}} f_{z,j} &= m g, \label{eq:fz_sum} \\
+        f_{z,\text{back}}^{\text{eq}} &= m g \,\frac{x_{\text{CoM}} - x_{\text{sup}}}{x_{\text{back}} - x_{\text{sup}}}, \label{eq:fgrav}
+    \end{align}
+    where $x_{\text{CoM}}$, $x_{\text{sup}}$, and $x_{\text{back}}$ are the longitudinal world coordinates of the total center of mass, grounded supporting axle, and flat-back contact center, respectively. Rational multi-contact planning requires that ONLY the intentionally lifted axle unloads cleanly ($f_{z,i} \to 0,\; \forall i \in \mathcal{L}_{\text{lift}}$), while BOTH wheels of the supporting axle remain positively and symmetrically loaded:
+    \begin{align}
+        \min_{j \in \mathcal{S}_{\text{sup}}} f_{z,j}(t) &\ge F_{\text{th}}, \nonumber \\
+        \text{LBI}(t) &= \frac{|f_{z,L}(t) - f_{z,R}(t)|}{f_{z,L}(t) + f_{z,R}(t)} \ll 1.
+        \label{eq:no_unload_3p}
+    \end{align}
+\end{enumerate}
+Violation of Eq.~(\ref{eq:no_unload_4w}) or Eq.~(\ref{eq:no_unload_3p}) indicates unintended wheel-leg unloading (floating wheel-leg or three-legged teetering), which compromises traction, structural load sharing, and roll safety. Moreover, notice from Eq.~(\ref{eq:fgrav}) that when unknown payload mass $\Delta m$ or longitudinal center-of-mass shift $\Delta x_{\text{CoM}}$ occurs in field operations, a fixed analytical controller relying on nominal CAD parameters $(m_{\text{nom}}, x_{\text{CoM,nom}})$ incurs a systematic equilibrium force error:
+\begin{align}
+    \Delta F_{\text{eq}} &= \frac{(m_{\text{nom}} + \Delta m)\,g\,(x_{\text{CoM,nom}} + \Delta x_{\text{CoM}} - x_{\text{sup}})}{x_{\text{back}} - x_{\text{sup}}} \nonumber \\
+                         &\quad - \frac{m_{\text{nom}} g\,(x_{\text{CoM,nom}} - x_{\text{sup}})}{x_{\text{back}} - x_{\text{sup}}},
+    \label{eq:model_mismatch}
+\end{align}
+which can exceed $25\text{--}35\text{ kN}$ under $\pm 30\%$ payload and $\pm 0.5\text{ m}$ CoM shifts. This physical mismatch motivates our hierarchical residual learning and onboard distillation architecture.
+
+% ============================================================================
+\section{Hierarchical Force-Aware Trajectory Planning Framework}
+\label{sec:method}
+
+As illustrated in Fig.~\ref{fig:arch}, FB-HRL decomposes extreme-terrain traversal into three tightly coupled stages operating across distinct time scales: one-shot analytical planning at obstacle encounter (Stage~I), 5 Hz closed-loop residual adaptation with online DAgger distillation (Stage~II), and 200 Hz whole-body contact-Jacobian force tracking (Stage~III).
+
+\subsection{Stage I: Feasibility-Masked Dual-Mode Trajectory Planning and Pre-Traversal Alignment}
+
+\subsubsection{Terrain Perception and 6-Mode Action Masking}
+Before entering an obstacle zone, an onboard LiDAR extracts a 21-point local longitudinal elevation profile $\mathbf{z}_{\text{prof}} \in \mathbb{R}^{21}$ spanning $[-4.0, +6.0]\text{ m}$ relative to the chassis frame, from which longitudinal feature width $w$, height/depth $h$, and far-bank elevation offset $\Delta z_{\text{bank}}$ are identified. Six discrete high-level traversal modes are defined:
+\begin{align}
+    \mathcal{M} = \{&\texttt{rolling},\, \texttt{direct\_step},\, \texttt{step\_up}, \nonumber \\
+                    &\texttt{step\_down},\, \texttt{climb\_over},\, \texttt{reject}\}.
+\end{align}
+Based on the excavator's geometric reach, wheelbase ($L = 4.73\text{ m}$), tire radius ($r_w = 0.63\text{ m}$), and underbelly clearance ($1.42\text{ m}$), a binary feasibility mask $\mathbf{m} \in \{0,1\}^6$ admits only physically safe modes:
+\begin{itemize}
+    \item \textbf{Deep Trench:} $w \le 0.20\text{ m} \to \texttt{rolling}$; $w \in (0.20, 1.40]\text{ m}$ and $|\Delta z_{\text{bank}}| \le 0.25\text{ m} \to \texttt{direct\_step}$ (2 axle events); $w > 1.40\text{ m} \to \texttt{reject}$ (safe stop before trench).
+    \item \textbf{Concrete Wall / Log / Pipe:} $h \le 0.14\text{ m} \to \texttt{rolling}$; $h \in (0.14, 0.75]\text{ m}$ and $w \le 1.40\text{ m} \to \texttt{direct\_step}$ (2 axle events); flat-top walls with $w \in (1.40, 3.50]\text{ m}$ and $h \le 0.75\text{ m} \to \texttt{climb\_over}$ (4 axle events: front climb-up, front descend or rear climb-up depending on $w \lessgtr L$, traverse, and descend); $h > 0.75\text{ m}$ or $w > 3.50\text{ m} \to \texttt{reject}$.
+    \item \textbf{Vertical Ledge / Cliff (Step-Up \& Step-Down):} $h \le 0.18\text{ m} \to \texttt{rolling}$; $h \in (0.18, 1.25]\text{ m} \to \texttt{step\_up}$ or \texttt{step\_down}; $h > 1.25\text{ m} \to \texttt{reject}$.
+\end{itemize}
+
+\subsubsection{Dual-Mode Contact-Sequence Reference Trajectory Generation}
+For every admissible mode, the planner compiles a chronological sequence of axle-crossing events $\mathcal{G}_{\text{ev}} = \{e_1, \dots, e_K\}$ ($K=2$ for direct crossing and cliffs, $K=4$ for wide climb-over walls). Each event specifies the active axle $a_k \in \{0,1\}$, approach stop coordinate $x_{\text{stop},k}$, crossing exit coordinate $x_{\text{cross},k}$, flat-back bucket anchor $(x_{b,k}, z_{b,k})$, obstacle-adaptive wheel-lift clearance $z_{\text{clr},k}$, chassis elevation reference $(z_{d,k}, z_{\text{post},k})$, and chassis pitch reference $(\phi_{\text{ref},k}, \phi_{\text{post},k})$.
+
+Three geometric adaptations ensure physical safety and stability across wide size variations:
+\begin{enumerate}
+    \item \textbf{Height-Adaptive Clearance Without Excessive CoM Lift:} Rather than raising wheels to maximum cylinder stroke (which raises the center of mass and reduces roll stability), the lifted-wheel clearance arc tracks the measured obstacle height with a bounded safety margin:
+    \begin{align}
+        z_{\text{clr}} &= h + 0.11\text{ m}, \nonumber \\
+        z_d &= \min\!\big(1.36,\, \max(z_{\text{rest}},\, h + 0.42,\, z_{\text{clr}} + 0.30)\big).
+    \end{align}
+    For tall walls ($h > 0.50\text{ m}$), an analytical forward touchdown offset $\Delta x_{\text{beam}} = 1.6\max(0, h - 0.50)\text{ m}$ ensures the sloping front leg beams clear the far corner before lowering.
+    \item \textbf{Width-Adaptive Topology Switching ($w = 1.40\text{ m}$):} When a flat-top barrier exceeds $1.40\text{ m}$, the planner automatically transitions from 2-event direct stepping to a 4-event climb-over sequence. Furthermore, for intermediate widths $w \in (1.40, L)$, where the front axle reaches the far edge before the rear axle reaches the near edge, the planner orders the four events chronologically as Front-Up $\to$ Front-Down $\to$ Rear-Up $\to$ Rear-Down, preventing mid-wall geometric deadlocks.
+    \item \textbf{Dual-Mode Vertical Cliff Trajectory ($h \in (0.18, 1.25]\text{ m}$):} For moderate steps ($h \le 0.75\text{ m}$), the planner generates a strictly level-chassis trajectory ($\phi_{\text{ref}} \equiv 0^\circ$), maintaining sub-degree stability. For ultra-high vertical cliffs ($h \in (0.75, 1.25]\text{ m}$), where zero-pitch crossing exhausts leg stroke and causes underbelly interference at the ledge edge, the planner activates a smooth terrain-conforming pitch-assisted trajectory:
+    \begin{equation}
+        \phi_{\text{str}}(h) = \arcsin\!\left(\operatorname{clip}\!\left(\frac{h - h_0}{L},\, 0,\, 0.24\right)\right),
+        \label{eq:dual_pitch}
+    \end{equation}
+    where $h_0 = 0.65\text{ m}$ for step-up ($\phi_{\text{ref}} = -\phi_{\text{str}}$, nose-up) and $h_0 = 0.62\text{ m}$ for step-down ($\phi_{\text{ref}} = +\phi_{\text{str}}$, nose-down, reaching $\pm 6.7^\circ$ at $h=1.20\text{ m}$), slewed smoothly at $\le 3.2^\circ/\text{s}$. Concurrently, mid-straddle chassis elevation $z_{\text{mid}}(h)$ and step-down front step-out distance ($x_{\text{cross},f} = x_{\text{edge}} + 1.85\text{ m}$, $x_{b,f} = x_{\text{edge}} + 2.15\text{ m}$) keep all four leg cylinders well within their mid-stroke workspace with generous underbelly edge clearance.
+\end{enumerate}
+
+The entire analytical contact-sequence trajectory is computed in $0.0087\text{ ms}$; adding a damped Gauss-Newton inverse kinematics (IK) reachability pre-check for all planned bucket anchors brings total one-shot planning latency to $1.666\text{ ms}$.
+
+\subsubsection{Closed-Loop Pre-Traversal Self-Alignment (Phase $-1$)}
+When traversal is triggered from an arbitrary field parking pose $(x_0, y_0, \psi_0, \mathbf{q}_{\text{arm},0})$---such as parked $0.25\text{ m}$ from a wall, yawed by $\pm 10^\circ$, laterally offset, or with an extended arm---the planner automatically enters Phase~$-1$ before executing $\mathcal{G}_{\text{ev}}$:
+\begin{enumerate}
+    \item \textit{Safe Arm Retraction:} Raise the boom and retract the telescopic boom first to lift any lowered bucket clear of ground obstacles, then fold all five arm joints to the compact travel posture $\mathbf{q}_{\text{arm,0}}$.
+    \item \textit{Reverse Ackermann Alignment:} If the chassis lies past the required approach runway ($x_0 > x_{\text{stop},1} - 0.35\text{ m}$) or exhibits excessive heading/lateral error ($|\psi_0| > 3.5^\circ$ or $|y_0| > 0.15\text{ m}$), execute controlled reverse driving ($v = -0.24\text{ m/s}$) with proportional Ackermann steering until aligned with the runway, then transition seamlessly into Phase~0.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.96\columnwidth}@{}}
+\toprule
+\textbf{Algorithm 1:} Stage I Feasibility-Masked Dual-Mode Planning \& Pre-Traversal Alignment \\
+\midrule
+\textbf{Input:} Onboard LiDAR profile $\mathbf{z}_{\text{prof}}$, initial pose $(x_0, y_0, \psi_0, \mathbf{q}_{\text{arm},0})$ \\
+\textbf{Output:} Admissible mode $m^*$, event graph $\mathcal{G}_{\text{ev}}$, or safe rejection \\
+\textbf{1:} Extract longitudinal terrain features $(w, h, \Delta z_{\text{bank}}, x_{\text{feat}})$ from $\mathbf{z}_{\text{prof}}$. \\
+\textbf{2:} Compute binary feasibility mask $\mathbf{m}\in\{0,1\}^6$ from wheelbase, leg stroke, and reach bounds. \\
+\textbf{3:} \textbf{if} only $m_{\text{reject}}=1$ \textbf{then} command brake ($v_d \leftarrow 0$); \textbf{return} \texttt{REJECT}. \\
+\textbf{4:} Select optimal admissible mode $m^* \in \mathcal{M}$. \\
+\textbf{5:} \textbf{if} $m^* = \texttt{direct\_step}$ \textbf{then} set $z_{\text{clr}} \leftarrow h + 0.11\text{ m}$, $\Delta x_{\text{beam}} \leftarrow 1.6\max(0, h-0.50)$, compile 2-event graph $\mathcal{G}_{\text{ev}}$ with $\phi_{\text{ref}} \equiv 0^\circ$. \\
+\textbf{6:} \textbf{else if} $m^* = \texttt{climb\_over}$ \textbf{then} compile 4-event graph $\mathcal{G}_{\text{ev}}$ ordered by $w \lessgtr L$ with $\phi_{\text{ref}} \equiv 0^\circ$. \\
+\textbf{7:} \textbf{else if} $m^* \in \{\texttt{step\_up}, \texttt{step\_down}\}$ \textbf{then} \\
+\textbf{8:} \quad \textbf{if} $h \le 0.75\text{ m}$ \textbf{then} set $\phi_{\text{ref}} \equiv 0^\circ$ (level-chassis mode); \\
+\textbf{9:} \quad \textbf{else} compute smooth pitch reference $\phi_{\text{str}}(h)$ via Eq.~(\ref{eq:dual_pitch}) and elevated $z_{\text{mid}}(h)$; \\
+\textbf{10:} \quad compile 2-event vertical cliff graph $\mathcal{G}_{\text{ev}}$. \\
+\textbf{11:} Verify bucket anchor IK reachability for all $e_k \in \mathcal{G}_{\text{ev}}$ (total $1.67\text{ ms}$). \\
+\textbf{12:} \textbf{if} arm not folded \textbf{or} $x_0 > x_{\text{stop},1}-0.35$ \textbf{or} $|\psi_0|>3.5^\circ$ \textbf{or} $|y_0|>0.15$ \textbf{then} \\
+\textbf{13:} \quad prepend Phase~$-1$ (retract/fold arm $\to$ reverse Ackermann alignment). \\
+\textbf{14:} \textbf{return} $(m^*, \mathcal{G}_{\text{ev}})$. \\
+\bottomrule
+\end{tabular}
+\label{alg:stage1}
+\end{table}
+
+\subsection{Stage II: Multi-Rate Residual Policy and Asymmetric DAgger Distillation}
+
+\subsubsection{5 Hz Privileged Task-Space Residual PPO Teacher}
+During the four active multi-contact phases of each axle crossing---Phase~2 (bucket descent and preload), Phase~3 (axle lift and unloading), Phase~4 (three-point bridge crossing), and Phase~5 (far-side soft touchdown)---a 5 Hz privileged teacher policy $\pi_T(\Delta\mathbf{a}_t \mid \mathbf{o}_t^{\text{priv}})$ modulates the analytical reference trajectory and contact wrench in task space. The privileged observation $\mathbf{o}_t^{\text{priv}} \in \mathbb{R}^{45}$ concatenates the 21-point elevation profile, 4D one-hot task indicator, 4D one-hot contact phase indicator, and 16D kinematic/contact state (active axle, chassis pitch, roll, pitch rate, longitudinal/vertical velocities, wheel-clearance error, remaining crossing distance, flat-back vertical/longitudinal contact forces, normal alignment error, individual supporting-wheel forces, lifted-wheel load, chassis height error, and bucket-to-chassis lever arm).
+
+The teacher network is a two-hidden-layer $128 \times 128$ Tanh MLP whose final linear layer is zero-initialized so training starts identically from the stabilizing analytical manifold. Its bounded output $\mathbf{u}_t \in [-1, 1]^6$ maps to a 6D task-space residual vector:
+\begin{equation}
+    \Delta\mathbf{a}_t = \alpha \begin{bmatrix}
+        0.08\,u_1 \\ 0.08\,u_2 \\ 14.0\,u_3\text{ kN} \\ 0.09\,u_4\text{ m/s} \\ 12.0\,u_5\text{ kN} \\ 0.05\,u_6\text{ m/s}
+    \end{bmatrix}
+    = \begin{bmatrix}
+        \Delta z_{\text{clr}} \\ \Delta z_b \\ \Delta F_z \\ \Delta v_x \\ \Delta F_x \\ \Delta \dot{z}_{\text{land}}
+    \end{bmatrix},
+    \label{eq:residual_action}
+\end{equation}
+where $\alpha > 0$ controls residual authority ($\alpha = 1.0$ default; sensitivity analyzed in Section~\ref{sec:sensitivity}). Table~\ref{tab:obs_act} details the complete 45D privileged teacher observation, 38D per-frame onboard student sensor vector, and 6D residual action bounds, ensuring full reproducibility of both training and deployment interfaces.
+
+\begin{table}[t]
+\centering
+\caption{Observation Spaces (Privileged Teacher vs.\ Pure Onboard Student) and Bounded Task-Space Residual Actions}
+\label{tab:obs_act}
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcl}
+\toprule
+\textbf{Interface} & \textbf{Component} & \textbf{Dim} & \textbf{Physical Meaning / Noise Model} \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{Privileged\\Teacher\\$\mathbf{o}_t^{\text{priv}}$ (45D)}}
+ & Elevation profile $\mathbf{z}_{\text{prof}}$ & 21 & True local terrain profile $[-4, +6]\text{ m}$ \\
+ & Task / Phase one-hot & 8 & 4 terrain types + 4 active contact phases \\
+ & Chassis \& crossing state & 9 & Axle, $\phi, \theta, \dot{\phi}, \dot{x}, \dot{z}, e_{\text{clr}}, \Delta x_{\text{rem}}, \Delta z_b$ \\
+ & Bucket contact oracle & 4 & $f_{z,\text{back}}, f_{x,\text{back}}, e_{\text{align}}$, lever arm \\
+ & Wheel force oracle & 3 & $f_{z,\text{sup},L}, f_{z,\text{sup},R}, \bar{f}_{z,\text{lift}}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Onboard\\Student\\$\mathbf{o}_t^{\text{onb}}$ (38D$\times 4$)}}
+ & Noisy IMU & 4 & $\phi, \theta$ ($\sigma\!=\!0.004\text{ rad}$ + bias), $\dot{x}, \dot{z}$ ($\sigma\!=\!0.01$) \\
+ & Hydraulic pressures $\mathbf{p}_{\text{cyl}}$ & 6 & Boom, dipper, tele, shovel, F/R HFE ($3\%$ noise) \\
+ & Encoders \& planner state & 7 & Front/rear HFE angles, axle flag, 4D phase \\
+ & Noisy LiDAR profile & 21 & Local elevation ($\sigma_{\text{LiDAR}} = 2.5\text{ cm}$) \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{Task-Space\\Residual\\$\Delta\mathbf{a}_t$ (6D)}}
+ & Trajectory trims & 2 & $\Delta z_{\text{clr}} \in \pm 0.08\text{ m}$, $\Delta z_b \in \pm 0.08\text{ m}$ \\
+ & Contact wrench trims & 2 & $\Delta F_z \in \pm 14\text{ kN}$, $\Delta F_x \in \pm 12\text{ kN}$ \\
+ & Motion timing trims & 2 & $\Delta v_x \in \pm 0.09\text{ m/s}$, $\Delta \dot{z}_{\text{land}} \in \pm 0.05\text{ m/s}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table} Keeping residual corrections bounded within a physically meaningful envelope prevents destructive exploration while providing sufficient authority to compensate unknown mass/CoM mismatch, soft-soil sinkage, perception bias, and low-friction slip.
+
+The teacher is trained using clipped-surrogate PPO~\cite{schulman2017ppo} with Generalized Advantage Estimation ($\gamma = 0.99$, $\lambda = 0.95$, clip ratio $\epsilon = 0.18$) across a three-stage curriculum progressing from moderate obstacles to full-envelope geometry (including 1.20 m vertical cliffs) and severe field-uncertainty domain randomization. The per-step reward prioritizes traversal progress, chassis stability, ride smoothness, energy efficiency, flat-back constraint compliance, and zero unintended wheel unloading:
+\begin{align}
+    r_t &= w_x \Delta x_t - w_\phi \phi_{\max,t} - w_a [a_{z,\max,t} - 0.8]_+ - w_W W_t \nonumber \\
+        &\quad - w_{\text{clr}} e_{\text{clr},t} - w_{\text{tip}}\,\mathbb{I}[f_{z,\text{edge}} > 100\text{ N}] \nonumber \\
+        &\quad - w_{\text{uw}}\,\mathbb{I}\!\left[\min_{j \in \mathcal{S}_{\text{sup}}} f_{z,j} < 3.0\text{ kN}\right] + r_{\text{term}},
+    \label{eq:reward}
+\end{align}
+where $W_t$ is incremental mechanical work (kJ), $e_{\text{clr},t}$ measures clearance shortfall relative to the true terrain surface during training, and $r_{\text{term}}$ grants a positive completion bonus upon safe parking without collisions or contact-constraint violations.
+
+\subsubsection{Online DAgger Asymmetric Distillation to Pure Onboard Student}
+Because ground-truth ground-reaction forces $(f_{z,\text{back}}, f_{x,\text{back}}, f_{z,\text{wheels}})$ are unavailable on physical excavators, we distill $\pi_T$ into a pure onboard student policy $\pi_S(\mathbf{o}_{t-H+1:t}^{\text{onb}})$ operating strictly on real-machine sensors. At each 5 Hz decision step, the onboard observation vector $\mathbf{o}_t^{\text{onb}} \in \mathbb{R}^{38}$ comprises:
+\begin{itemize}
+    \item Noisy IMU pitch, roll, and linear velocities ($\sigma_\phi = \sigma_\theta = 0.004\text{ rad}$, $\sigma_v = 0.01\text{ m/s}$, plus systematic pitch bias);
+    \item Six noisy hydraulic cylinder pressure proxies normalized by rated actuator capacity ($\mathbf{p}_{\text{cyl}} = [p_{\text{boom}}, p_{\text{dip}}, p_{\text{tele}}, p_{\text{shov}}, p_{\text{F-HFE}}, p_{\text{R-HFE}}]^\top$, corrupted with $3\%$ Gaussian sensor noise);
+    \item Front and rear leg-joint encoder angles plus active axle and 4D contact-phase flags from the onboard state machine;
+    \item A 21-point noisy onboard LiDAR elevation profile ($\sigma_{\text{LiDAR}} = 2.5\text{ cm}$).
+\end{itemize}
+Stacking $H=4$ consecutive temporal frames yields a $152$-dimensional input tensor $\mathbf{o}_{t-3:t}^{\text{onb}} \in \mathbb{R}^{152}$ fed into a compact $152 \to 128 \to 128 \to 6$ Tanh MLP ($0.019\text{ ms}$ single-core CPU inference). Through multi-round online DAgger~\cite{ross2011dagger} with decaying teacher-mixing probability $\beta_r : 1.0 \to 0.0$ across full field-uncertainty rollouts:
+\begin{equation}
+    \min_{\psi}\ \mathbb{E}_{\tau \sim \pi_{\text{mix}}(\beta_r)}\!\left[\big\|\pi_{S,\psi}(\mathbf{o}_{t-3:t}^{\text{onb}}) - \pi_T(\mathbf{o}_t^{\text{priv}})\big\|_2^2\right],
+    \label{eq:dagger}
+\end{equation}
+the student visits its own induced state distribution under unknown mass shifts, soil compliance, and perception bias, implicitly inferring latent terrain and contact states from temporal hydraulic-pressure and IMU dynamics. Table~\ref{tab:hyperparams} summarizes all PPO, curriculum, and DAgger training hyperparameters.
+
+\begin{table}[t]
+\centering
+\caption{Three-Stage Curriculum, PPO Teacher, and Online DAgger Distillation Hyperparameters}
+\label{tab:hyperparams}
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llc}
+\toprule
+\textbf{Module} & \textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+\multirow{6}{*}{PPO Teacher $\pi_T$}
+ & Policy / value network & $128 \times 128$ Tanh MLP \\
+ & Discount / GAE $(\gamma, \lambda)$ & $0.99 \,/\, 0.95$ \\
+ & Clipping ratio $\epsilon$ & $0.18$ \\
+ & Actor / critic learning rate & $3\times 10^{-4} \,/\, 1\times 10^{-3}$ \\
+ & Batch size / minibatch & $64$ eps / $512$ steps \\
+ & Curriculum stages (I / II / III) & Mod.\ / Full 1.20 m / Field DR \\
+\midrule
+\multirow{4}{*}{DAgger Student $\pi_S$}
+ & Student network & $152 \to 128 \to 128 \to 6$ Tanh \\
+ & Temporal history window $H$ & $4$ frames ($0.8\text{ s}$ at 5 Hz) \\
+ & Online DAgger rounds / $\beta_r$ & $6\text{--}8$ rounds, $1.0 \to 0.0$ \\
+ & Optimizer / weight decay & Adam ($1.5\times 10^{-3}$), $10^{-5}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.96\columnwidth}@{}}
+\toprule
+\textbf{Algorithm 2:} Stage II Multi-Rate Residual PPO Training \& Online DAgger Distillation \\
+\midrule
+\textbf{Input:} Stage I planner $\mathcal{G}_{\text{ev}}$, Stage III 200 Hz force manifold, curriculum sampler $\mathcal{D}$ \\
+\textbf{Output:} Deployable pure onboard student policy $\pi_{S,\psi}$ (zero contact-force oracle) \\
+\textbf{1:} Initialize Teacher $\pi_{T,\theta}$ ($45\text{D}\to 128\to 128\to 6\text{D}$) with zero-initialized output layer. \\
+\textbf{2:} \textbf{for} curriculum epoch $e = 1, \dots, E_{\text{PPO}}$ \textbf{do} \\
+\textbf{3:} \quad Collect $B=64$ parallel episodes from $\mathcal{D}(e)$ across all 4 terrain families (incl.\ 1.20 m cliffs \& field uncertainties). \\
+\textbf{4:} \quad Compute stability/anti-unloading rewards $r_t$ via Eq.~(\ref{eq:reward}) and GAE advantages $\hat{A}_t$. \\
+\textbf{5:} \quad Update $\pi_{T,\theta}$ and critic $V_\phi$ via clipped PPO surrogate objective; retain best validated $\pi_T^*$. \\
+\textbf{6:} \textbf{end for} \\
+\textbf{7:} Initialize dataset $\mathcal{B}\leftarrow\emptyset$ and Student $\pi_{S,\psi}$ ($4\times 38\text{D}\to 128\to 128\to 6\text{D}$). \\
+\textbf{8:} \textbf{for} online DAgger round $r = 1, \dots, R$ \textbf{do} \\
+\textbf{9:} \quad Set teacher mixing ratio $\beta_r \leftarrow \max(0,\, 1-(r-1)/(R-1))$. \\
+\textbf{10:} \quad Roll out $M=48$ field-uncertainty episodes using $\pi_{\text{mix}} = \beta_r\pi_T^* + (1-\beta_r)\pi_{S,\psi}$. \\
+\textbf{11:} \quad Aggregate $(\mathbf{o}_{t-3:t}^{\text{onb}},\, \pi_T^*(\mathbf{o}_t^{\text{priv}}))$ into $\mathcal{B}$ (cutting off contact-force oracle from student input). \\
+\textbf{12:} \quad Minimize DAgger loss Eq.~(\ref{eq:dagger}) over $\mathcal{B}$ to update $\psi$. \\
+\textbf{13:} \textbf{end for} \\
+\textbf{14:} \textbf{return} Pure onboard student $\pi_{S,\psi}$. \\
+\bottomrule
+\end{tabular}
+\label{alg:stage2}
+\end{table}
+
+\subsection{Stage III: 200 Hz Whole-Body Contact-Force Tracking Manifold}
+
+\subsubsection{Normal-Aligned Bucket Inverse Kinematics (Free-Space Phases)}
+During free-space swing and positioning (Phases~1 and 6), the manipulator tracks target bucket-back positions $(x_b^*, z_b^*)$ while maintaining planar orientation alignment Eq.~(\ref{eq:align_constr}) using damped Gauss-Newton IK over the 3-DoF planar sub-chain $(\text{boom}, \text{dipper}, \text{shovel})$ (plus telescopic extension when reaching deep drops or far ledges):
+\begin{equation}
+    \Delta\mathbf{q}_{\text{arm}} = \mathbf{J}_{\text{IK}}^\top \big(\mathbf{J}_{\text{IK}} \mathbf{J}_{\text{IK}}^\top + \lambda_{\text{damp}}^2 \mathbf{I}_3\big)^{-1} \begin{bmatrix} x_b^* - x_b \\ z_b^* - z_b \\ \theta_b^* - \theta_b \end{bmatrix},
+    \label{eq:ik}
+\end{equation}
+which converges in $< 0.05\text{ ms}$ across 100\% of workspace anchors up to $h = 1.20\text{ m}$ ($0.02\text{ cm}$ position error, $0.27^\circ$ normal error). Joint reference trajectories are filtered through second-order acceleration-limited velocity profiles respecting physical M545 hydraulic flow limits.
+
+\subsubsection{4-Joint Contact-Jacobian Force Allocation (Support Phases)}
+Once flat-back ground contact is established ($f_{z,\text{back}} > 12\text{ kN}$), the 200 Hz inner loop switches seamlessly to gravity-compensated contact-Jacobian force control over the 4-DoF planar arm $(\text{boom}, \text{dipper}, \text{tele}, \text{shovel})$:
+\begin{align}
+    \boldsymbol{\tau}_4 &= \mathbf{g}_4(\mathbf{q}) + \mathbf{J}_{xz}^\top \begin{bmatrix} F_{x,d} \\ F_{z,d} \end{bmatrix} + \mathbf{J}_\theta^\top \tau_{\theta,d} \nonumber \\
+                        &\quad + k_{\text{tele}}(q_{\text{tele},d} - q_{\text{tele}})\mathbf{e}_3,
+    \label{eq:jac_force}
+\end{align}
+where $\mathbf{g}_4(\mathbf{q})$ cancels exact gravitational arm torques, $\mathbf{J}_{xz} \in \mathbb{R}^{2\times 4}$ and $\mathbf{J}_\theta \in \mathbb{R}^{1\times 4}$ are the translational and rotational Jacobians of the flat back plate, and $\tau_{\theta,d}$ regulates planar alignment $e_{\text{align}} \to 0$. Combining the equilibrium feedforward Eq.~(\ref{eq:fgrav}) with pitch-attitude feedback, elevation regulation, and the 5 Hz RL residual $\Delta F_z$ gives the desired vertical support force:
+\begin{align}
+    F_{z,d} &= \operatorname{clip}\!\Big(f_{z,\text{back}}^{\text{eq}} + I_\phi + k_\phi s_a (\phi - \phi_{\text{ref}}) \nonumber \\
+            &\quad + d_\phi s_a \dot{\phi} + k_z (z_d + \Delta z_b - z_b) - d_z \dot{z}_b \nonumber \\
+            &\quad + \Delta F_z,\; F_{\min},\, F_{\max}\Big),
+    \label{eq:fz_des}
+\end{align}
+where $s_a \in \{+1, -1\}$ encodes front- versus rear-axle lifting sign and $I_\phi$ is a bounded anti-windup pitch integrator.
+
+\subsubsection{Wheel-Arm Slip Synchronization and Pitch-Conforming Leg Leveling}
+During Phase~4 bridge crossing, driving the grounded axle without matching horizontal bucket traction causes severe tire slip or longitudinal drag against the anchored bucket. We couple the desired horizontal bucket force $F_{x,d}$ directly to the residual-modulated forward velocity command $v_d = \operatorname{clip}(v_{\text{base}} + \Delta v_x,\, 0.08,\, 0.26)\text{ m/s}$:
+\begin{align}
+    F_{x,d} &= \operatorname{clip}\!\big(k_{v}(v_d - \dot{x}) + k_p(x_{\text{ref}}(t) - x) \nonumber \\
+            &\qquad\quad + \Delta F_x,\; -28,\, 28\big)\text{ kN},
+    \label{eq:fx_sync}
+\end{align}
+while simultaneously commanding matching angular wheel speeds $\omega_d = v_d / r_w$ on the grounded axle. Concurrently, all grounded leg \texttt{HFE} joints execute pitch-conforming active chassis leveling:
+\begin{equation}
+    z_{\text{hip},i}^{\text{ref}} = (z_d + \Delta z_b) - x_{f,i}\sin\phi_{\text{ref}} + \delta_{\text{roll},i},
+    \label{eq:leg_level}
+\end{equation}
+where $x_{f,i}$ is the longitudinal lever arm of hip $i$ and $\delta_{\text{roll},i}$ enforces active roll leveling to distribute vertical load symmetrically across left and right supporting tires (minimizing $\text{LBI}$ and preventing unintended wheel-leg unloading).
+
+% ============================================================================
+\section{Evaluation Metrics and Experimental Protocol}
+\label{sec:setup}
+
+\subsection{Quantitative Evaluation Metrics}
+Every simulated episode is audited at the 200 Hz physics rate across ten physical, control, and computational metrics:
+\begin{enumerate}
+    \item \textbf{Success Rate (SR, \%):} An episode succeeds if and only if the excavator parks past the obstacle goal with zero obstacle collisions, zero underbelly/chassis ground impacts, peak tilt below $12^\circ$, and flat-back contact compliance ($f_{z,\text{edge}}, f_{z,\text{wrist}} < 500\text{ N}$).
+    \item \textbf{Unintended Wheel-Leg Unloading Rate (UWUR, \%):} Formalizing Eqs.~(\ref{eq:no_unload_4w}) and (\ref{eq:no_unload_3p}), UWUR measures the percentage of 200 Hz control steps during four-wheel phases where fewer than four wheels carry $>2.0\text{ kN}$ combined with three-point support phases where either wheel on the supporting axle drops below $2.0\text{ kN}$:
+    \begin{equation}
+        \text{UWUR} = \frac{N_{4\text{W}}^{\text{ul}} + N_{3\text{P}}^{\text{ul}}}{N_{4\text{W}} + N_{3\text{P}}} \times 100\%,
+        \label{eq:uwur}
+    \end{equation}
+    where $N_{4\text{W}}^{\text{ul}}$ counts four-wheel steps with $n_{\text{load}} < 4$ and $N_{3\text{P}}^{\text{ul}}$ counts three-point support steps with $\min_{j\in\mathcal{S}_{\text{sup}}} f_{z,j} < 2\text{ kN}$.
+    \item \textbf{Supporting-Axle Lateral Load Imbalance (LBI, \%):} Mean left--right vertical load asymmetry $|f_{z,L}-f_{z,R}|/(f_{z,L}+f_{z,R})\times 100\%$ across grounded axles, quantifying lateral support rationality.
+    \item \textbf{Chassis Stability:} Peak tilt angle $\phi_{\max}$ ($^\circ$) and root-mean-square tilt $\phi_{\text{RMS}}$ ($^\circ$).
+    \item \textbf{Ride Smoothness:} Peak vertical chassis acceleration $|a_z|_{\max}$ ($\text{m/s}^2$).
+    \item \textbf{Wheel-Arm Slip ($\text{slip}_{\text{RMS}}$):} Root-mean-square discrepancy between commanded tire circumferential velocity and true chassis forward velocity during Phase~4 ($\text{m/s}$).
+    \item \textbf{Efficiency:} Total mechanical work $W = \int \sum_i [\tau_i \dot{q}_i]_+ \,dt$ ($\text{kJ}$) and traversal time $T$ ($\text{s}$).
+    \item \textbf{Soil Bearing Pressure ($p_{\max}$, kPa) \& Sinkage (cm):} Peak ground contact stress on compliant soft soil.
+    \item \textbf{Actuator Utilization (\%):} Peak torque/force normalized by authentic M545 limits across all 21 hydraulic channels.
+    \item \textbf{Computational Latency (ms):} One-shot planning latency and online per-step policy inference latency on a single CPU thread.
+\end{enumerate}
+
+\subsection{Multi-Suite Benchmark Design (420 Total Evaluation Rollouts)}
+All comparative methods are evaluated within the same MuJoCo 200 Hz simulation environment across four strictly held-out test suites (zero overlap with training or validation seeds):
+\begin{itemize}
+    \item \textbf{Suite A --- Nominal Extreme Terrain (128 Scenarios):} 32 unseen scenarios per terrain family (deep trenches $w\in[0.35, 1.15]\text{ m}$, concrete walls/logs $w\in[0.25, 2.80]\text{ m}, h\in[0.22, 0.65]\text{ m}$, vertical step-up and step-down ledges $h\in[0.30, 1.20]\text{ m}$).
+    \item \textbf{Suite B --- Ultra-High Vertical Cliffs (20 Scenarios):} 10 unseen step-up and 10 unseen step-down vertical cliffs uniformly spanning $h \in [0.80, 1.20]\text{ m}$.
+    \item \textbf{Suite C --- Hard Field-Uncertainty Stress Suite (48 Scenarios):} Four physically demanding field-disturbance regimes (12 unseen scenarios each) evaluated under realistic nominal CAD feedforward (every controller knows only nominal mass $m_{\text{nom}}$ and nominal kinematic CoM, blind to unknown perturbations):
+    \begin{enumerate}
+        \item \textit{Payload \& CoM Shift:} Unknown mass scaling $m \in \{0.78, 1.26, 1.34\}\,m_{\text{nom}}$, longitudinal CoM shift $\Delta x_{\text{CoM}} \in \{-0.55, +0.55, +0.65\}\text{ m}$, IMU bias $\pm 2.8^\circ$, friction $\mu \in [0.42, 0.65]$.
+        \item \textit{Soft Soil \& Sensor Bias:} Deformable soft soil ($\texttt{solref} \in [0.070, 0.095]$), systematic LiDAR obstacle height bias $\Delta h_{\text{bias}} \in [-0.06, -0.04]\text{ m}$, LiDAR noise $3.5\text{ cm}$, IMU bias $\pm 3.2^\circ$, control delay $100\text{ ms}$.
+        \item \textit{Wet Mud, Hydraulic Derating \& Cross-Slope:} Low friction $\mu \in [0.24, 0.36]$, hydraulic torque derating $0.74\text{--}0.84\times$, control delay $100\text{--}150\text{ ms}$, lateral cross-slope $\pm 4.2^\circ\text{--}5.0^\circ$.
+        \item \textit{Severe Combined Field Uncertainty:} Simultaneous mass/CoM shift ($1.22\text{--}1.30\times$, $\pm 0.50\text{ m}$), wet soft mud ($\mu \in [0.26, 0.40]$, $\texttt{solref} \in [0.065, 0.088]$), hydraulic derating ($0.76\text{--}0.86\times$), delay $100\text{--}150\text{ ms}$, IMU bias $\pm 3.0^\circ$, LiDAR height bias $-0.055\text{ m}$, and cross-slope $\pm 4.0^\circ$.
+    \end{enumerate}
+    \item \textbf{Suite D --- Cross-Solver \& Soft-Soil Zero-Shot Verification (224 Scenarios):} 7 unseen physics configurations (32 scenarios each): ImplicitFast 200 Hz, fine-step Euler 500 Hz, RK4 500 Hz, Condim=4 torsional friction, Condim=6 rolling+torsional friction, rigid rock ($\texttt{solref}=0.01$), and compliant soft soil ($\texttt{solref}=0.08$).
+\end{itemize}
+
+\subsection{Comparative Baselines and Component Ablations (17 Methods)}
+To distinguish the contribution of our trajectory planner from that of our residual learning and distillation layers, we benchmark 17 methods across two structured comparison groups:
+\begin{itemize}
+    \item \textbf{End-to-End Planning Paradigms (Table~\ref{tab:paradigms}):} (1)~\textbf{FB-HRL (Ours)} and 5-seed ensemble; (2)~\textbf{DAgger Onboard Student (Ours)}; (3)~\textbf{WBC-Force (Classical)} (analytical dual-mode planner + 200 Hz contact-Jacobian controller, zero RL residual); (4)~\textbf{Online CEM-MPC} (receding-horizon cross-entropy shooting over 6D residuals with MuJoCo forward evaluations); (5)~\textbf{Fixed-Level Classical Planner} (zero-pitch trajectory without dual-mode cliff planning); (6)~\textbf{Single-Regime Classical Planner} (fixed direct-step template and fixed clearance without width-adaptive climb-over switching); (7)~\textbf{IROS'25 HRL+IAM}~\cite{babu2025iros} (both Masked-PPO and discrete rule variants); (8)~\textbf{Wheeled Rolling}; (9)~\textbf{Pure Kinematic IK}; and (10)~\textbf{End-to-End Flat PPO}.
+    \item \textbf{Same-Backbone RL, Distillation, and Component Ablations (Table~\ref{tab:stress_ablation}):} (11)~\textbf{Residual SAC} and (12)~\textbf{Residual TD3} (off-policy actor--critic baselines trained on the identical field-uncertainty distribution); (13)~\textbf{Offline BC Student} (trained offline on nominal teacher trajectories without online DAgger); (14)~\textbf{w/o Elevation Profile} (scalar obstacle parameters only); (15)~\textbf{w/o Wheel-Arm Slip Sync}; and (16)~\textbf{w/o Flat-Back Constraint} (unconstrained cutting-edge contact).
+\end{itemize}
+
+% ============================================================================
+\section{Comparative Benchmarking, Field-Stress Analysis, and Ablations}
+\label{sec:results}
+
+\subsection{Training Convergence and On-Policy vs.\ Off-Policy Stability}
+Fig.~\ref{fig:learning} illustrates curriculum learning dynamics across five independent random seeds of FB-HRL (PPO) versus off-policy Residual SAC, Residual TD3, IROS'25 HRL+IAM, and end-to-end flat PPO. End-to-end PPO stalls at $0\%$ success because unguided random exploration in 21-DoF multi-contact space never discovers coordinated bucket preloading and axle lifting. IROS'25 HRL+IAM plateaus at $12.5\%$ due to discrete velocity commands lacking continuous multi-ton force regulation.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_learning_curves.pdf}
+    \caption{Multi-stage curriculum training dynamics. On-policy clipped PPO (FB-HRL) converges monotonically with low inter-seed variance across all five independent seeds. Off-policy Residual SAC and Residual TD3 suffer replay-buffer drift and validation drops during Stage~3 domain randomization ($84.4\% \to 59.4\%$ and $78.1\% \to 68.8\%$), while IROS'25 HRL+IAM plateaus at $12.5\%$ and flat end-to-end PPO remains at $0\%$.}
+    \label{fig:learning}
+\end{figure*}
+
+Notably, even when Residual SAC and Residual TD3 are retrained directly on the same field-uncertainty distribution with expanded residual authority, off-policy Q-value overestimation causes severe cross-regime instability: Residual SAC oscillates between $41.7\%$ and $91.7\%$ on nominal validation and collapses to $50.0\%$ on 1.20 m cliffs with $4.67^\circ$ tilt, while Residual TD3 collapses to $56.3\%$ nominal and $50.0\%$ cliff success. In contrast, on-policy clipped PPO in FB-HRL maintains smooth, monotone convergence with $100.0 \pm 0.0\%$ nominal success across all five seeds.
+
+\subsection{Cross-Paradigm Benchmark Across 196 Unseen Scenarios}
+Table~\ref{tab:paradigms} and Fig.~\ref{fig:bench}(a) summarize end-to-end performance across Suites A, B, and C (196 total unseen scenarios).
+
+\begin{table*}[t]
+\centering
+\caption{Cross-Paradigm Benchmark Across 196 Unseen Extreme-Terrain Scenarios (128 Nominal, 20 Ultra-High Cliffs 0.80--1.20 m, 48 Hard Field-Uncertainty Stress)}
+\label{tab:paradigms}
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccccc}
+\toprule
+\textbf{Method (Paradigm)} & \textbf{Nominal 128} & \textbf{Cliffs 20} & \textbf{Hard Stress 48} & \textbf{Overall (196)} & \textbf{Nom.\ Tilt} & \textbf{Nom.\ $|a_z|$} & \textbf{Nom.\ Work} & \textbf{UWUR} & \textbf{Stress LBI} & \textbf{Latency} & \textbf{Onboard?} \\
+ & \textbf{SR (\%)} & \textbf{SR (\%)} & \textbf{SR (\%)} & \textbf{SR (\%)} & \textbf{($^\circ$, $\downarrow$)} & \textbf{(m/s$^2$, $\downarrow$)} & \textbf{(kJ, $\downarrow$)} & \textbf{(\%, $\downarrow$)} & \textbf{(\%, $\downarrow$)} & \textbf{(ms, $\downarrow$)} & \\
+\midrule
+\textbf{FB-HRL (Ours, $\alpha=1.0$)} & \textbf{100.0} & \textbf{100.0 (20/20)} & \textbf{81.25 (39/48)} & \textbf{95.4 (187/196)} & \textbf{1.963}$^\star$ & \textbf{1.474} & \textbf{433.2} & \textbf{0.000} & \textbf{8.50} & \textbf{0.030} & Train \\
+\textbf{FB-HRL (Ours, $\alpha=1.5$)} & \textbf{100.0} & \textbf{100.0 (20/20)} & \textbf{83.33 (40/48)} & \textbf{95.9 (188/196)} & 1.968$^\star$ & 1.501 & 436.1 & \textbf{0.000} & \textbf{8.48} & \textbf{0.030} & Train \\
+\textbf{FB-HRL (Ours, 5-Seed Tight)} & \textbf{100.0 $\pm$ 0.0} & \textbf{100.0} & 78.33 $\pm$ 1.87 & 94.7 & \textbf{1.958}$^\star$ & 1.553 & 435.9 & \textbf{0.000} & 8.55 & \textbf{0.029} & Train \\
+\textbf{DAgger Student (Ours, Onboard)} & \textbf{100.0} & \textbf{100.0 (20/20)} & \textbf{81.25 (39/48)} & \textbf{95.4 (187/196)} & \textbf{1.963}$^\star$ & 1.522 & 434.4 & \textbf{0.000} & \textbf{8.52} & \textbf{0.019} & \textbf{Yes} \\
+\midrule
+WBC-Force (Classical Nominal) & 100.0 & 100.0 (20/20) & 68.75 (33/48) & 92.3 (181/196) & 1.987 & 1.567 & 436.9 & 0.000 & 8.83 & 0.009 & Force Eq. \\
+Online CEM-MPC (Shooting) & 98.4 & -- & 77.08 (37/48) & 92.6$^\dagger$ & 2.030 & 1.778 & 520.5 & 0.000 & 8.64 & 3.452 & Sim-in-loop \\
+Residual SAC (Off-Policy RL) & 82.0 & 50.0 (10/20) & 85.42 (41/48)$^\ddagger$ & 79.6 (156/196) & 3.038 & 2.065 & 526.9 & 0.000 & 9.77 & 0.029 & Train \\
+Single-Regime Classical Planner & 82.0 & 100.0 (20/20) & 64.58 (31/48) & 79.6 (156/196) & 2.207 & 1.452 & 408.6 & 0.000 & 8.71 & 0.009 & Force Eq. \\
+Fixed-Level Classical Planner & 82.0 & 25.0 (5/20) & 64.58 (31/48) & 71.9 (141/196) & 1.021 & 1.496 & 425.9 & 0.000 & 8.78 & 0.009 & Force Eq. \\
+Residual TD3 (Off-Policy RL) & 56.3 & 50.0 (10/20) & 60.42 (29/48) & 56.6 (111/196) & 2.628 & 1.649 & 480.3 & 0.000 & 9.46 & 0.029 & Train \\
+\midrule
+IROS'25 HRL+IAM (Masked-PPO)~\cite{babu2025iros} & 12.5 & 0.0 (0/20) & 0.00 (0/48) & 8.2 (16/196) & 2.817 & 4.290 & 810.5 & -- & -- & 0.031 & Yes \\
+IROS'25 HRL+IAM (Rule)~\cite{babu2025iros} & 11.7 & 0.0 (0/20) & 0.00 (0/48) & 7.7 (15/196) & 2.717 & 3.270 & 798.7 & -- & -- & 0.010 & Yes \\
+Wheeled Rolling (Classical) & 7.8 & 0.0 (0/20) & 2.08 (1/48) & 5.6 (11/196) & 2.391 & 3.644 & 19.2 & 0.216 & 15.74 & 0.005 & Yes \\
+Pure Kinematic IK (No Force) & 0.0 & 0.0 (0/20) & 0.00 (0/48) & 0.0 (0/196) & 7.379 & 0.987 & 39.2 & 0.000 & 4.28 & 0.008 & Yes \\
+End-to-End Flat PPO & 0.0 & 0.0 (0/20) & 0.00 (0/48) & 0.0 (0/196) & 1.898 & 9.037 & 100.2 & -- & -- & 0.025 & Yes \\
+\bottomrule
+\multicolumn{12}{l}{\footnotesize $^\star$On all level-mode tasks ($h \le 0.75\text{ m}$), FB-HRL maintains sub-degree tilt ($0.985^\circ$ peak, $0.399^\circ$ RMS); $1.963^\circ$ reflects the inclusion of $0.80\text{--}1.20\text{ m}$ pitch-assisted cliffs in Suite A.} \\
+\multicolumn{12}{l}{\footnotesize $^\dagger$Online CEM-MPC overall computed over its 176 evaluated scenarios (128 nominal + 48 stress); requires a real-time physics simulator in the loop ($115\text{--}185\times$ slower than FB-HRL/Student).} \\
+\multicolumn{12}{l}{\footnotesize $^\ddagger$Residual SAC overfits aggressively to stress perturbations (yielding $4.674^\circ$ stress tilt and $580.5\text{ kJ}$ work) at the cost of collapsing to $82.0\%$ nominal and $50.0\%$ cliff success.}
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_benchmark_ablations.pdf}
+    \caption{Multi-suite comparative benchmarking and contact rationality across 196 unseen scenarios. (a)~Cross-paradigm success rates across Nominal 128, Ultra-High Cliffs 20 ($0.80\text{--}1.20\text{ m}$), and Hard Field-Uncertainty 48, showing clear architectural separation over fixed-level, single-regime, off-policy, and discrete-HRL baselines. (b)~Per-regime breakdown on the 48-scenario Hard Field-Uncertainty suite, highlighting $+33.3\%$ and $+16.7\%$ success gains over classical WBC-Force on soft-soil/sensor-bias and severe combined uncertainty. (c)~Pareto frontier of online inference latency (log ms) vs.\ field-uncertainty robustness: FB-HRL ($0.030\text{ ms}$) and its onboard DAgger Student ($0.019\text{ ms}$) occupy the real-time Pareto-optimal zone ($>115\text{--}185\times$ faster than online CEM-MPC). (d)~Supporting-axle lateral load imbalance (LBI) and unintended wheel-leg unloading rate (UWUR), confirming $0.000\%$ unintended unloading and low lateral asymmetry for FB-HRL and its onboard student.}
+    \label{fig:bench}
+\end{figure*}
+
+Four decisive conclusions emerge from Table~\ref{tab:paradigms} and Fig.~\ref{fig:bench}:
+\begin{enumerate}
+    \item \textbf{Indispensability of Stage I Dual-Mode and Width-Adaptive Planning:} Removing dual-mode pitch planning (\textit{Fixed-Level Classical Planner}) causes ultra-high cliff success to plummet from $100.0\%$ ($20/20$) to $25.0\%$ ($5/20$), passing only the shallowest $0.80\text{--}0.85\text{ m}$ ledges before saturating leg cylinders. Similarly, removing width-adaptive 2/4-event switching and height-adaptive clearance (\textit{Single-Regime Classical Planner}) drops nominal success to $82.0\%$ ($105/128$). Both classical planners degrade further to $64.6\%$ under field uncertainty.
+    \item \textbf{Substantial Advantage Under Real Field Uncertainty:} While analytical \textit{WBC-Force} shares our Stage I planner and achieves $100.0\%$ under nominal CAD conditions, realistic field uncertainties expose its static model assumptions: its success drops sharply to $68.75\%$ ($33/48$) under Suite C. By contrast, \textbf{FB-HRL} achieves $81.25\%$ ($39/48$) at $\alpha=1.0$ ($83.33\%$ at $\alpha=1.5$), delivering a $+12.5\%$ to $+14.6\%$ absolute success gain while simultaneously achieving lower nominal peak tilt ($1.963^\circ$ vs.\ $1.987^\circ$, paired Wilcoxon $p = 0.0015$), lower tilt RMS ($p = 9.6\times 10^{-4}$), lower vertical acceleration ($1.474$ vs.\ $1.567\text{ m/s}^2$), and lower cliff mechanical work ($475.2$ vs.\ $482.4\text{ kJ}$).
+    \item \textbf{Pareto Superiority Over Online MPC and Off-Policy RL:} \textit{Online CEM-MPC} improves over WBC-Force on Suite C ($77.08\%$), yet trails FB-HRL by $-4.2\%$ to $-6.3\%$, incurs $+87.3\text{ kJ}$ higher nominal energy ($520.5$ vs.\ $433.2\text{ kJ}$) and $+91\text{ kJ}$ higher stress energy ($546.7\text{ kJ}$), exhibits higher tilt ($3.541^\circ$ vs.\ $3.078^\circ$), and requires $3.45\text{ ms}$/step with a physics simulator in the loop---$115\times$ slower than our teacher and $185\times$ slower than our onboard student (Fig.~\ref{fig:bench}(c)). Meanwhile, off-policy \textit{Residual SAC} and \textit{Residual TD3} fail to maintain multi-regime balance, achieving only $79.6\%$ and $56.6\%$ overall across the 196 scenarios.
+    \item \textbf{Contact Rationality and Zero Unintended Wheel-Leg Unloading:} Both FB-HRL and its onboard student achieve $\text{UWUR} = 0.000\%$ across all 196 scenarios with minimal lateral load imbalance ($5.76\%$ nominal, $8.50\%$ under $\pm 5^\circ$ cross-slope stress), whereas unconstrained tip contact spikes LBI to $12.47\%$ and wheeled rolling suffers both wheel floating ($\text{UWUR} = 0.216\%$) and $15.74\%$ lateral imbalance (Fig.~\ref{fig:bench}(d)).
+\end{enumerate}
+
+\subsection{Hard Field-Uncertainty Breakdown and Component Ablations}
+Table~\ref{tab:stress_ablation} dissects performance across the four disturbance regimes of Suite C alongside same-backbone ablations and distillation comparisons.
+
+\begin{table*}[t]
+\centering
+\caption{Hard Field-Uncertainty Breakdown (48 Scenarios, 12 per Regime), Distillation Comparison, and Component Ablations}
+\label{tab:stress_ablation}
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Method / Ablation} & \textbf{Payload/CoM} & \textbf{SoftSoil+Sens.} & \textbf{Mud+Slope} & \textbf{Severe Comb.} & \textbf{Stress 48 SR} & \textbf{Stress Tilt} & \textbf{Stress RMS} & \textbf{Stress Work} & \textbf{Stress LBI} & \textbf{UWUR} \\
+ & \textbf{(12)} & \textbf{(12)} & \textbf{(12)} & \textbf{(12)} & \textbf{(\%)} & \textbf{($^\circ$, $\downarrow$)} & \textbf{($^\circ$, $\downarrow$)} & \textbf{(kJ, $\downarrow$)} & \textbf{(\%, $\downarrow$)} & \textbf{(\%)} \\
+\midrule
+\textbf{FB-HRL (Ours, $\alpha=1.0$)} & 58.3\% (7/12) & \textbf{91.7\% (11/12)} & \textbf{100.0\% (12/12)} & \textbf{75.0\% (9/12)} & \textbf{81.25\% (39/48)} & \textbf{3.078} & \textbf{1.612} & 455.8 & \textbf{8.50} & \textbf{0.000} \\
+\textbf{FB-HRL (Ours, $\alpha=1.5$)} & 66.7\% (8/12) & \textbf{91.7\% (11/12)} & \textbf{100.0\% (12/12)} & \textbf{75.0\% (9/12)} & \textbf{83.33\% (40/48)} & 3.095 & 1.618 & 461.2 & \textbf{8.48} & \textbf{0.000} \\
+\textbf{DAgger Student (Onboard, $H=4$)} & 58.3\% (7/12) & \textbf{91.7\% (11/12)} & \textbf{100.0\% (12/12)} & \textbf{75.0\% (9/12)} & \textbf{81.25\% (39/48)} & 3.129 & 1.621 & \textbf{451.4} & 8.52 & \textbf{0.000} \\
+Offline BC Student (w/o DAgger) & 58.3\% (7/12) & 83.3\% (10/12) & 100.0\% (12/12) & 75.0\% (9/12) & 79.17\% (38/48) & 3.126$^\star$ & 1.638$^\star$ & 452.1 & 8.59 & 0.000 \\
+\midrule
+WBC-Force (No RL Residual) & 58.3\% (7/12) & 58.3\% (7/12) & 100.0\% (12/12) & 58.3\% (7/12) & 68.75\% (33/48) & 3.061 & 1.599 & 442.8 & 8.83 & 0.000 \\
+Online CEM-MPC & \textbf{75.0\% (9/12)} & 75.0\% (9/12) & 83.3\% (10/12) & 75.0\% (9/12) & 77.08\% (37/48) & 3.541 & 1.753 & 546.7 & 8.64 & 0.000 \\
+Residual SAC (Off-Policy) & 75.0\% (9/12) & 91.7\% (11/12) & 91.7\% (11/12) & 83.3\% (10/12) & 85.42\% (41/48)$^\dagger$ & 4.674 & 1.732 & 580.5 & 9.77 & 0.000 \\
+Residual TD3 (Off-Policy) & 50.0\% (6/12) & 58.3\% (7/12) & 83.3\% (10/12) & 50.0\% (6/12) & 60.42\% (29/48) & 4.178 & 1.686 & 589.9 & 9.46 & 0.000 \\
+\midrule
+w/o Elevation Profile (Scalar Obs.) & 58.3\% (7/12) & 91.7\% (11/12) & 100.0\% (12/12) & 75.0\% (9/12) & 81.25\% (39/48) & 3.213 & 1.670 & 499.9 & 8.85 & 0.000 \\
+w/o Wheel-Arm Slip Sync & 50.0\% (6/12) & 75.0\% (9/12) & 91.7\% (11/12) & 66.7\% (8/12) & 70.83\% (34/48) & 3.090 & 1.790 & 490.4 & 6.78 & 0.000 \\
+w/o Flat-Back Constraint (Tip) & 58.3\% (7/12) & 50.0\% (6/12) & 75.0\% (9/12) & 25.0\% (3/12) & 52.08\% (25/48) & 2.875 & 1.575 & 365.7 & 12.47 & 0.000 \\
+\bottomrule
+\multicolumn{11}{l}{\footnotesize $^\star$Across all 48 paired stress rollouts, Online DAgger significantly outperforms Offline BC in both peak tilt ($p = 1.0\times 10^{-3}$) and tilt RMS ($p = 1.3\times 10^{-8}$).} \\
+\multicolumn{11}{l}{\footnotesize $^\dagger$Residual SAC achieves 85.4\% stress SR only by applying aggressive high-energy/high-tilt actions ($4.674^\circ$, $580.5\text{ kJ}$) that break nominal (82.0\%) and cliff (50.0\%) reliability.}
+\end{tabular}%
+}
+\end{table*}
+
+Every architectural component demonstrates a clear, physically interpretable contribution:
+\begin{itemize}
+    \item \textbf{Soft Soil \& Sensor Bias ($+33.3\%$ vs.\ WBC-Force):} When deformable soil sinks $1.5\text{--}2.5\text{ cm}$ and LiDAR underestimates obstacle height by $4\text{--}6\text{ cm}$, fixed analytical WBC-Force clips obstacles or stalls during lift ($58.3\%$). FB-HRL and its onboard DAgger student observe elevation-clearance discrepancy and hydraulic pressure buildup, raising $\Delta z_{\text{clr}}$ and $\Delta z_b$ online to reach $91.7\%$ ($11/12$).
+    \item \textbf{Severe Combined Uncertainty ($+16.7\%$ vs.\ WBC-Force):} Under simultaneous payload shift, soft mud, hydraulic derating, cross-slope, and sensor bias, FB-HRL and its onboard student achieve $75.0\%$ ($9/12$) vs.\ $58.3\%$ ($7/12$) for WBC-Force and just $25.0\%$ ($3/12$) when the flat-back constraint is removed.
+    \item \textbf{Online DAgger vs.\ Offline BC:} Trained only on nominal rollouts, Offline BC suffers covariate shift on soft soil ($83.3\%$ vs.\ $91.7\%$) and exhibits significantly higher paired peak tilt ($p = 1.0\times 10^{-3}$) and tilt RMS ($p = 1.3\times 10^{-8}$) across Suite C. Online DAgger closes 100\% of the teacher--student success gap while cutting compute latency to $0.019\text{ ms}$.
+    \item \textbf{Local Elevation Profile \& Wheel-Arm Slip Synchronization:} Replacing the 21-point elevation profile with scalar obstacle descriptors increases stress tilt ($3.213^\circ$ vs.\ $3.078^\circ$) and wastes $+44.1\text{ kJ}$ of mechanical work ($499.9$ vs.\ $455.8\text{ kJ}$). Removing wheel-arm slip synchronization drops Suite C success by $-10.4\%$ ($70.8\%$), increases nominal wheel slip $2.7\times$ ($0.0965$ vs.\ $0.0355\text{ m/s}$), and slows traversal by $+30.9\text{ s}$.
+    \item \textbf{Flat-Back Physical Constraint Ablation:} Relaxing the flat-back contact constraint collapses Suite C success to $52.1\%$ ($25.0\%$ under severe combined stress), increases lateral load imbalance to $12.47\%$, and degrades soft-soil reliability to $75.0\%$ at $2530\text{ kPa}$ bearing pressure.
+\end{itemize}
+
+\subsection{Sensitivity to Residual Authority and Student History Length}
+\label{sec:sensitivity}
+Table~\ref{tab:sensitivity} and Fig.~\ref{fig:sens}(a)--(b) analyze two key architectural hyperparameters: the residual authority scale $\alpha$ in Eq.~(\ref{eq:residual_action}) and the onboard student temporal window $H$.
+
+\begin{table}[t]
+\centering
+\caption{Hyperparameter Sensitivity: Residual Scale $\alpha$ and Onboard Student History Window $H$}
+\label{tab:sensitivity}
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Sensitivity Factor} & \textbf{Setting} & \textbf{Nom.\ 128} & \textbf{Stress 48} & \textbf{Stress Tilt} & \textbf{Latency} \\
+\midrule
+\multirow{5}{*}{Residual Scale $\alpha$}
+ & $\alpha = 0.0$ (WBC) & 100.0\% & 68.75\% & 3.061$^\circ$ & 0.009 ms \\
+ & $\alpha = 0.5$ & 100.0\% & 79.17\% & 3.074$^\circ$ & 0.030 ms \\
+ & \textbf{$\alpha = 1.0$ (Default)} & \textbf{100.0\%} & \textbf{81.25\%} & \textbf{3.078$^\circ$} & \textbf{0.030 ms} \\
+ & \textbf{$\alpha = 1.5$} & \textbf{100.0\%} & \textbf{83.33\%} & 3.095$^\circ$ & \textbf{0.030 ms} \\
+ & $\alpha = 2.0$ & 100.0\% & 83.33\% & 3.128$^\circ$ & 0.030 ms \\
+\midrule
+\multirow{4}{*}{Student History $H$}
+ & $H = 1$ (38D) & 100.0\% & 79.17\% & 3.110$^\circ$ & 0.015 ms \\
+ & $H = 2$ (76D) & 100.0\% & 79.17\% & 3.120$^\circ$ & 0.016 ms \\
+ & \textbf{$H = 4$ (152D, Ours)} & \textbf{100.0\%} & \textbf{81.25\%} & 3.129$^\circ$ & \textbf{0.017 ms} \\
+ & $H = 8$ (304D) & 100.0\% & 81.25\% & \textbf{3.103$^\circ$} & 0.020 ms \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig9_sensitivity_and_stress.pdf}
+    \caption{Architectural sensitivity and zero-shot cross-solver transfer. (a)~Scaling the bounded residual authority $\alpha$ monotonically lifts Hard Field-Uncertainty success from $68.8\%$ ($\alpha=0$, pure WBC-Force) to $81.3\%$ ($\alpha=1.0$) and $83.3\%$ ($\alpha=1.5$) while keeping Nominal 128 at $100.0\%$. (b)~Increasing the onboard student history window from $H=1,2$ to $H=4$ frames ($0.8\text{ s}$ window, $16.9\text{ }\mu\text{s}$ latency) recovers full privileged teacher fidelity ($81.25\%$) and outperforms Offline BC ($79.17\%$). (c)~Zero-shot transfer across seven unseen MuJoCo integrators, friction models, and ground stiffnesses achieves $224/224$ ($100.0\%$) with $160\text{ kPa}$ soft-soil bearing pressure vs.\ $75\%$ and $2530\text{ kPa}$ for tip-contact ablation.}
+    \label{fig:sens}
+\end{figure*}
+
+Increasing $\alpha$ from $0.0$ to $1.5$ lifts Suite C success monotonically from $68.75\%$ to $83.33\%$ ($+14.6\%$) without degrading nominal 128 reliability ($100.0\%$ throughout), and saturates cleanly at $\alpha = 2.0$. Conversely, unrestricted wide-bound RL training ($\approx 2\times$ wider bounds trained from scratch without trust-region regularization, as seen in Residual SAC) degrades nominal stability, confirming that bounded task-space residual modulation provides an ideal stability--adaptability trade-off. For onboard distillation, a single-frame ($H=1$) or two-frame ($H=2$) student lacks sufficient temporal velocity/pressure context to infer payload mismatch and soil compliance ($79.17\%$), whereas $H=4$ ($0.8\text{ s}$ temporal window) achieves full teacher fidelity ($81.25\%$) at only $16.9\text{ }\mu\text{s}$ CPU latency, with $H=8$ showing diminishing returns.
+
+\subsection{Cross-Solver and Soft-Soil Zero-Shot Transfer (224/224)}
+Table~\ref{tab:cross} and Fig.~\ref{fig:sens}(c) verify that our frozen policy transfers zero-shot across seven unseen physics solver configurations, contact friction models, and ground compliances with \textbf{100.0\% ($224/224$)} success. Across ImplicitFast 200 Hz, fine-step Euler 500 Hz, RK4 500 Hz, Condim=4 torsional friction, Condim=6 rolling+torsional friction, rigid rock, and deformable soft soil, chassis tilt stays between $1.00^\circ$ and $1.07^\circ$ and flat-back bearing pressure stays at $159.2\text{--}161.4\text{ kPa}$ ($1.21\text{ cm}$ soft-soil sinkage). Removing the flat-back constraint drives soft-soil stress up $15.8\times$ to $2530.3\text{ kPa}$ and drops success to $75.0\%$.
+
+\begin{table}[t]
+\centering
+\caption{Zero-Shot Cross-Solver and Soft-Soil Verification (32 Unseen Scenarios per Configuration, 224/224 Passed)}
+\label{tab:cross}
+\setlength{\tabcolsep}{2.9pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Solver / Terrain Configuration} & \textbf{SR (\%)} & \textbf{Tilt ($^\circ$)} & \textbf{$|a_z|$} & \textbf{Stress (kPa)} & \textbf{Sink (cm)} \\
+\midrule
+ImplicitFast (200 Hz) & \textbf{100.0} & 1.00 & 3.23 & 159.4 & 0.33 \\
+Fine-Step Euler (500 Hz) & \textbf{100.0} & 1.07 & 8.04 & 161.4 & 0.32 \\
+RK4 Integrator (500 Hz) & \textbf{100.0} & 1.07 & 7.51 & 161.2 & 0.32 \\
+Condim=4 (Torsional Friction) & \textbf{100.0} & 1.00 & 3.23 & 159.4 & 0.33 \\
+Condim=6 (Rolling + Torsional) & \textbf{100.0} & 1.00 & 3.23 & 159.5 & 0.33 \\
+Rigid Rock ($\texttt{solref}=0.01$) & \textbf{100.0} & 1.00 & 3.23 & 159.2 & 0.24 \\
+Soft Soil -- Flat-Back (Ours) & \textbf{100.0} & \textbf{1.00} & 3.24 & \textbf{160.3} & \textbf{1.21} \\
+Soft Soil -- Tip Contact Abl. & 75.0 & 1.01 & 2.80 & 2530.3 & 1.61 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{Multi-Size Adaptation, Five-Contact Mechanics, and Continuous Multi-Terrain Traversal}
+\label{sec:envelope}
+
+\subsection{Longitudinal Multi-Size Envelope up to 1.20 m and One-Click Initiation}
+Table~\ref{tab:multisize}, Fig.~\ref{fig:radar}, and Fig.~\ref{fig:multisize} demonstrate that a single frozen FB-HRL planner continuously adapts across the full physical geometric envelope of concrete walls, deep trenches, cylindrical timber logs/pipes, vertical step-up and step-down cliffs up to $1.20\text{ m}$, and 20 arbitrary off-nominal starting poses without per-obstacle parameter tuning.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig3_radar_and_heatmap.pdf}
+    \caption{(a)~Eight-axis robotics capability profile comparing FB-HRL against classical WBC-Force, Fixed-Level Planner, Tip-Contact Ablation, and IROS'25 HRL+IAM across nominal success, 1.20 m cliff capability, field-stress robustness, stability, zero wheel unloading, soil safety, wheel-arm sync, and real-time speed. (b)~28-cell concrete wall longitudinal width $\times$ height self-adaptation map with tightened peak-tilt color scale ($0.982^\circ\text{--}0.991^\circ$): all $28/28$ combinations pass with $\text{UWUR} = 0.00\%$, showing the crisp transition at $w = 1.40\text{ m}$ from 2-event Direct Step ($0.984^\circ\text{--}0.985^\circ$) to 4-event Climb-Over ($0.986^\circ\text{--}0.989^\circ$).}
+    \label{fig:radar}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig8_multisize_montage.pdf}
+    \caption{Photorealistic M545 CAD verification of a single frozen FB-HRL planner across \textbf{12 distinct longitudinal obstacle sizes}. Row~1: Concrete walls ($0.40\times 0.30\text{ m}$, $0.85\times 0.60\text{ m}$, wide 4-event platform $2.20\times 0.55\text{ m}$). Row~2: Deep trenches ($w=0.50\text{ m}$, uneven bank $0.85\text{ m}/+0.12\text{ m}$, wide limit $1.35\text{ m}$). Row~3: Vertical step-up cliffs ($h=0.30, 0.55, \mathbf{1.20\text{ m}}$). Row~4: Vertical step-down cliffs ($h=0.30, 0.55, \mathbf{1.20\text{ m}}$). All 12 scenarios complete smoothly under $79\text{--}94\text{ kN}$ flat-back support loads.}
+    \label{fig:multisize}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Continuous Longitudinal Size Adaptation (Up to 1.20 m Cliffs), Pre-Traversal Alignment, and Safe Rejection}
+\label{tab:multisize}
+\setlength{\tabcolsep}{2.7pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Scenario / Regime} & \textbf{Verified Longitudinal Envelope} & \textbf{Pass} & \textbf{Tilt ($^\circ$)} & \textbf{UWUR} & \textbf{Back Load} \\
+\midrule
+Concrete Wall & $w \in [0.30, 2.50],\, h \in [0.25, 0.65]\text{ m}$ & \textbf{28/28} & 0.98--0.99 & \textbf{0.00\%} & 80--92 kN \\
+Deep Trench & $w \in [0.40, 1.35],\, |\Delta z_b| \le 0.15\text{ m}$ & \textbf{8/8} & 0.99--1.00 & \textbf{0.00\%} & 80--94 kN \\
+Timber Log / Pipe & $d \in [0.25, 0.60]\text{ m}$ & \textbf{5/5} & 0.99--1.00 & \textbf{0.00\%} & 80--88 kN \\
+Step-Up Cliff & $h \in [0.30, \mathbf{1.20}]\text{ m}$ (Dual-Mode) & \textbf{10/10} & 0.99--7.55 & \textbf{0.00\%} & 80--94 kN \\
+Step-Down Cliff & $h \in [0.30, \mathbf{1.20}]\text{ m}$ (Dual-Mode) & \textbf{10/10} & 0.98--8.88 & \textbf{0.00\%} & 79--92 kN \\
+Pre-Traversal Align & $0.25\text{ m}$ close / $\pm 10^\circ$ yaw / ext.\ arm & \textbf{20/20} & 0.98--1.38 & \textbf{0.00\%} & 82--91 kN \\
+OOD Safe Rejection & $w > 1.40\text{ m}$ gap / $h > 1.25\text{ m}$ cliff & \textbf{5/5} & Safe Stop & \textbf{0.00\%} & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+In Fig.~\ref{fig:radar}(b), tightening the peak-tilt colorbar to $[0.982^\circ, 0.991^\circ]$ reveals the subtle, smooth mechanical gradient across all 28 concrete walls: 2-event Direct-Step crossings ($w \le 1.40\text{ m}$) cluster tightly at $0.984^\circ\text{--}0.985^\circ$, while 4-event Climb-Over platforms ($w \in [1.60, 2.50]\text{ m}$) exhibit only a $0.002^\circ\text{--}0.005^\circ$ rise ($0.986^\circ\text{--}0.989^\circ$) despite doubling the number of axle-lifting transitions, with $\text{UWUR} = 0.00\%$ in every cell.
+
+\subsection{200 Hz Five-Contact Force Mechanics and Zero Unintended Wheel-Leg Unloading}
+Fig.~\ref{fig:mechanics} inspects the 200 Hz internal contact mechanics during full multi-axle crossing. Panel~(a) plots all five individual vertical contact forces---the four wheels ($F_{z,\mathrm{LF}}, F_{z,\mathrm{RF}}, F_{z,\mathrm{LH}}, F_{z,\mathrm{RH}}$) and the flat-back bucket support ($F_{z,\mathrm{back}}$)---with a zoomed view of the front-axle lift transition ($t \in [16, 36]\text{ s}$). Prior to preload, all four tires share vehicle weight smoothly ($F_{z,\mathrm{LF}} \approx F_{z,\mathrm{RF}} \approx 42\text{ kN}$, $F_{z,\mathrm{LH}} \approx F_{z,\mathrm{RH}} \approx 29\text{ kN}$). As $F_{z,\text{back}}$ ramps smoothly to $64\text{--}95\text{ kN}$, the lifted front axle ($F_{z,\mathrm{LF}}, F_{z,\mathrm{RF}}$) unloads cleanly to $0\text{ kN}$ while the grounded rear tires ($F_{z,\mathrm{LH}}, F_{z,\mathrm{RH}}$) converge symmetrically to $\approx 40\text{ kN}$ each without oscillations or loss of contact.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig4_mechanics_with_inset.pdf}
+    \caption{200 Hz five-contact mechanics (all four individual wheels plus flat-back bucket support) and actuator feasibility. (a)~Smooth load transfer across $F_{z,\mathrm{LF}}, F_{z,\mathrm{RF}}, F_{z,\mathrm{LH}}, F_{z,\mathrm{RH}}$, and $F_{z,\mathrm{back}}$ ($65\text{--}95\text{ kN}$); the zoomed inset highlights clean $0\text{ kN}$ front-axle unloading and $\approx 40\text{ kN}$ symmetric left--right rear-axle support. (b)~Minimum grounded wheel vertical force $F_{z,\min}$ vs.\ chassis tilt across the entire maneuver: grounded wheels remain $19\text{--}52\text{ kN}$ above the $2\text{ kN}$ unloading threshold ($\text{UWUR} = 0.00\%$). (c)~Enforcing the flat-back contact constraint cuts soft-soil ground pressure $15.8\times$ ($2530 \to 160\text{ kPa}$) and lifts soft-soil success from $75\%$ to $100\%$. (d)~All 21 hydraulic actuators operate below $75\%$ of rated M545 capacity.}
+    \label{fig:mechanics}
+\end{figure*}
+
+Crucially, Fig.~\ref{fig:mechanics}(b) directly verifies the absence of unintended wheel-leg unloading across the entire cycle: the minimum vertical contact force among all wheels designated as grounded ($F_{z,\min}$) never falls below $19.2\text{ kN}$---providing nearly a $10\times$ safety margin above the $2.0\text{ kN}$ unloading threshold ($\text{UWUR} = 0.00\%$)---while peak chassis tilt stays below $0.98^\circ$. Panels~(c)--(d) confirm both soft-soil bearing compliance ($160\text{ kPa}$, $15.8\times$ below tip contact) and ample hydraulic actuator headroom ($< 72\%$ worst-case peak utilization across all 21 joints).
+
+\subsection{Photorealistic CAD Verification and Continuous 46.65 m Five-Terrain Course}
+Fig.~\ref{fig:montage} displays photorealistic three-view CAD keyframes across all five primary obstacle classes, highlighting front-axle crossing, rear-axle slewed crossing, and flush ground-level flat-back bucket contact.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig6_real_m545_montage.pdf}
+    \caption{Photorealistic Menzi Muck M545 CAD keyframes across five extreme terrain classes (left: front-axle crossing; center: slewed rear-axle crossing; right: ground-level close-up verifying flush flat-back planar contact).}
+    \label{fig:montage}
+\end{figure*}
+
+To verify closed-loop multi-obstacle chaining without human intervention or simulator resets, Fig.~\ref{fig:composite} presents a continuous $46.65\text{ m}$ autonomous course chaining five distinct terrain features in sequence: a Concrete Wall ($0.65 \times 0.42\text{ m}$), a Deep Trench ($w = 0.78\text{ m}$), a Step-Up Ledge ($h = 0.52\text{ m}$), a Step-Down Drop ($h = 0.52\text{ m}$), and a Timber Log ($d = 0.46\text{ m}$), comprising 10 consecutive axle crossings over 11,106 control steps. Across the entire continuous run, chassis peak tilt never exceeds $0.997^\circ$, lateral path deviation stays within $0.11\text{ m}$, all 21 hydraulic actuators stay below $69.2\%$ of rated capacity, and all 10 flat-back support pulses stay cleanly within $60\text{--}96\text{ kN}$ (peak $95.6\text{ kN}$). Most notably, Row~3 of Fig.~\ref{fig:composite} logs all four individual wheel vertical contact forces throughout the entire 46.65 m course: across all 5,700 four-wheel transit steps and 5,406 bucket-support steps, \textbf{unintended wheel-leg unloading is exactly 0.00\%} (zero single-wheel floating instances and zero unloaded supporting wheels).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig7_composite_45m_course.pdf}
+    \caption{Continuous autonomous $46.65\text{ m}$ five-terrain closed-loop traversal (10 sequential axle crossings without intervention). Row~1: Photorealistic M545 CAD keyframes labeled by physical obstacle geometry. Row~2: Chassis elevation and sub-degree tilt (peak $0.997^\circ$). Row~3: Individual four-wheel vertical contact forces ($F_{z,\mathrm{LF}}, F_{z,\mathrm{RF}}, F_{z,\mathrm{LH}}, F_{z,\mathrm{RH}}$), demonstrating 10 clean $0\text{ kN}$ lifted-axle transitions and balanced grounded support with $0.00\%$ unintended wheel-leg unloading across all 11,106 steps. Row~4: Ten smooth flat-back planar support pulses ($60\text{--}96\text{ kN}$, peak $95.6\text{ kN}$).}
+    \label{fig:composite}
+\end{figure*}
+
+% ============================================================================
+\section{Physical Failure-Boundary Analysis and Real-Machine Transfer Discussion}
+\label{sec:discussion}
+
+\subsection{Physical Envelope Boundaries and Failure Modes}
+Understanding where an autonomous heavy-machinery planner reaches its physical limits is essential for field safety. Table~\ref{tab:boundaries} characterizes the governing physical limits and observed failure modes across our stress tests and out-of-distribution (OOD) boundary evaluations:
+\begin{table}[t]
+\centering
+\caption{Physical Operating Envelope, Safety Rejection Boundaries, and Residual Stress Failure Diagnosis}
+\label{tab:boundaries}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Regime} & \textbf{Physical Boundary} & \textbf{Governing Limit} & \textbf{FB-HRL Behavior} \\
+\midrule
+Wide Trench & $w > 1.40\text{ m}$ & Far-bank reach \& lever arm & IAM safe stop ($5/5$) \\
+Tall Wall & $h > 0.75\text{ m}$ & Underbelly clearance ($1.42\text{ m}$) & IAM safe stop \\
+Ultra Cliff & $h > 1.25\text{ m}$ & Leg HFE stroke + boom reach & IAM safe stop \\
+Extreme Payload & $+34\%$ mass \& $+0.65\text{ m}$ CoM & Phase 3/5 lift/land timeout & $58\text{--}67\%$ SR (4--5/12 fail) \\
+Severe Combined & 8 simultaneous perturbations & Simultaneous lag + bias + mud & $75.0\%$ SR (vs.\ $58.3\%$ WBC) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Outside the geometric feasibility boundaries ($w > 1.40\text{ m}$ trench or $h > 1.25\text{ m}$ vertical cliff), Stage~I action masking triggers an immediate safe stop ($5/5$ OOD rejection) rather than attempting an unrecoverable crossing. Within the hard field-uncertainty stress suite (Suite~C), the remaining failures of FB-HRL occur predominantly under the most extreme combined unknown mass ($+34\%$) and CoM shift ($+0.65\text{ m}$) paired with $\pm 2.8^\circ$ IMU pitch bias, where the uncompensated static equilibrium offset Eq.~(\ref{eq:model_mismatch}) approaches $35\text{ kN}$ and exceeds the bounded Phase~3/5 force residual envelope. Incorporating an explicit online payload mass/CoM observer from initial four-wheel static leg pressures prior to obstacle entry represents a direct, principled pathway to closing the remaining Suite~C gap.
+
+\subsection{Pathway Toward Physical M545 Deployment}
+While our evaluation spans 420 unseen rollouts across seven MuJoCo physics solvers, soft soil, and severe multi-factor field uncertainties using strictly onboard sensors, transferring FB-HRL to a physical 14.6-ton Menzi Muck M545 introduces four additional hardware considerations: (i)~proportional hydraulic spool-valve deadzones and oil compressibility dynamics, which can be mitigated via low-level pressure-feedback valve linearization~\cite{jud2021heap,koivumaki2015stability}; (ii)~dust, rain, and vegetation occlusion in onboard LiDAR scans, motivating multi-frame elevation-map fusion~\cite{fankhauser2018probabilistic}; (iii)~3D curved-path steering and compound longitudinal--lateral slopes beyond planar 2D terrain profiles; and (iv)~hardware-in-the-loop safety supervisors monitoring hydraulic line pressure ceilings and ground-tilt kill switches during initial field trials.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+This paper presented \textbf{FB-HRL}, a hierarchical force-aware trajectory planning and asymmetric distillation framework for heavy walking excavators operating on extreme terrain under flat-back planar contact and non-unloading wheel-leg constraints. By unifying $1.67\text{ ms}$ feasibility-masked dual-mode trajectory planning (continuously spanning wide barriers up to $2.50\text{ m}$, deep trenches up to $1.35\text{ m}$, and vertical cliffs up to $1.20\text{ m}$), closed-loop pre-traversal self-alignment for arbitrary starting poses ($20/20$), multi-rate 5 Hz bounded residual PPO over a 200 Hz whole-body contact-Jacobian force manifold, and online DAgger distillation into a $0.019\text{ ms}$ pure onboard student, FB-HRL achieves $100.0\%$ nominal success, $100.0\%$ ultra-high cliff success, $81.25\%$ ($83.33\%$ at $\alpha=1.5$) hard field-uncertainty success ($+12.5\%$ to $+14.6\%$ over classical whole-body force control and $+33.3\%$ under soft-soil and sensor bias), $100.0\%$ ($224/224$) zero-shot cross-solver transfer, and $0.000\%$ unintended wheel-leg unloading across all nominal, multi-size, and continuous multi-terrain courses.
+
+% ============================================================================
+\begin{thebibliography}{30}
+
+\bibitem{babu2025iros}
+S.~Babu and F.~Kirchner, ``Stepping locomotion for a walking excavator robot using hierarchical reinforcement learning and action masking,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2025.
+
+\bibitem{jud2021heap}
+D.~Jud, S.~Kerscher, M.~Wermelinger, E.~Jelavic, P.~Egli, P.~Leemann, G.~Hottiger, and M.~Hutter, ``HEAP---The autonomous walking excavator,'' \emph{Automation in Construction}, vol.~129, p.~103783, 2021.
+
+\bibitem{hutter2017towards}
+M.~Hutter, P.~Leemann, G.~Hottiger, R.~Figi, S.~Tagmann, G.~Rey, and G.~Small, ``Force control for active chassis balancing,'' \emph{IEEE/ASME Trans. Mechatronics}, vol.~22, no.~1, pp.~23--33, 2017.
+
+\bibitem{jelavic2022whole}
+E.~Jelavic, P.~Egli, D.~Jud, and M.~Hutter, ``Whole-body chassis balancing and rough terrain driving for a walking excavator,'' \emph{IEEE Robot. Autom. Lett.}, vol.~7, no.~2, pp.~3945--3952, 2022.
+
+\bibitem{jelavic2021lstp}
+E.~Jelavic, D.~Jud, P.~Egli, and M.~Hutter, ``Robotic precision harvesting: Mapping, localization, planning and control for a legged tree harvester,'' \emph{Field Robotics}, vol.~2, pp.~1386--1431, 2022.
+
+\bibitem{egli2022soil}
+P.~Egli and M.~Hutter, ``A general approach for the automation of hydraulic excavator arms using reinforcement learning,'' \emph{IEEE Robot. Autom. Lett.}, vol.~7, no.~2, pp.~5679--5686, 2022.
+
+\bibitem{jud2019autonomous}
+D.~Jud, P.~Leemann, S.~Kerscher, and M.~Hutter, ``Autonomous free-form trenching using a walking excavator,'' \emph{IEEE Robot. Autom. Lett.}, vol.~4, no.~4, pp.~3208--3215, 2019.
+
+\bibitem{johns2023framework}
+R.~L. Johns, M.~Wermelinger, R.~Mascaro, D.~Jud, F.~Gramazio, M.~Kohler, M.~Chli, and M.~Hutter, ``A framework for robotic excavation and dry stone construction using on-site materials,'' \emph{Science Robotics}, vol.~8, no.~84, p.~eabp9758, 2023.
+
+\bibitem{roemer2017walking}
+F.~Roemer, M.~Hutter, and R.~Siegwart, ``Kinematic stepping strategies for spider-type walking excavators,'' in \emph{Proc. Field and Service Robotics (FSR)}, pp.~311--325, 2017.
+
+\bibitem{karkoub2019dynamic}
+M.~Karkoub, O.~Bouhali, and M.~M. Hammad, ``Dynamic modeling and stability analysis of heavy-duty walking excavators,'' \emph{Mechanism and Machine Theory}, vol.~141, pp.~145--164, 2019.
+
+\bibitem{orin2013centroidal}
+D.~E. Orin, A.~Goswami, and S.-H. Lee, ``Centroidal dynamics of a humanoid robot,'' \emph{Autonomous Robots}, vol.~35, no.~2, pp.~161--176, 2013.
+
+\bibitem{dai2014whole}
+H.~Dai, A.~Valenzuela, and R.~Tedrake, ``Whole-body motion planning with centroidal dynamics and full kinematics,'' in \emph{Proc. IEEE-RAS Int. Conf. Humanoid Robots}, pp.~295--302, 2014.
+
+\bibitem{bellicoso2018dynamic}
+C.~D. Bellicoso, F.~Jenelten, C.~Gehring, and M.~Hutter, ``Dynamic locomotion through online nonlinear motion optimization for quadrupedal robots,'' \emph{IEEE Robot. Autom. Lett.}, vol.~3, no.~3, pp.~2261--2268, 2018.
+
+\bibitem{wensing2013generation}
+P.~M. Wensing and D.~E. Orin, ``Generation of dynamic humanoid running through task-space control with conic optimization,'' in \emph{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, pp.~3103--3109, 2013.
+
+\bibitem{herzog2016momentum}
+A.~Herzog, N.~Rotella, S.~Mason, F.~Grimminger, S.~Schaal, and L.~Righetti, ``Momentum control with hierarchical inverse dynamics on a torque-controlled humanoid,'' \emph{Autonomous Robots}, vol.~40, no.~3, pp.~473--491, 2016.
+
+\bibitem{winkler2018gait}
+A.~W. Winkler, C.~D. Bellicoso, M.~Hutter, and J.~Buchli, ``Gait and trajectory optimization for legged systems through phase-based end-effector parameterization,'' \emph{IEEE Robot. Autom. Lett.}, vol.~3, no.~3, pp.~1560--1567, 2018.
+
+\bibitem{posa2014direct}
+M.~Posa, C.~Cantu, and R.~Tedrake, ``A direct method for trajectory optimization of rigid bodies through contact,'' \emph{Int. J. Robot. Res.}, vol.~33, no.~1, pp.~69--81, 2014.
+
+\bibitem{sleiman2021unified}
+J.-P. Sleiman, F.~Farshidian, M.~V. Minniti, and M.~Hutter, ``A unified MPC framework for whole-body dynamic locomotion and manipulation,'' \emph{IEEE Robot. Autom. Lett.}, vol.~6, no.~3, pp.~4688--4695, 2021.
+
+\bibitem{hutter2016anymal}
+M.~Hutter \emph{et~al.}, ``ANYmal---A highly mobile and dynamic quadrupedal robot,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, pp.~38--44, 2016.
+
+\bibitem{jenelten2020perceptive}
+F.~Jenelten, T.~Miki, A.~E. Vijayan, M.~Bjelonic, and M.~Hutter, ``Perceptive locomotion in rough terrain---Online foothold optimization,'' \emph{IEEE Robot. Autom. Lett.}, vol.~5, no.~4, pp.~5370--5376, 2020.
+
+\bibitem{bouyarmane2012humanoid}
+K.~Bouyarmane and A.~Kheddar, ``Humanoid robot locomotion and manipulation step planning,'' \emph{Advanced Robotics}, vol.~26, no.~10, pp.~1099--1126, 2012.
+
+\bibitem{caron2019stair}
+S.~Caron, A.~Kheddar, and O.~Tempier, ``Stair climbing stabilization of the HRP-4 humanoid robot using whole-body admittance control,'' in \emph{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, pp.~277--283, 2019.
+
+\bibitem{williams2017mppi}
+G.~Williams, N.~Wagener, B.~Goldfain, P.~Drews, J.~M. Rehg, B.~Boots, and E.~A. Theodorou, ``Information theoretic MPC for model-based reinforcement learning,'' in \emph{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, pp.~1714--1721, 2017.
+
+\bibitem{howell2022predictive}
+T.~Howell, N.~Gileadi, S.~Tunyasuvunakool, K.~Zakka, T.~Erez, and Y.~Tassa, ``Predictive sampling: Real-time behaviour synthesis with MuJoCo,'' \emph{arXiv preprint arXiv:2212.00541}, 2022.
+
+\bibitem{mattila2017survey}
+J.~Mattila, J.~Koivum\"aki, D.~G. Caldwell, and C.~Semini, ``A survey on control of hydraulic robotic manipulators with projection to future trends,'' \emph{IEEE/ASME Trans. Mechatronics}, vol.~22, no.~2, pp.~669--680, 2017.
+
+\bibitem{koivumaki2015stability}
+J.~Koivum\"aki and J.~Mattila, ``Stability-guaranteed force-sensorless contact force/motion control of heavy-duty electro-hydraulic robotic manipulators,'' \emph{IEEE Trans. Robot.}, vol.~31, no.~4, pp.~918--935, 2015.
+
+\bibitem{hwangbo2019learning}
+J.~Hwangbo, J.~Lee, A.~Dosovitskiy, D.~Bellicoso, V.~Tsounis, V.~Koltun, and M.~Hutter, ``Learning agile and dynamic motor skills for legged robots,'' \emph{Science Robotics}, vol.~4, no.~26, p.~eaau5872, 2019.
+
+\bibitem{rudin2022learning}
+N.~Rudin, D.~Hoeller, P.~Reist, and M.~Hutter, ``Learning to walk in minutes using massively parallel deep reinforcement learning,'' in \emph{Proc. Conf. Robot Learning (CoRL)}, pp.~91--100, 2022.
+
+\bibitem{miki2022learning}
+T.~Miki, J.~Lee, J.~Hwangbo, L.~Wellhausen, V.~Koltun, and M.~Hutter, ``Learning robust perceptive locomotion for quadrupedal robots in the wild,'' \emph{Science Robotics}, vol.~7, no.~62, p.~eabk2822, 2022.
+
+\bibitem{johannink2019residual}
+T.~Johannink, S.~Bahl, A.~Nair, J.~Luo, A.~Kumar, M.~Loskyll, J.~A. Ojea, E.~Solowjow, and S.~Levine, ``Residual reinforcement learning for robot control,'' in \emph{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, pp.~6023--6029, 2019.
+
+\bibitem{silver2018residual}
+T.~Silver, K.~Allen, J.~Tenenbaum, and L.~Kaelbling, ``Residual policy learning,'' \emph{arXiv preprint arXiv:1812.06298}, 2018.
+
+\bibitem{xie2020allsteps}
+Z.~Xie, H.~Y. Ling, N.~H. Kim, and M.~van~de~Panne, ``ALLSTEPS: Curriculum-driven learning of stepping stone skills,'' \emph{Computer Graphics Forum}, vol.~39, no.~8, pp.~213--224, 2020.
+
+\bibitem{schulman2017ppo}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov, ``Proximal policy optimization algorithms,'' \emph{arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem{haarnoja2018sac}
+T.~Haarnoja, A.~Zhou, P.~Abbeel, and S.~Levine, ``Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, pp.~1861--1870, 2018.
+
+\bibitem{fujimoto2018td3}
+S.~Fujimoto, H.~Hoof, and D.~Meger, ``Addressing function approximation error in actor-critic methods,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, pp.~1587--1596, 2018.
+
+\bibitem{ostrovski2021difficulty}
+G.~Ostrovski, P.~S. Castro, and W.~Dabney, ``The difficulty of passive learning in deep reinforcement learning,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~34, pp.~23283--23295, 2021.
+
+\bibitem{huang2022closer}
+S.~Huang and S.~Onta\~n\'on, ``A closer look at invalid action masking in policy gradient algorithms,'' in \emph{Proc. Int. FLAIRS Conf.}, vol.~35, 2022.
+
+\bibitem{ontanon2019action}
+S.~Onta\~n\'on \emph{et~al.}, ``Action masking for safe hierarchical control in complex discrete-continuous environments,'' \emph{IEEE Trans. Games}, 2019.
+
+\bibitem{ross2011dagger}
+S.~Ross, G.~Gordon, and D.~Bagnell, ``A reduction of imitation learning and structured prediction to no-regret online learning,'' in \emph{Proc. Int. Conf. Artif. Intell. Stat. (AISTATS)}, pp.~627--635, 2011.
+
+\bibitem{lee2020learning}
+J.~Lee, J.~Hwangbo, L.~Wellhausen, V.~Koltun, and M.~Hutter, ``Learning quadrupedal locomotion over challenging terrain,'' \emph{Science Robotics}, vol.~5, no.~47, p.~eabc5986, 2020.
+
+\bibitem{kumar2021rma}
+A.~Kumar, Z.~Fu, D.~Pathak, and J.~Malik, ``RMA: Rapid motor adaptation for legged robots,'' in \emph{Proc. Robotics: Science and Systems (RSS)}, 2021.
+
+\bibitem{margolis2022rapid}
+G.~B. Margolis, G.~Yang, K.~Paigwar, T.~Chen, and P.~Agrawal, ``Rapid locomotion via reinforcement learning,'' in \emph{Proc. Robotics: Science and Systems (RSS)}, 2022.
+
+\bibitem{fankhauser2018probabilistic}
+P.~Fankhauser, M.~Bloesch, and M.~Hutter, ``Probabilistic terrain mapping for mobile robots with uncertain localization,'' \emph{IEEE Robot. Autom. Lett.}, vol.~3, no.~4, pp.~3019--3026, 2018.
+
+\bibitem{todorov2012mujoco}
+E.~Todorov, T.~Erez, and Y.~Tassa, ``MuJoCo: A physics engine for model-based control,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, pp.~5026--5033, 2012.
+
+\end{thebibliography}
+
+\end{document}

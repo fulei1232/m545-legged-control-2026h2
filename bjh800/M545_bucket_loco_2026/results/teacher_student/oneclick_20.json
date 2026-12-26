@@ -1,0 +1,187 @@
+{
+  "ok": 20,
+  "n": 20,
+  "sr_pct": 100.0,
+  "rows": [
+    {
+      "label": "obstacle_too_close",
+      "ok": true,
+      "task": "obstacle",
+      "peak_tilt": 0.984,
+      "tip_max_N": 0.0,
+      "seconds": 147.1,
+      "reason": "parked"
+    },
+    {
+      "label": "obstacle_off_axis",
+      "ok": true,
+      "task": "obstacle",
+      "peak_tilt": 0.984,
+      "tip_max_N": 0.0,
+      "seconds": 139.35,
+      "reason": "parked"
+    },
+    {
+      "label": "obstacle_close_angled",
+      "ok": true,
+      "task": "obstacle",
+      "peak_tilt": 0.984,
+      "tip_max_N": 0.0,
+      "seconds": 147.05,
+      "reason": "parked"
+    },
+    {
+      "label": "obstacle_ext_arm",
+      "ok": true,
+      "task": "obstacle",
+      "peak_tilt": 1.384,
+      "tip_max_N": 0.0,
+      "seconds": 142.25,
+      "reason": "parked"
+    },
+    {
+      "label": "obstacle_combined_rand",
+      "ok": true,
+      "task": "obstacle",
+      "peak_tilt": 1.417,
+      "tip_max_N": 0.0,
+      "seconds": 149.6,
+      "reason": "parked"
+    },
+    {
+      "label": "gap_too_close",
+      "ok": true,
+      "task": "gap",
+      "peak_tilt": 0.984,
+      "tip_max_N": 0.0,
+      "seconds": 115.95,
+      "reason": "parked"
+    },
+    {
+      "label": "gap_off_axis",
+      "ok": true,
+      "task": "gap",
+      "peak_tilt": 0.984,
+      "tip_max_N": 0.0,
+      "seconds": 129.15,
+      "reason": "parked"
+    },
+    {
+      "label": "gap_close_angled",
+      "ok": true,
+      "task": "gap",
+      "peak_tilt": 0.984,
+      "tip_max_N": 0.0,
+      "seconds": 135.3,
+      "reason": "parked"
+    },
+    {
+      "label": "gap_ext_arm",
+      "ok": true,
+      "task": "gap",
+      "peak_tilt": 1.384,
+      "tip_max_N": 0.0,
+      "seconds": 132.6,
+      "reason": "parked"
+    },
+    {
+      "label": "gap_combined_rand",
+      "ok": true,
+      "task": "gap",
+      "peak_tilt": 1.359,
+      "tip_max_N": 0.0,
+      "seconds": 137.2,
+      "reason": "parked"
+    },
+    {
+      "label": "step_up_too_close",
+      "ok": true,
+      "task": "step_up",
+      "peak_tilt": 0.988,
+      "tip_max_N": 0.0,
+      "seconds": 120.0,
+      "reason": "parked"
+    },
+    {
+      "label": "step_up_off_axis",
+      "ok": true,
+      "task": "step_up",
+      "peak_tilt": 0.988,
+      "tip_max_N": 0.0,
+      "seconds": 132.5,
+      "reason": "parked"
+    },
+    {
+      "label": "step_up_close_angled",
+      "ok": true,
+      "task": "step_up",
+      "peak_tilt": 0.988,
+      "tip_max_N": 0.0,
+      "seconds": 138.8,
+      "reason": "parked"
+    },
+    {
+      "label": "step_up_ext_arm",
+      "ok": true,
+      "task": "step_up",
+      "peak_tilt": 1.384,
+      "tip_max_N": 0.0,
+      "seconds": 136.15,
+      "reason": "parked"
+    },
+    {
+      "label": "step_up_combined_rand",
+      "ok": true,
+      "task": "step_up",
+      "peak_tilt": 1.359,
+      "tip_max_N": 0.0,
+      "seconds": 140.6,
+      "reason": "parked"
+    },
+    {
+      "label": "step_down_too_close",
+      "ok": true,
+      "task": "step_down",
+      "peak_tilt": 0.985,
+      "tip_max_N": 0.0,
+      "seconds": 119.7,
+      "reason": "parked"
+    },
+    {
+      "label": "step_down_off_axis",
+      "ok": true,
+      "task": "step_down",
+      "peak_tilt": 0.985,
+      "tip_max_N": 0.0,
+      "seconds": 131.4,
+      "reason": "parked"
+    },
+    {
+      "label": "step_down_close_angled",
+      "ok": true,
+      "task": "step_down",
+      "peak_tilt": 0.985,
+      "tip_max_N": 0.0,
+      "seconds": 135.7,
+      "reason": "parked"
+    },
+    {
+      "label": "step_down_ext_arm",
+      "ok": true,
+      "task": "step_down",
+      "peak_tilt": 1.384,
+      "tip_max_N": 0.0,
+      "seconds": 134.55,
+      "reason": "parked"
+    },
+    {
+      "label": "step_down_combined_rand",
+      "ok": true,
+      "task": "step_down",
+      "peak_tilt": 1.359,
+      "tip_max_N": 0.0,
+      "seconds": 137.4,
+      "reason": "parked"
+    }
+  ]
+}

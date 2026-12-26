@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1680px;
+    height: 940px;
+    background: #FFFFFF;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    color: #16222E;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative;
+    width: 1680px;
+    height: 940px;
+    background: #FFFFFF;
+  }
+  svg.overlay {
+    position: absolute;
+    inset: 0;
+    width: 1680px;
+    height: 940px;
+    pointer-events: none;
+    z-index: 25;
+  }
+
+  .step-title {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 800;
+    color: #13202C;
+    letter-spacing: 0.2px;
+    z-index: 10;
+  }
+  .step-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2.8px solid #1B2B3C;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: #1B2B3C;
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .card {
+    position: absolute;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(20, 36, 56, 0.09);
+    border: 2.2px solid;
+    background: #FFFFFF;
+    z-index: 12;
+  }
+  .card-hdr {
+    padding: 9px 12px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #FFFFFF;
+    text-align: center;
+    line-height: 1.24;
+  }
+  .card-body {
+    flex: 1;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.34;
+    color: #1A2736;
+  }
+  .card-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .card-body li {
+    position: relative;
+    padding-left: 16px;
+    white-space: nowrap;
+  }
+  .card-body li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9.5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1A2736;
+  }
+
+  .c-navy { border-color: #2B496E; background: #F4F7FB; }
+  .c-navy .card-hdr { background: linear-gradient(135deg, #254268, #345A8A); }
+  .c-navy li::before { background: #254268; }
+
+  .c-teacher { border-color: #559A90; border-style: dashed; background: #EEF7F5; }
+  .c-teacher .card-hdr { background: #6FA9A0; color: #FFFFFF; }
+  .c-teacher li::before { background: #2A6C63; }
+
+  .c-student { border-color: #1A7167; background: #EEF8F6; }
+  .c-student .card-hdr { background: linear-gradient(135deg, #15655C, #218176); }
+  .c-student li::before { background: #15655C; }
+
+  .c-gold { border-color: #C48F25; background: #FFFBF0; }
+  .c-gold .card-hdr { background: linear-gradient(135deg, #D19624, #E2AB3D); color: #FFFFFF; }
+  .c-gold li::before { background: #966711; }
+
+  .c-red { border-color: #B53429; background: #FDF4F3; }
+  .c-red .card-hdr { background: linear-gradient(135deg, #B23025, #CA4639); }
+  .c-red li::before { background: #9B281E; }
+
+  .m { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 19.5px; }
+  .mb { font-family: "Cambria Math", "Times New Roman", serif; font-style: normal; font-weight: 800; font-size: 19.5px; }
+  sub, sup { font-size: 74%; line-height: 0; }
+
+  .kpi-pill {
+    position: absolute;
+    border-radius: 10px;
+    padding: 7px 12px;
+    text-align: center;
+    border: 2px solid;
+    line-height: 1.24;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    z-index: 15;
+  }
+  .kpi-blue { background: #E9F3FC; border-color: #4274A6; color: #14375C; }
+  .kpi-amber { background: #FEF6E4; border-color: #C7912B; color: #593B06; }
+  .kpi-green { background: #EAF8EE; border-color: #329457; color: #114D28; }
+  .kpi-main { font-size: 18px; font-weight: 800; white-space: nowrap; }
+  .kpi-sub { font-size: 14.8px; font-weight: 700; opacity: 0.94; white-space: nowrap; }
+
+  .lidar-img {
+    position: absolute;
+    left: 306px;
+    top: 266px;
+    width: 222px;
+    height: auto;
+    mix-blend-mode: multiply;
+    z-index: 8;
+  }
+  .climb-img {
+    position: absolute;
+    left: 442px;
+    top: 422px;
+    width: 678px;
+    height: auto;
+    mix-blend-mode: multiply;
+    z-index: 9;
+  }
+
+  .callout-txt {
+    position: absolute;
+    text-align: center;
+    line-height: 1.28;
+    font-size: 18px;
+    font-weight: 800;
+    z-index: 16;
+  }
+  .dagger-txt {
+    position: absolute;
+    left: 1396px;
+    top: 423px;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.34;
+    z-index: 16;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- ==================== STEP 1 HEADER & 4 LARGE CARDS ==================== -->
+  <div class="step-title" style="left: 18px; top: 14px;">
+    <span class="step-circle">1</span>
+    <span>第一步：地形感知与双模态越障规划（1.67 ms）</span>
+  </div>
+
+  <!-- 1A: 机载多源传感 -->
+  <div class="card c-navy" style="left: 224px; top: 62px; width: 334px; height: 164px;">
+    <div class="card-hdr">机载多源传感</div>
+    <div class="card-body">
+      <ul>
+        <li>21 点 LiDAR 高程 <span class="mb">z</span>(Δ<span class="m">x</span>)</li>
+        <li>机载 IMU 与关节编码器</li>
+        <li>6 路液压缸压力 <span class="mb">p</span><sub>cyl</sub></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 1B: 动作可行性掩码 -->
+  <div class="card c-navy" style="left: 590px; top: 62px; width: 334px; height: 164px;">
+    <div class="card-hdr">动作掩码 <span class="mb" style="color:#FFF;">m</span> ∈ {0, 1}<sup>6</sup></div>
+    <div class="card-body">
+      <ul>
+        <li>6 模态物理可行域门控</li>
+        <li>地形几何特征掩码</li>
+        <li>超限断崖/宽沟安全拒止</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 1C: 双模态决策 -->
+  <div class="card c-navy" style="left: 956px; top: 62px; width: 336px; height: 164px;">
+    <div class="card-hdr">自适应双模态决策</div>
+    <div class="card-body">
+      <ul>
+        <li>水平模式（<span class="m">h</span> ≤ 0.75 m）</li>
+        <li>俯仰模式（0.75–1.20 m）</li>
+        <li>任意位姿自主预对准</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 1D: 事件轨迹规划 -->
+  <div class="card c-navy" style="left: 1324px; top: 62px; width: 340px; height: 164px;">
+    <div class="card-hdr">事件轨迹规划 <span class="m" style="color:#FFF;">G</span><sub>ev</sub></div>
+    <div class="card-body">
+      <ul>
+        <li>抬轮净空 <span class="m">z</span><sub>clr</sub> = <span class="m">h</span> + 0.11 m</li>
+        <li>事件序列 <span class="m">G</span><sub>ev</sub> = {<span class="m">e</span><sub>1</sub>, …, <span class="m">e</span><sub>K</sub>}</li>
+        <li>停靠 → 斗背 → 抬跨 → 软落</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 2 HEADER & RIGHT STACK ==================== -->
+  <div class="step-title" style="left: 1218px; top: 264px; font-size: 22.5px;">
+    <span class="step-circle" style="width:31px;height:31px;font-size:18px;">2</span>
+    <span>第二步：DAgger 残差（5 Hz）</span>
+  </div>
+
+  <!-- 2A: 特权教师 -->
+  <div class="card c-teacher" style="left: 1264px; top: 306px; width: 400px; height: 102px;">
+    <div class="card-hdr">特权教师 <span class="m" style="color:#FFF;">π</span><sub>T</sub></div>
+    <div class="card-body" style="padding: 8px 15px;">
+      <ul>
+        <li>PPO 训练（45D + 接触力真值）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAgger Distillation + Privilege Cut-Off -->
+  <div class="dagger-txt">
+    <div style="color:#162E42;">在线 DAgger 蒸馏</div>
+    <div style="color:#B02A26;">特权切断（零接触力）</div>
+  </div>
+
+  <!-- 2B: 纯机载学生 -->
+  <div class="card c-student" style="left: 1264px; top: 492px; width: 400px; height: 128px;">
+    <div class="card-hdr">纯机载学生 <span class="m" style="color:#FFF;">π</span><sub>S</sub></div>
+    <div class="card-body">
+      <ul>
+        <li>4 帧传感历史（152D）</li>
+        <li>时序 MLP（0.019 ms CPU）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2C: 6D 任务空间残差 -->
+  <div class="card c-gold" style="left: 1264px; top: 656px; width: 400px; height: 170px;">
+    <div class="card-hdr">6D 任务空间残差 Δ<span class="mb" style="color:#FFF;">a</span><sub>t</sub> ∈ ℝ<sup>6</sup></div>
+    <div class="card-body">
+      <ul>
+        <li>轨迹修正 [Δ<span class="m">z</span><sub>clr</sub>, Δ<span class="m">z</span><sub>b</sub>]</li>
+        <li>接触力修正 [Δ<span class="m">F</span><sub>z</sub>, Δ<span class="m">F</span><sub>x</sub>]</li>
+        <li>时序修正 [Δ<span class="m">v</span><sub>x</sub>, Δ<span class="m">ż</span><sub>land</sub>]</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 3 HEADER & BOTTOM ROW (RIGHT -> LEFT) ==================== -->
+  <div class="step-title" style="left: 16px; top: 754px; align-items: flex-start; font-size: 22px;">
+    <span class="step-circle" style="width:31px;height:31px;font-size:18px;margin-top:3px;">3</span>
+    <span style="line-height:1.32;">第三步：<br>接触力分配与<br>液压伺服<br>（200 Hz）</span>
+  </div>
+
+  <!-- 3A: 4 关节接触雅可比投影 -->
+  <div class="card c-red" style="left: 874px; top: 754px; width: 350px; height: 166px;">
+    <div class="card-hdr">4 关节接触雅可比投影</div>
+    <div class="card-body">
+      <ul>
+        <li><span class="mb">τ</span><sub>4</sub> = <span class="mb">g</span><sub>4</sub>(<span class="mb">q</span>) + <span class="mb">J</span><sub>xz</sub><sup>⊤</sup><span class="mb">F</span><sub>d</sub> + <span class="mb">J</span><sub>θ</sub><sup>⊤</sup><span class="m">τ</span><sub>θ,d</sub></li>
+        <li>斗背期望法向力 <span class="m">F</span><sub>z,d</sub></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3B: 轮-臂同步与调平 -->
+  <div class="card c-red" style="left: 562px; top: 754px; width: 278px; height: 166px;">
+    <div class="card-hdr">轮-臂同步与调平</div>
+    <div class="card-body">
+      <ul>
+        <li>滑移同步 <span class="m">ω</span><sub>d</sub> = <span class="m">v</span><sub>d</sub> / <span class="m">r</span><sub>w</sub></li>
+        <li>共形俯仰与主动调平</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3C: 21 轴执行器伺服 -->
+  <div class="card c-red" style="left: 266px; top: 754px; width: 264px; height: 166px;">
+    <div class="card-hdr">21 轴执行器伺服</div>
+    <div class="card-body">
+      <ul>
+        <li>动臂 / 斗杆 / 铲斗贴平</li>
+        <li>4 轮腿与 4 车轮驱动</li>
+        <li>输出指令 <span class="mb">u</span><sub>hyd</sub>（200 Hz）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 4 CENTER HERO & LEFT LABELS ==================== -->
+  <div class="step-title" style="left: 16px; top: 288px; align-items: flex-start; font-size: 22px;">
+    <span class="step-circle" style="width:31px;height:31px;font-size:18px;margin-top:3px;">4</span>
+    <span style="line-height:1.32;">第四步：<br>五点平衡<br>物理越障</span>
+  </div>
+  <div style="position:absolute; left: 20px; top: 388px; font-size: 16px; font-weight: 700; color: #334155; line-height: 1.28;">
+    （5-Contact<br>&nbsp;&nbsp;Equilibrium）
+  </div>
+
+  <div class="callout-txt" style="left: 16px; top: 520px; width: 192px; color:#233547; font-size:18px;">
+    机载状态闭环反馈<br>
+    <span style="font-size:15.5px; color:#475B70; font-weight:700;">（5 Hz / 200 Hz）</span>
+  </div>
+
+  <!-- Preserved M545 LiDAR Scan -->
+  <img class="lidar-img" src="m545_lidar_crop.png" alt="M545 Onboard LiDAR Scan">
+  <div class="callout-txt" style="left: 294px; top: 368px; width: 250px; color:#1B385C; font-size:17px;">
+    机载 LiDAR 纵剖面感知<br>[<span class="m">w</span>, <span class="m">h</span>, Δ<span class="m">z</span><sub>bank</sub>]
+  </div>
+
+  <!-- Center Hero KPI Pills -->
+  <div class="kpi-pill kpi-blue" style="left: 786px; top: 244px; width: 196px;">
+    <div class="kpi-main">UWUR = 0.00%</div>
+    <div class="kpi-sub">（零非预期空载）</div>
+  </div>
+  <div class="kpi-pill kpi-amber" style="left: 994px; top: 244px; width: 168px;">
+    <div class="kpi-main">LBI ≤ 8.5%</div>
+    <div class="kpi-sub">（载荷均衡）</div>
+  </div>
+  <div class="kpi-pill kpi-green" style="left: 844px; top: 318px; width: 318px; padding: 6px 10px;">
+    <div class="kpi-main" style="font-size:16.5px;">软土承载安全（160 &lt; 200 kPa）</div>
+  </div>
+
+  <!-- Preserved M545 Wall-Crossing 3D Illustration (Enlarged) -->
+  <img class="climb-img" src="m545_climb_crop.png" alt="M545 5-Contact Equilibrium">
+
+  <!-- 4 LARGE Physics Callout Labels (Rear & Flat-Back moved to Left & Right sides) -->
+  <div class="callout-txt" style="left: 598px; top: 314px; color:#16222E;">
+    整机自重<br><span class="m">mg</span> ≈ 143.5 kN
+  </div>
+  <div class="callout-txt" style="left: 1032px; top: 412px; color:#105A53;">
+    前轮悬空卸荷<br>（<span class="m">F</span><sub>LF,RF</sub> = 0 kN）
+  </div>
+  <div class="callout-txt" style="left: 246px; top: 584px; color:#125E35;">
+    后轮对称承载<br>（<span class="m">F</span><sub>LH,RH</sub> ≈ 40 kN）
+  </div>
+  <div class="callout-txt" style="left: 1054px; top: 572px; color:#9D2419;">
+    斗背平面支撑<br>（<span class="m">F</span><sub>back</sub> ≈ 60–96 kN）
+  </div>
+
+  <!-- ==================== CRISP VECTOR SVG ARROWS & SCISSORS ==================== -->
+  <svg class="overlay" viewBox="0 0 1680 940" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#253A50"/>
+      </marker>
+      <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#15655C"/>
+      </marker>
+      <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#1B7D47"/>
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#B53025"/>
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#366796"/>
+      </marker>
+    </defs>
+
+    <!-- Step 1 Horizontal Arrows -->
+    <line x1="560" y1="144" x2="586" y2="144" stroke="#253A50" stroke-width="3.0" marker-end="url(#arr-navy)"/>
+    <line x1="926" y1="144" x2="952" y2="144" stroke="#253A50" stroke-width="3.0" marker-end="url(#arr-navy)"/>
+    <line x1="1294" y1="144" x2="1320" y2="144" stroke="#253A50" stroke-width="3.0" marker-end="url(#arr-navy)"/>
+
+    <!-- Step 1 -> Step 2 Downward Arrow -->
+    <line x1="1494" y1="228" x2="1494" y2="258" stroke="#253A50" stroke-width="3.2" marker-end="url(#arr-navy)"/>
+
+    <!-- Step 2: Teacher -> Student with Dashed Privilege Cut-Off & Vector Scissors -->
+    <line x1="1364" y1="410" x2="1364" y2="486" stroke="#15655C" stroke-width="3.0" stroke-dasharray="6,5" marker-end="url(#arr-teal)"/>
+    <g transform="translate(1364, 446)">
+      <circle cx="0" cy="2" r="20" fill="#FFFFFF" opacity="0.94"/>
+      <line x1="-15" y1="-13" x2="13" y2="13" stroke="#B02A26" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="15" y1="-13" x2="-13" y2="13" stroke="#B02A26" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="-11" cy="15" r="6.8" fill="#FFFFFF" stroke="#B02A26" stroke-width="2.6"/>
+      <circle cx="11" cy="15" r="6.8" fill="#FFFFFF" stroke="#B02A26" stroke-width="2.6"/>
+      <circle cx="0" cy="0" r="2.5" fill="#B02A26"/>
+    </g>
+
+    <!-- Step 2: Student -> 6D Residual -->
+    <line x1="1464" y1="622" x2="1464" y2="650" stroke="#253A50" stroke-width="3.0" marker-end="url(#arr-navy)"/>
+
+    <!-- Step 2 (6D Residual) -> Step 3 (Contact Jacobian) Smooth Curve -->
+    <path d="M 1262 778 C 1244 804, 1244 836, 1228 836" fill="none" stroke="#253A50" stroke-width="3.2" marker-end="url(#arr-navy)"/>
+
+    <!-- Step 3 Right-to-Left Arrows -->
+    <line x1="872" y1="836" x2="844" y2="836" stroke="#253A50" stroke-width="3.0" marker-end="url(#arr-navy)"/>
+    <line x1="560" y1="836" x2="534" y2="836" stroke="#253A50" stroke-width="3.0" marker-end="url(#arr-navy)"/>
+
+    <!-- Step 3 -> Step 1 Left Closing Feedback Arc -->
+    <path d="M 264 836 C 210 730, 206 390, 286 232" fill="none" stroke="#253A50" stroke-width="3.2" marker-end="url(#arr-navy)"/>
+
+    <!-- Onboard LiDAR Scan -> Step 1 Onboard Sensors -->
+    <line x1="416" y1="264" x2="416" y2="231" stroke="#366796" stroke-width="2.6" stroke-dasharray="6,4" marker-end="url(#arr-blue)"/>
+
+    <!-- Center Hero Physics Arrows on the Enlarged 3D Climbing M545 -->
+    <!-- Vehicle Weight -> Cab Roof -->
+    <line x1="696" y1="368" x2="696" y2="462" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round"/>
+    <line x1="696" y1="368" x2="696" y2="462" stroke="#253A50" stroke-width="3.2" marker-end="url(#arr-navy)"/>
+
+    <!-- Lifted Front Axle -> exact top-right edge of lifted front tire -->
+    <path d="M 1030 442 C 958 456, 898 510, 846 594" fill="none" stroke="#FFFFFF" stroke-width="6.0" stroke-linecap="round"/>
+    <path d="M 1030 442 C 958 456, 898 510, 846 594" fill="none" stroke="#15655C" stroke-width="3.0" marker-end="url(#arr-teal)"/>
+
+    <!-- Rear Axle Load (thick emerald arrow on LEFT pointing right into grounded rear tire) -->
+    <line x1="436" y1="620" x2="508" y2="636" stroke="#FFFFFF" stroke-width="7.4" stroke-linecap="round"/>
+    <line x1="436" y1="620" x2="508" y2="636" stroke="#1B7D47" stroke-width="4.6" marker-end="url(#arr-green)"/>
+
+    <!-- Flat-Back Support (thick crimson arrow on RIGHT pointing left into flat bucket back) -->
+    <line x1="1062" y1="628" x2="994" y2="652" stroke="#FFFFFF" stroke-width="7.4" stroke-linecap="round"/>
+    <line x1="1062" y1="628" x2="994" y2="652" stroke="#B53025" stroke-width="4.6" marker-end="url(#arr-red)"/>
+  </svg>
+
+</div>
+</body>
+</html>

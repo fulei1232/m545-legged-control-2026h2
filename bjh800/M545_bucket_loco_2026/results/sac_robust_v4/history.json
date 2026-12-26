@@ -1,0 +1,50 @@
+[
+  {
+    "epoch": 8,
+    "val": {
+      "clean_sr": 16.7,
+      "clean_tilt": 2.711,
+      "stress_sr": 25.0,
+      "stress_ok": 6,
+      "stress_tilt": 3.526,
+      "uwur_pct": 0.0,
+      "score": 30.46
+    }
+  },
+  {
+    "epoch": 16,
+    "val": {
+      "clean_sr": 41.7,
+      "clean_tilt": 3.575,
+      "stress_sr": 70.8,
+      "stress_ok": 17,
+      "stress_tilt": 4.517,
+      "uwur_pct": 0.0,
+      "score": 115.6
+    }
+  },
+  {
+    "epoch": 24,
+    "val": {
+      "clean_sr": 58.3,
+      "clean_tilt": 3.476,
+      "stress_sr": 75.0,
+      "stress_ok": 18,
+      "stress_tilt": 4.434,
+      "uwur_pct": 0.0,
+      "score": 146.34
+    }
+  },
+  {
+    "epoch": 32,
+    "val": {
+      "clean_sr": 91.7,
+      "clean_tilt": 3.515,
+      "stress_sr": 79.2,
+      "stress_ok": 19,
+      "stress_tilt": 4.503,
+      "uwur_pct": 0.0,
+      "score": 200.92
+    }
+  }
+]
